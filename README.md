@@ -1,9 +1,9 @@
-# Pimmldigg Catcher
+# Pimmldigg Catcher – Vier Welten
 
-Ein eigenständiges HTML5-Jump'n'Run für Desktop- und Mobilbrowser. Das Spiel verwendet Canvas und Vanilla JavaScript, benötigt keine Engine, kein npm und keinen Build-Schritt.
+HTML5-Jump'n'Run für iPhone, Android und Desktop. Keine Installation, kein npm und kein Build-Schritt nötig.
 
-## Lokal starten
-Im Projektordner ausführen:
+## Lokale Vorschau
+Im Ordner einen lokalen Webserver starten:
 
 ```bash
 python -m http.server 8000
@@ -11,34 +11,28 @@ python -m http.server 8000
 
 Dann `http://localhost:8000` öffnen.
 
-## Auf GitHub Pages veröffentlichen
-1. Ein neues GitHub-Repository erstellen, z. B. `pimmldigg-catcher`.
-2. **Den gesamten Inhalt dieses Ordners** hochladen. `index.html` muss direkt im Repository-Hauptverzeichnis liegen.
-3. Im Repository **Settings → Pages** öffnen.
-4. Unter **Build and deployment** `Deploy from a branch` wählen.
-5. Branch `main` und Ordner `/(root)` auswählen und speichern.
-6. Die von GitHub Pages angezeigte HTTPS-Adresse öffnen.
+## Veröffentlichung auf GitHub Pages
+1. Alle Dateien aus diesem Ordner direkt ins Hauptverzeichnis des GitHub-Repositories hochladen.
+2. **Settings → Pages** öffnen.
+3. **Deploy from a branch** auswählen.
+4. Branch `main`, Ordner `/(root)` auswählen und speichern.
+5. Die von GitHub Pages angezeigte HTTPS-Adresse öffnen.
 
-Keine Installation und kein Build-Prozess erforderlich.
+## Spiel
+- Vor dem Start im Menü eine von vier Welten auswählen.
+- Die Links-/Rechts-Tasten sind direkt oberhalb des Spielfelds sichtbar.
+- Für Neigungssteuerung die Schaltfläche **NEIGUNG** antippen und die Sensorfreigabe bestätigen.
+- Ton über die Taste **♪ Ton an/aus** oben schalten. Der Ton wird nach dem ersten Start-Klick freigegeben.
+- Tastatur: Pfeiltasten oder `A` / `D`.
+- Pause: Taste oben rechts oder Browser-Tab wechseln.
 
-## Steuerung
-- **Smartphone:** „Neigung aktivieren“ antippen und die Sensorfreigabe erteilen. Zum Lenken das Gerät links/rechts kippen.
-- **Touch:** Links-/Rechts-Taste gedrückt halten.
-- **Tastatur:** Pfeiltasten oder `A` / `D`.
-- **Pause:** Schaltfläche oben rechts oder Browser-Tab wechseln.
+Die Neigungssteuerung benötigt HTTPS (GitHub Pages) oder localhost. Falls der Browser keinen Bewegungssensor liefert, funktionieren die Links-/Rechts-Tasten weiterhin.
 
-iOS verlangt die Sensorfreigabe nach einer bewussten Benutzeraktion. Die Neigungssteuerung benötigt HTTPS (GitHub Pages) oder localhost. Touch und Tastatur bleiben als Fallback verfügbar.
+## Welten
+1. Neon-Nacht mit pinken Neon-Sammelobjekten.
+2. Nyan-Galaxie mit Pixel-Regenbogenkatze und Sternen.
+3. Schoko-Stadt am Tag mit Schokoladentafeln.
+4. Palmenstrand mit tropischen Cocktail-Sammelobjekten.
 
-## Projektstruktur
-```text
-.
-├── index.html
-├── style.css
-├── game.js
-├── manifest.webmanifest
-├── favicon.svg
-├── .nojekyll
-├── pimmldigg-head.png
-```
-
-Der Bestwert wird lokal im Browser über `localStorage` gespeichert. Das freigestellte Charakterbild liegt im Projekt unter `assets/`.
+## Dateien
+Alle Dateien liegen absichtlich auf derselben Ebene im Hauptverzeichnis. Es gibt keine Unterordner.

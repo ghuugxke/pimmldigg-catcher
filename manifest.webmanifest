@@ -1,7 +1,7 @@
 {
   "name": "Pimmldigg Catcher",
   "short_name": "Pimmldigg",
-  "description": "Neon-Nacht Jump'n'Run",
+  "description": "Neon Jump'n'Run mit vier Welten",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#090516",
