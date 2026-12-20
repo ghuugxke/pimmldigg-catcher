@@ -85,3 +85,12 @@ Upload the updated project files to the existing GitHub Pages repository. Keep t
 - Jump, spring, collect, start and game-over sounds now share the soundtrack's musical key and use softer rounded envelopes.
 - Reworked the World 1 collectible into a clearer glossy cartoon mascot.
 - Service-worker cache generation is now `pimmldigg-runtime-v6`; the new soundtrack is precached.
+
+
+## Patch 9 – Audio mix controls and phone fit
+- Replaced the previous melody with an original 112 BPM modern arcade / synth-funk loop: restrained rhythm, warm bass, soft chord bed and sparse accents; no constant high-pitched tune.
+- Added separate **Music Volume** and **Effects Volume** sliders in Settings. Both values are saved on the device and apply immediately. Default levels are 20% music and 45% effects.
+- The top sound switch remains the master on/off control.
+- Added viewport zoom restrictions (pinch, double-tap and Ctrl+wheel fallbacks) for the game UI.
+- Tightened safe-area handling and responsive sizing so the game remains centered and fitted to the available phone display in portrait and landscape.
+- Service-worker cache generation is now `pimmldigg-runtime-v7`.

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#090516">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -95,6 +95,8 @@
         <div class="panel-heading"><div><p class="kicker" id="settingsKicker">FEINTUNING FÜR PROFIS</p><h2 id="settingsTitle">Einstellungen</h2></div><button id="settingsClose" class="close-button" type="button" aria-label="Schließen">×</button></div>
         <div class="setting-row"><div><strong id="languageLabel">Sprache</strong><small id="languageHint">Menü und Spieltexte</small></div><select id="languageSelect" class="language-select" aria-label="Sprache"><option value="de">Deutsch</option><option value="en">English</option></select></div>
         <div class="setting-row"><div><strong id="soundSettingLabel">Spiel-Sound</strong><small id="soundSettingHint">Musik und Soundeffekte</small></div><button id="settingsSoundBtn" class="setting-toggle" type="button">Ton an</button></div>
+        <div class="setting-row setting-range audio-range"><div><strong id="musicVolumeLabel">Musiklautstärke</strong><small id="musicVolumeHint">Hintergrundmusik</small><input id="musicVolume" type="range" min="0" max="100" step="1" value="20" aria-label="Musiklautstärke"></div><output id="musicVolumeValue">20%</output></div>
+        <div class="setting-row setting-range audio-range"><div><strong id="effectsVolumeLabel">Effektlautstärke</strong><small id="effectsVolumeHint">Sprünge, Sammelobjekte und Spielgeräusche</small><input id="effectsVolume" type="range" min="0" max="100" step="1" value="45" aria-label="Effektlautstärke"></div><output id="effectsVolumeValue">45%</output></div>
         <div class="setting-row"><div><strong id="tiltSettingLabel">Neigungssteuerung</strong><small id="tiltSettingHint">Bewegungssteuerung ein- oder ausschalten</small></div><button id="settingsTiltBtn" class="setting-toggle" type="button" aria-pressed="false">NEIGUNG AKTIVIEREN</button></div>
         <div class="setting-row"><div><strong id="tiltCalibrateLabel">Neigung kalibrieren</strong><small id="tiltCalibrateHint">Handy gerade halten und die Mitte neu setzen</small></div><button id="tiltCalibrateBtn" class="setting-toggle" type="button" disabled>MITTE SETZEN</button></div>
         <div class="setting-row setting-range"><div><strong id="tiltSensitivityLabel">Neigungs-Empfindlichkeit</strong><small id="tiltSensitivityHint">Wie stark das Handy reagieren soll</small><input id="tiltSensitivity" type="range" min="12" max="42" step="2" value="24"></div><output id="tiltValue">Mittel</output></div>

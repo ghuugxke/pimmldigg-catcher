@@ -18,7 +18,7 @@ de:{
  homeKicker:"NEON NIGHT ARCADE PRÄSENTIERT",homeSubtitle:"Vier Welten. Eine Mission. Möglichst elegant abstürzen.",mainStart:"SPIEL STARTEN",mainSettings:"EINSTELLUNGEN",mainHelp:"SPIELREGELN",homeTagline:"„Springen ist Pflicht. Würde ist optional.“",worldBack:"ZURÜCK ZUM STARTBILDSCHIRM",menuKicker:"WÄHLE DEINEN SPIELPLATZ",start:"WELT STARTEN",menuTip:"Links/rechts unten · Neigung optional · Ton oben ♪",tagline:"„Springen ist Pflicht. Würde ist optional.“",
  pauseKicker:"KURZE VERSCHNAUFPAUSE",paused:"Pausiert",resume:"WEITERHÜPFEN",worldMenu:"ZUR WELTAUSWAHL",
  overKicker:"DER ABSTIEG WAR UNGEPLANT",gameOver:"Game Over",points:"Punkte",collected:"Gesammelt",retry:"NOCHMAL SPIELEN",otherWorld:"ANDERE WELT WÄHLEN",
- settingsKicker:"FEINTUNING FÜR PROFIS",settings:"Einstellungen",close:"Schließen",language:"Sprache",languageHint:"Menü und Spieltexte",sound:"Spiel-Sound",soundHint:"Musik und Soundeffekte",tiltSetting:"Neigungssteuerung",tiltSettingHint:"Bewegungssteuerung ein- oder ausschalten",tiltCalibrateLabel:"Neigung kalibrieren",tiltCalibrateHint:"Handy gerade halten und die Mitte neu setzen",tiltCalibrate:"MITTE SETZEN",tiltCalibrated:"Neigung neu zentriert",tiltCalibratePrompt:"Mitte wird gesetzt · Handy kurz ruhig halten",tiltCalibrateNeed:"Neigung erst aktivieren",
+ settingsKicker:"FEINTUNING FÜR PROFIS",settings:"Einstellungen",close:"Schließen",language:"Sprache",languageHint:"Menü und Spieltexte",sound:"Spiel-Sound",soundHint:"Musik und Effekte getrennt einstellen",musicVolumeLabel:"Musiklautstärke",musicVolumeHint:"Lautstärke der Hintergrundmusik",effectsVolumeLabel:"Effektlautstärke",effectsVolumeHint:"Sprünge, Sammelobjekte und Spielgeräusche",tiltSetting:"Neigungssteuerung",tiltSettingHint:"Bewegungssteuerung ein- oder ausschalten",tiltCalibrateLabel:"Neigung kalibrieren",tiltCalibrateHint:"Handy gerade halten und die Mitte neu setzen",tiltCalibrate:"MITTE SETZEN",tiltCalibrated:"Neigung neu zentriert",tiltCalibratePrompt:"Mitte wird gesetzt · Handy kurz ruhig halten",tiltCalibrateNeed:"Neigung erst aktivieren",
  tiltSensitivity:"Neigungs-Empfindlichkeit",tiltSensitivityHint:"Wie stark das Handy reagieren soll",tip:"Tipp: Links/Rechts funktioniert immer. Für die Neigung Handy gerade halten und bei Bedarf neu kalibrieren. Auf dem iPhone einmal Sensorfreigabe erlauben.",
  done:"FERTIG",helpKicker:"DAS KLEINE SPIEL-HANDBUCH",faqTitle:"FAQ & Spielregeln",
  faqQ1:"Wie spiele ich?",faqA1:"Auf Plattformen landen, automatisch hochhüpfen und nicht nach unten rausfallen. Das klingt leicht. Ist es nicht. 😏",
@@ -36,7 +36,7 @@ en:{
  homeKicker:"NEON NIGHT ARCADE PRESENTS",homeSubtitle:"Four worlds. One mission. Make the most stylish crash possible.",mainStart:"START GAME",mainSettings:"SETTINGS",mainHelp:"HOW TO PLAY",homeTagline:"“Jumping is mandatory. Dignity is optional.”",worldBack:"BACK TO TITLE SCREEN",menuKicker:"PICK YOUR PLAYGROUND",start:"START WORLD",menuTip:"Left/right below · Tilt optional · Sound above ♪",tagline:"“Jumping is mandatory. Dignity is optional.”",
  pauseKicker:"QUICK BREATHER",paused:"Paused",resume:"KEEP BOUNCING",worldMenu:"BACK TO WORLDS",
  overKicker:"THAT LANDING WAS... UNPLANNED",gameOver:"Game Over",points:"Score",collected:"Collected",retry:"PLAY AGAIN",otherWorld:"CHOOSE ANOTHER WORLD",
- settingsKicker:"PRO-LEVEL TWEAKS",settings:"Settings",close:"Close",language:"Language",languageHint:"Menus and in-game text",sound:"Game sound",soundHint:"Music and sound effects",tiltSetting:"Tilt control",tiltSettingHint:"Turn motion steering on or off",tiltCalibrateLabel:"Recalibrate tilt",tiltCalibrateHint:"Hold your phone straight and set the center again",tiltCalibrate:"SET CENTER",tiltCalibrated:"Tilt re-centered",tiltCalibratePrompt:"Setting center · Hold your phone still briefly",tiltCalibrateNeed:"Enable tilt first",
+ settingsKicker:"PRO-LEVEL TWEAKS",settings:"Settings",close:"Close",language:"Language",languageHint:"Menus and in-game text",sound:"Game sound",soundHint:"Adjust music and effects separately",musicVolumeLabel:"Music volume",musicVolumeHint:"Background music level",effectsVolumeLabel:"Effects volume",effectsVolumeHint:"Jumps, collectibles and game sounds",tiltSetting:"Tilt control",tiltSettingHint:"Turn motion steering on or off",tiltCalibrateLabel:"Recalibrate tilt",tiltCalibrateHint:"Hold your phone straight and set the center again",tiltCalibrate:"SET CENTER",tiltCalibrated:"Tilt re-centered",tiltCalibratePrompt:"Setting center · Hold your phone still briefly",tiltCalibrateNeed:"Enable tilt first",
  tiltSensitivity:"Tilt sensitivity",tiltSensitivityHint:"How strongly your phone reacts",tip:"Tip: Left/right always works. Hold your phone upright to recalibrate tilt when needed. On iPhone, allow motion access once.",
  done:"DONE",helpKicker:"THE TINY GAME MANUAL",faqTitle:"FAQ & Rules",
  faqQ1:"How do I play?",faqA1:"Land on platforms, bounce automatically and do not fall off the bottom. Sounds easy. It isn't. 😏",
@@ -61,8 +61,8 @@ function applyLanguage(){
  $("pauseBtn").setAttribute("aria-label",language==="de"?"Spiel pausieren":"Pause game");
  $("leftBtn").setAttribute("aria-label",language==="de"?"Nach links bewegen":"Move left");
  $("rightBtn").setAttribute("aria-label",language==="de"?"Nach rechts bewegen":"Move right");
- ["homeKicker","homeSubtitle","mainStart","mainSettings","mainHelp","homeTagline","worldBack","menuKicker","start","menuTip","tagline","pauseKicker","paused","resume","worldMenu","overKicker","gameOver","points","collected","retry","otherWorld","settingsKicker","settings","language","languageHint","sound","soundHint","tiltSetting","tiltSettingHint","tiltCalibrateLabel","tiltCalibrateHint","tiltSensitivity","tiltSensitivityHint","tip","done","helpKicker","faqTitle","faqQ1","faqA1","faqQ2","faqA2","faqQ3","faqA3","faqQ4","faqA4","faqQ5","faqA5","allClear","left","right","footerSlogan","footerScore"].forEach(key=>{
-   const idMap={homeKicker:"homeKicker",homeSubtitle:"homeSubtitle",mainStart:"mainStartBtn",mainSettings:"homeSettingsBtn",mainHelp:"homeHelpBtn",homeTagline:"homeTagline",worldBack:"worldBackBtn",start:"startBtn",settings:"settingsTitle",done:"settingsDone",faqTitle:"helpTitle",allClear:"helpDone",worldMenu:"menuBtn",resume:"resumeBtn",retry:"againBtn",otherWorld:"overMenuBtn",paused:"pausedTitle",gameOver:"gameOverTitle",points:"finalPointsLabel",collected:"finalCollectedLabel",settingsKicker:"settingsKicker",helpKicker:"helpKicker",language:"languageLabel",languageHint:"languageHint",sound:"soundSettingLabel",soundHint:"soundSettingHint",tiltSetting:"tiltSettingLabel",tiltSettingHint:"tiltSettingHint",tiltCalibrateLabel:"tiltCalibrateLabel",tiltCalibrateHint:"tiltCalibrateHint",tiltSensitivity:"tiltSensitivityLabel",tiltSensitivityHint:"tiltSensitivityHint",tip:"settingsTip",left:"leftLabel",right:"rightLabel"};
+ ["homeKicker","homeSubtitle","mainStart","mainSettings","mainHelp","homeTagline","worldBack","menuKicker","start","menuTip","tagline","pauseKicker","paused","resume","worldMenu","overKicker","gameOver","points","collected","retry","otherWorld","settingsKicker","settings","language","languageHint","sound","soundHint","musicVolumeLabel","musicVolumeHint","effectsVolumeLabel","effectsVolumeHint","tiltSetting","tiltSettingHint","tiltCalibrateLabel","tiltCalibrateHint","tiltSensitivity","tiltSensitivityHint","tip","done","helpKicker","faqTitle","faqQ1","faqA1","faqQ2","faqA2","faqQ3","faqA3","faqQ4","faqA4","faqQ5","faqA5","allClear","left","right","footerSlogan","footerScore"].forEach(key=>{
+   const idMap={homeKicker:"homeKicker",homeSubtitle:"homeSubtitle",mainStart:"mainStartBtn",mainSettings:"homeSettingsBtn",mainHelp:"homeHelpBtn",homeTagline:"homeTagline",worldBack:"worldBackBtn",start:"startBtn",settings:"settingsTitle",done:"settingsDone",faqTitle:"helpTitle",allClear:"helpDone",worldMenu:"menuBtn",resume:"resumeBtn",retry:"againBtn",otherWorld:"overMenuBtn",paused:"pausedTitle",gameOver:"gameOverTitle",points:"finalPointsLabel",collected:"finalCollectedLabel",settingsKicker:"settingsKicker",helpKicker:"helpKicker",language:"languageLabel",languageHint:"languageHint",sound:"soundSettingLabel",soundHint:"soundSettingHint",musicVolumeLabel:"musicVolumeLabel",musicVolumeHint:"musicVolumeHint",effectsVolumeLabel:"effectsVolumeLabel",effectsVolumeHint:"effectsVolumeHint",tiltSetting:"tiltSettingLabel",tiltSettingHint:"tiltSettingHint",tiltCalibrateLabel:"tiltCalibrateLabel",tiltCalibrateHint:"tiltCalibrateHint",tiltSensitivity:"tiltSensitivityLabel",tiltSensitivityHint:"tiltSensitivityHint",tip:"settingsTip",left:"leftLabel",right:"rightLabel"};
    set(idMap[key]||key,key);
  });
  $("settingsClose").setAttribute("aria-label",tr("close"));
@@ -84,18 +84,20 @@ const ui={
  pauseBtn:$("pauseBtn"),soundBtn:$("soundBtn"),tiltBtn:$("tiltBtn"),tiltStatus:$("tiltStatus"),
  worldLabel:$("worldLabel"),settings:$("settingsLayer"),help:$("helpLayer")
 };
-const BEST_KEY="pimmldiggCatcherBestV2",SOUND_KEY="pimmldiggCatcherSound";
+const BEST_KEY="pimmldiggCatcherBestV2",SOUND_KEY="pimmldiggCatcherSound",MUSIC_VOL_KEY="pimmldiggMusicVolume",EFFECTS_VOL_KEY="pimmldiggEffectsVolume";
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rand=(a,b)=>a+Math.random()*(b-a);
 let state="title",worldIndex=0,raf=0,last=0,elapsed=0,score=0,tokens=0,travel=0,best=readBest();
 let player,platforms=[],pickups=[],particles=[],stars=[];
 let left=false,right=false,keyboardLeft=false,keyboardRight=false,tiltEnabled=false,tiltPending=false,tiltX=0,neutralGamma=null,lastSensor=0,tiltRequestToken=0,centerSince=0,lastCenterSync=0,calibrationRequested=false;
-let soundOn=readSound(),audio=null;
+let soundOn=readSound(),audio=null,musicVolume=readVolume(MUSIC_VOL_KEY,20),effectsVolume=readVolume(EFFECTS_VOL_KEY,45);
 let tiltSensitivity=readSensitivity(),overlayReturnState="title";
 ui.best.textContent=best;
 function readBest(){try{return +(localStorage.getItem(BEST_KEY)||0)}catch(_){return 0}}
 function saveBest(){try{localStorage.setItem(BEST_KEY,String(best))}catch(_){}}
 function readSound(){try{return localStorage.getItem(SOUND_KEY)!=="off"}catch(_){return true}}
 function readSensitivity(){try{return clamp(+(localStorage.getItem("pimmldiggTiltSensitivity")||24),12,42)}catch(_){return 24}}
+function readVolume(key,fallback){try{const stored=localStorage.getItem(key);return stored===null?fallback:clamp(+stored,0,100)}catch(_){return fallback}}
+function saveVolume(key,value){try{localStorage.setItem(key,String(value))}catch(_){}}
 function round(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
 function screen(which){
  ui.home.classList.toggle("hidden",which!=="title");
@@ -131,7 +133,7 @@ function createAudio(){
  return audio;
 }
 function sfxTone(freq,delay=0,duration=.17,volume=.018,wave="triangle",endFreq=null){
- if(!soundOn)return;
+ if(!soundOn||effectsVolume<=0)return;
  const ac=createAudio();if(!ac)return;
  const when=ac.currentTime+delay;
  const osc=ac.createOscillator(),filter=ac.createBiquadFilter(),gain=ac.createGain();
@@ -139,24 +141,24 @@ function sfxTone(freq,delay=0,duration=.17,volume=.018,wave="triangle",endFreq=n
  if(endFreq)osc.frequency.exponentialRampToValueAtTime(Math.max(1,endFreq),when+duration*.88);
  filter.type="lowpass";filter.frequency.setValueAtTime(wave==="triangle"?2300:3300,when);filter.Q.value=.25;
  gain.gain.setValueAtTime(.0001,when);
- gain.gain.linearRampToValueAtTime(volume,when+.012);
+ gain.gain.linearRampToValueAtTime(volume*(effectsVolume/45),when+.012);
  gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
  osc.connect(filter);filter.connect(gain);gain.connect(ac.destination);
  osc.start(when);osc.stop(when+duration+.025);
 }
 function musicElement(){return $("backgroundMusic")}
 function playMusic(restart=false){
- if(!soundOn)return;
+ if(!soundOn||musicVolume<=0)return;
  const track=musicElement();if(!track)return;
- prepareAudioSession();track.volume=.28;
+ prepareAudioSession();track.volume=musicVolume/100;
  if(restart){try{track.currentTime=0}catch(_){}}
  const playPromise=track.play();
  if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(()=>{});
 }
 function pauseMusic(){const track=musicElement();if(track&&!track.paused)track.pause()}
 function soundEffect(kind){
- if(!soundOn)return;
- // Every effect stays in the same C-major palette as the soundtrack.
+ if(!soundOn||effectsVolume<=0)return;
+ // Short effects sit underneath the music and never dominate the mix.
  if(kind==="jump"){
    sfxTone(245,0,.14,.018,"triangle",415);
    sfxTone(659,.035,.075,.0048,"sine",784);
@@ -177,7 +179,7 @@ function soundEffect(kind){
  }
 }
 function updateSoundButton(){ui.soundBtn.classList.toggle("sound-on",soundOn);ui.soundBtn.classList.toggle("sound-off",!soundOn);ui.soundBtn.innerHTML=soundOn?`♪ <span>${tr("soundOn")}</span>`:`♪ <span>${tr("soundOff")}</span>`;ui.soundBtn.setAttribute("aria-label",soundOn?tr("soundOnAria"):tr("soundOffAria"))}
-function toggleSound(){soundOn=!soundOn;try{localStorage.setItem(SOUND_KEY,soundOn?"on":"off")}catch(_){}updateSoundButton();syncSettings();if(soundOn){createAudio();if(state==="playing")playMusic(false);soundEffect("collect")}else pauseMusic()}
+function toggleSound(){soundOn=!soundOn;try{localStorage.setItem(SOUND_KEY,soundOn?"on":"off")}catch(_){}updateSoundButton();syncSettings();if(soundOn){createAudio();if(state==="playing")playMusic(false)}else pauseMusic()}
 function makePlatform(y,first=false){let w=first?116:rand(76,105),p={x:first?(W-w)/2:rand(10,W-w-10),y,w,h:13,type:first?"normal":(Math.random()<.13?"spring":Math.random()<.15?"moving":"normal"),phase:rand(0,6.28),baseX:0,range:rand(22,48)};p.baseX=p.x;return p}
 function pickup(p){return{x:p.x+p.w/2,y:p.y-rand(42,59),phase:rand(0,6.28),alive:true}}
 function reset(){score=tokens=travel=elapsed=0;player={x:W/2,y:584,vx:0,vy:-10.9,w:62,h:90};platforms=[makePlatform(655,true)];pickups=[];particles=[];let y=565;for(let i=0;i<9;i++){let p=makePlatform(y);platforms.push(p);if(i%2===0||Math.random()<.33)pickups.push(pickup(p));y-=rand(83,104)}updateHud()}
@@ -362,6 +364,8 @@ function showTitle(){cancelAnimationFrame(raf);pauseMusic();releaseAllDirectionP
 function syncSettings(){
  $("settingsSoundBtn").textContent=soundOn?tr("soundOn"):tr("soundOff");
  $("settingsSoundBtn").classList.toggle("setting-on",soundOn);
+ $("musicVolume").value=String(musicVolume);$("musicVolumeValue").textContent=musicVolume+"%";
+ $("effectsVolume").value=String(effectsVolume);$("effectsVolumeValue").textContent=effectsVolume+"%";
  updateTiltButton();
  $("tiltSensitivity").value=String(tiltSensitivity);
  $("tiltValue").textContent=tiltSensitivity<=18?tr("gentle"):tiltSensitivity>=34?tr("direct"):tr("medium");
@@ -377,6 +381,14 @@ function changeSensitivity(value){
  try{localStorage.setItem("pimmldiggTiltSensitivity",String(tiltSensitivity))}catch(_){}
  syncSettings();
 }
+function changeMusicVolume(value){
+ musicVolume=clamp(+value,0,100);saveVolume(MUSIC_VOL_KEY,musicVolume);
+ const track=musicElement();if(track)track.volume=musicVolume/100;
+ if(soundOn&&state==="playing"&&musicVolume>0&&track?.paused)playMusic(false);
+ syncSettings();
+}
+function changeEffectsVolume(value){effectsVolume=clamp(+value,0,100);saveVolume(EFFECTS_VOL_KEY,effectsVolume);syncSettings()}
+
 function setTilt(key){ui.tiltStatus.textContent=tr(key)}
 function orientation(e){
  if(!tiltEnabled||typeof e.gamma!=="number")return;
@@ -503,6 +515,13 @@ window.addEventListener("blur",releaseAllDirectionPointers);
 window.addEventListener("pagehide",releaseAllDirectionPointers);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)releaseAllDirectionPointers()});
 document.addEventListener("selectstart",e=>{if(e.target.closest?.(".app"))e.preventDefault()});
+// Disable pinch/double-tap zoom inside the installed game UI on mobile Safari.
+document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});
+document.addEventListener("gesturechange",e=>e.preventDefault(),{passive:false});
+document.addEventListener("gestureend",e=>e.preventDefault(),{passive:false});
+document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener("wheel",e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+
 document.addEventListener("contextmenu",e=>{if(e.target.closest?.(".app"))e.preventDefault()});
 const keyDir={ArrowLeft:-1,KeyA:-1,ArrowRight:1,KeyD:1};
 window.addEventListener("keydown",e=>{
@@ -528,6 +547,8 @@ $("helpBtn").addEventListener("click",()=>openUtility("help"));
 ["settingsClose","settingsDone","helpClose","helpDone"].forEach(id=>$(id).addEventListener("click",closeUtility));
 $("settingsSoundBtn").addEventListener("click",()=>{toggleSound();syncSettings()});
 $("settingsTiltBtn").addEventListener("click",enableTilt);
+$("musicVolume").addEventListener("input",e=>changeMusicVolume(e.target.value));
+$("effectsVolume").addEventListener("input",e=>changeEffectsVolume(e.target.value));
 $("tiltCalibrateBtn").addEventListener("click",calibrateTilt);
 $("tiltSensitivity").addEventListener("input",e=>changeSensitivity(e.target.value));
 $("languageSelect").addEventListener("change",e=>changeLanguage(e.target.value));
