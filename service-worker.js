@@ -9,7 +9,7 @@
 
 "use strict";
 
-const CACHE_NAME = "pimmldigg-runtime-v1";
+const CACHE_NAME = "pimmldigg-runtime-v5";
 
 const APP_SHELL = [
   "./",

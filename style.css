@@ -45,3 +45,29 @@ footer{display:flex;justify-content:space-between;gap:4px;color:#766b91;font:7px
 @media(max-height:740px){.app{gap:3px}.game{width:min(100%,calc((100dvh - 150px)*.56757))}.world-card{min-height:54px}.world-art{height:34px}.menu-panel{padding:8px}.world-grid{gap:5px;margin:5px 0}.control-bar{min-height:41px}.direction{height:38px}.tilt{height:30px}.panel{padding:9px}.utility-panel{padding:12px}.faq-list{max-height:48dvh}}
 @media(max-width:350px){.control-bar{grid-template-columns:56px 1fr 56px;gap:5px}.world-card{grid-template-columns:28px 1fr;column-gap:4px;padding:4px}.world-art{width:27px;height:32px;font-size:17px}.world-card strong{font-size:9px}.world-card small{font-size:7px}.top-button{padding:0 5px;font-size:10px}.utility{width:29px;min-width:29px}}
 @media(orientation:landscape) and (max-height:520px){body{padding:2px 8px}.app{gap:2px}.topbar{min-height:29px}.hud>div{padding:2px 6px}.game{width:min(100%,calc((100dvh - 112px)*.56757))}.control-bar{min-height:33px}.direction{height:31px}.tilt{height:26px}.world-card{min-height:47px}.panel{padding:7px}.world-grid{margin:3px 0}.faq-list{max-height:40dvh}}
+
+.language-select{min-width:100px;padding:7px 9px;border:1px solid #a77bd366;border-radius:9px;background:#24183c;color:#fff;font:700 10px system-ui}
+.language-select:focus{outline:2px solid #66f5ef;outline-offset:2px}
+
+/* Kleine, stimmige Mini-Vorschauen für die beiden Nachthimmel-Welten. */
+.night-art{
+  background:
+    radial-gradient(circle at 75% 22%,#fff5b8 0 2px,transparent 3px),
+    radial-gradient(circle at 28% 30%,#e7eaff 0 1px,transparent 2px),
+    linear-gradient(155deg,transparent 20%,#31eac055 42%,#9f68ff44 58%,transparent 77%),
+    linear-gradient(#080b24,#21104a 75%,#43205b);
+  box-shadow:inset 0 0 16px #36f4d522;
+}
+.galaxy-art{
+  background:
+    radial-gradient(circle at 22% 25%,#fff 0 1.4px,transparent 2px),
+    radial-gradient(circle at 78% 72%,#fff 0 1px,transparent 2px),
+    radial-gradient(ellipse at 48% 48%,#fff1c8 0 2px,#e6aaff 4px,#8d6aff55 9px,transparent 22px),
+    radial-gradient(circle at 76% 25%,#72e9ff 0 5px,#416ab9 7px,transparent 10px),
+    linear-gradient(135deg,#080d2c,#29206d 55%,#6a287e);
+  box-shadow:inset 0 0 16px #8f7cff45;
+}
+.setting-toggle:disabled{opacity:.55;cursor:wait}
+.setting-toggle.tilt-setting-active{color:#b4fff8;border-color:#66f5ef;background:#173c48}
+
+.setting-toggle:disabled{opacity:.42;cursor:not-allowed}
