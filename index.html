@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090516">
-  <meta name="description" content="Pimmldigg Catcher: ein neonbuntes HTML5-Jump'n'Run mit vier Welten.">
+  <meta name="description" content="Pimmldigg Catcher: vier verrückte Welten, Sound und Neon-Action.">
   <title>Pimmldigg Catcher</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
@@ -20,6 +20,8 @@
       <p id="worldLabel" class="world-label">Welt 1 · Neon-Nacht</p>
     </div>
     <div class="top-actions">
+      <button id="helpBtn" class="top-button utility" type="button" aria-label="Hilfe und FAQ" title="Hilfe und FAQ">?</button>
+      <button id="settingsBtn" class="top-button utility" type="button" aria-label="Einstellungen" title="Einstellungen">⚙</button>
       <button id="soundBtn" class="top-button sound-on" type="button" aria-label="Ton ausschalten" title="Ton ein/aus">♪ <span>Ton an</span></button>
       <button id="pauseBtn" class="top-button pause" type="button" aria-label="Spiel pausieren" disabled>Ⅱ</button>
     </div>
@@ -29,15 +31,6 @@
     <div><small>Punkte</small><b id="score">0</b></div>
     <div><small>Sammlungen</small><b id="tokens">0</b></div>
     <div><small>Bestwert</small><b id="best">0</b></div>
-  </section>
-
-  <section class="control-bar" aria-label="Steuerung">
-    <button id="leftBtn" class="direction" type="button" aria-label="Nach links bewegen"><b>←</b><small>LINKS</small></button>
-    <div class="control-center">
-      <button id="tiltBtn" class="tilt" type="button">⌁ <span>NEIGUNG</span></button>
-      <p id="tiltStatus" role="status">Handy neigen oder Tasten drücken</p>
-    </div>
-    <button id="rightBtn" class="direction" type="button" aria-label="Nach rechts bewegen"><b>→</b><small>RECHTS</small></button>
   </section>
 
   <section class="game" aria-label="Spielbereich">
@@ -50,43 +43,57 @@
         <p class="kicker">WÄHLE DEINEN SPIELPLATZ</p>
         <h2>Pimmldigg <span>Catcher</span></h2>
         <div class="world-grid" role="group" aria-label="Weltenauswahl">
-          <button class="world-card selected" data-world="0" type="button" aria-pressed="true">
-            <span class="world-art night-art">🌙</span><strong>Welt 1</strong><small>Neon-Nacht</small>
-          </button>
-          <button class="world-card" data-world="1" type="button" aria-pressed="false">
-            <span class="world-art galaxy-art">🌈</span><strong>Welt 2</strong><small>Nyan-Galaxie</small>
-          </button>
-          <button class="world-card" data-world="2" type="button" aria-pressed="false">
-            <span class="world-art city-art">🍫</span><strong>Welt 3</strong><small>Schoko-Stadt</small>
-          </button>
-          <button class="world-card" data-world="3" type="button" aria-pressed="false">
-            <span class="world-art beach-art">🍹</span><strong>Welt 4</strong><small>Palmenstrand</small>
-          </button>
+          <button class="world-card selected" data-world="0" type="button" aria-pressed="true"><span class="world-art night-art">🌙</span><strong>Welt 1</strong><small>Neon-Nacht</small></button>
+          <button class="world-card" data-world="1" type="button" aria-pressed="false"><span class="world-art galaxy-art">🌈</span><strong>Welt 2</strong><small>Nyan-Galaxie</small></button>
+          <button class="world-card" data-world="2" type="button" aria-pressed="false"><span class="world-art city-art">🍫</span><strong>Welt 3</strong><small>Schoko-Stadt</small></button>
+          <button class="world-card" data-world="3" type="button" aria-pressed="false"><span class="world-art beach-art">🍹</span><strong>Welt 4</strong><small>Palmenstrand</small></button>
         </div>
         <button id="startBtn" class="primary" type="button">WELT STARTEN <span>↗</span></button>
-        <p class="menu-tip">Steuerung bleibt immer sichtbar · Ton über ♪ oben ein/aus</p>
+        <p class="menu-tip">Links/rechts unten · Neigung optional · Ton oben ♪</p>
+        <p class="tagline">„Springen ist Pflicht. Würde ist optional.“</p>
       </div>
     </div>
 
     <div id="pauseLayer" class="layer hidden">
-      <div class="panel compact">
-        <p class="kicker">KURZE VERSCHNAUFPAUSE</p><h2>Pausiert</h2>
-        <button id="resumeBtn" class="primary" type="button">WEITERHÜPFEN</button>
-        <button id="menuBtn" class="secondary" type="button">ZUR WELTAUSWAHL</button>
-      </div>
+      <div class="panel compact"><p class="kicker">KURZE VERSCHNAUFPAUSE</p><h2>Pausiert</h2><button id="resumeBtn" class="primary" type="button">WEITERHÜPFEN</button><button id="menuBtn" class="secondary" type="button">ZUR WELTAUSWAHL</button></div>
     </div>
 
     <div id="overLayer" class="layer hidden">
-      <div class="panel compact">
-        <p class="kicker">DER ABSTIEG WAR UNGEPLANT</p><h2>Game Over</h2>
-        <p class="result-line">Punkte: <b id="finalScore">0</b><br>Gesammelt: <b id="finalTokens">0</b></p>
-        <button id="againBtn" class="primary" type="button">NOCHMAL SPIELEN <span>↻</span></button>
-        <button id="overMenuBtn" class="secondary" type="button">ANDERE WELT WÄHLEN</button>
+      <div class="panel compact"><p class="kicker">DER ABSTIEG WAR UNGEPLANT</p><h2>Game Over</h2><p class="result-line">Punkte: <b id="finalScore">0</b><br>Gesammelt: <b id="finalTokens">0</b></p><button id="againBtn" class="primary" type="button">NOCHMAL SPIELEN <span>↻</span></button><button id="overMenuBtn" class="secondary" type="button">ANDERE WELT WÄHLEN</button></div>
+    </div>
+
+    <div id="settingsLayer" class="layer hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="panel utility-panel">
+        <div class="panel-heading"><div><p class="kicker">FEINTUNING FÜR PROFIS</p><h2 id="settingsTitle">Einstellungen</h2></div><button id="settingsClose" class="close-button" type="button" aria-label="Schließen">×</button></div>
+        <div class="setting-row"><div><strong>Spiel-Sound</strong><small>Musik und Soundeffekte</small></div><button id="settingsSoundBtn" class="setting-toggle" type="button">Ton an</button></div>
+        <div class="setting-row setting-range"><div><strong>Neigungs-Empfindlichkeit</strong><small>Wie stark das Handy reagieren soll</small><input id="tiltSensitivity" type="range" min="12" max="42" step="2" value="24"></div><output id="tiltValue">Mittel</output></div>
+        <div class="setting-note">Tipp: Die Links-/Rechts-Tasten unten funktionieren auch ohne Sensorfreigabe. Die Neigung muss auf dem iPhone einmal ausdrücklich erlaubt werden.</div>
+        <button id="settingsDone" class="primary" type="button">FERTIG</button>
+      </div>
+    </div>
+
+    <div id="helpLayer" class="layer hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="panel utility-panel help-panel">
+        <div class="panel-heading"><div><p class="kicker">DAS KLEINE SPIEL-HANDBUCH</p><h2 id="helpTitle">FAQ & Spielregeln</h2></div><button id="helpClose" class="close-button" type="button" aria-label="Schließen">×</button></div>
+        <div class="faq-list">
+          <details open><summary>Wie spiele ich?</summary><p>Auf Plattformen landen, automatisch hochhüpfen und nicht nach unten rausfallen. Das klingt leicht. Ist es nicht. 😏</p></details>
+          <details><summary>Wie steuere ich?</summary><p>Die Pfeile unter dem Spielfeld gedrückt halten oder oben die Neigungsfunktion aktivieren. Am Rechner gehen ←, →, A und D.</p></details>
+          <details><summary>Was bringen die Sammelobjekte?</summary><p>Jedes Objekt bringt 250 Bonuspunkte. In jeder Welt gibt es ein eigenes Sammelmotiv.</p></details>
+          <details><summary>Warum ist das Spiel so geil?</summary><p>Vier Welten, eine ziemlich wilde Hauptfigur, Nyan Cat, Schokolade, Cocktails und ein Soundtrack, der sich für größer hält als er ist. Reicht als wissenschaftliche Begründung.</p></details>
+          <details><summary>Wird mein Rekord gespeichert?</summary><p>Ja, lokal in diesem Browser auf deinem Gerät. Beim Löschen der Website-Daten kann er verschwinden.</p></details>
+        </div>
+        <button id="helpDone" class="primary" type="button">ALLES KLAR!</button>
       </div>
     </div>
   </section>
 
-  <footer><span>✦ Vier Welten</span><span>HTML5 · Canvas</span><span>Highscore lokal gespeichert</span></footer>
+  <section class="control-bar" aria-label="Steuerung">
+    <button id="leftBtn" class="direction" type="button" aria-label="Nach links bewegen"><b>←</b><small>LINKS</small></button>
+    <div class="control-center"><button id="tiltBtn" class="tilt" type="button">⌁ <span>NEIGUNG AKTIVIEREN</span></button><p id="tiltStatus" role="status">Handy neigen oder Pfeile drücken</p></div>
+    <button id="rightBtn" class="direction" type="button" aria-label="Nach rechts bewegen"><b>→</b><small>RECHTS</small></button>
+  </section>
+
+  <footer><span>✦ Vier Welten, null Langeweile</span><span>HTML5 · Canvas</span><span>Highscore lokal</span></footer>
 </main>
 </body>
 </html>
