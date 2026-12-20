@@ -74,3 +74,14 @@ Upload the updated project files to the existing GitHub Pages repository. Keep t
 - Added a manual **Set Center / Mitte setzen** control in Settings for deliberate recalibration.
 - Collectibles still award exactly **50 bonus points**.
 - Service-worker cache generation is now `pimmldigg-runtime-v5`.
+
+
+## Patch 8 – iPhone controls, new main menu and soundtrack
+- Added a dedicated title screen with **Start Game**, Settings and How to Play, followed by the separate world selector.
+- Menu panels, labels and world cards are larger and easier to use on an iPhone.
+- iOS text selection and the long-press context menu are disabled inside the game UI.
+- Direction controls now use pointer capture plus global pointer-up/cancel handling. Press states are cleared on release, app blur, page hide and visibility changes; no `pointerleave` dependency remains.
+- Replaced the previous synthesized note loop with an original, warm, playful 108 BPM arcade soundtrack (C major) with plucked melody, soft bass and restrained percussion.
+- Jump, spring, collect, start and game-over sounds now share the soundtrack's musical key and use softer rounded envelopes.
+- Reworked the World 1 collectible into a clearer glossy cartoon mascot.
+- Service-worker cache generation is now `pimmldigg-runtime-v6`; the new soundtrack is precached.

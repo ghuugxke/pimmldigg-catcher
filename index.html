@@ -16,6 +16,7 @@
   <script src="pwa.js" defer></script>
 </head>
 <body>
+  <audio id="backgroundMusic" preload="auto" loop playsinline src="game-music.mp3"></audio>
 <main class="app">
   <header class="topbar">
     <div class="brand">
@@ -42,7 +43,29 @@
       Dein Browser unterstützt Canvas nicht.
     </canvas>
 
-    <div id="startLayer" class="layer">
+    <div id="homeLayer" class="layer">
+      <div class="panel home-panel">
+        <p class="kicker" id="homeKicker">NEON NIGHT ARCADE PRESENTS</p>
+        <div class="home-logo">Pimmldigg <span>Catcher</span></div>
+        <p class="home-subtitle" id="homeSubtitle">Vier Welten. Eine Mission. Möglichst elegant abstürzen.</p>
+        <div class="home-scene" aria-hidden="true">
+          <div class="home-orbit orbit-one"></div>
+          <div class="home-orbit orbit-two"></div>
+          <div class="home-planet planet-one"></div>
+          <div class="home-planet planet-two"></div>
+          <div class="home-star star-one">✦</div><div class="home-star star-two">✧</div><div class="home-star star-three">✦</div>
+          <img class="home-hero" src="pimmldigg-head.png" alt="">
+        </div>
+        <button id="mainStartBtn" class="primary home-primary" type="button">SPIEL STARTEN <span>↗</span></button>
+        <div class="home-actions">
+          <button id="homeSettingsBtn" class="secondary home-secondary" type="button">⚙ EINSTELLUNGEN</button>
+          <button id="homeHelpBtn" class="secondary home-secondary" type="button">? SPIELREGELN</button>
+        </div>
+        <p class="tagline" id="homeTagline">„Springen ist Pflicht. Würde ist optional.“</p>
+      </div>
+    </div>
+
+    <div id="startLayer" class="layer hidden">
       <div class="panel menu-panel">
         <p class="kicker" id="menuKicker">WÄHLE DEINEN SPIELPLATZ</p>
         <h2>Pimmldigg <span>Catcher</span></h2>
@@ -53,6 +76,7 @@
           <button class="world-card" data-world="3" type="button" aria-pressed="false"><span class="world-art beach-art">🍹</span><strong>Welt 4</strong><small>Palmenstrand</small></button>
         </div>
         <button id="startBtn" class="primary" type="button">WELT STARTEN <span>↗</span></button>
+        <button id="worldBackBtn" class="secondary world-back" type="button">ZURÜCK ZUM STARTBILDSCHIRM</button>
         <p class="menu-tip" id="menuTip">Links/rechts unten · Neigung optional · Ton oben ♪</p>
         <p class="tagline" id="tagline">„Springen ist Pflicht. Würde ist optional.“</p>
       </div>

@@ -71,3 +71,66 @@ footer{display:flex;justify-content:space-between;gap:4px;color:#766b91;font:7px
 .setting-toggle.tilt-setting-active{color:#b4fff8;border-color:#66f5ef;background:#173c48}
 
 .setting-toggle:disabled{opacity:.42;cursor:not-allowed}
+
+/* iOS touch hardening: the control labels must never become selected text. */
+html,body,.app,.app *:not(input):not(select):not(textarea){
+  -webkit-user-select:none !important;
+  user-select:none !important;
+  -webkit-touch-callout:none !important;
+}
+button,.direction,.world-card,canvas,.game{
+  -webkit-user-select:none !important;
+  user-select:none !important;
+  -webkit-touch-callout:none !important;
+  -webkit-user-drag:none;
+  touch-action:manipulation;
+}
+.direction{touch-action:none;cursor:default}
+.direction:focus:not(:focus-visible){outline:none}
+.direction b,.direction small{pointer-events:none}
+button *{pointer-events:none}
+.app.is-menu .hud,.app.is-menu .control-bar,.app.is-menu footer,.app.is-menu #pauseBtn{display:none}
+.app.is-menu .world-label{display:none}
+.app.is-menu .game{width:min(100%,calc((100dvh - 95px)*.56757))}
+.home-panel{width:min(100%,390px);padding:21px 19px 18px;gap:6px}
+.home-logo{font-size:clamp(29px,8vw,42px);line-height:.98;font-weight:900;letter-spacing:-.075em;text-shadow:0 0 20px #ff42d54a}
+.home-logo span{color:var(--pink);text-shadow:0 0 22px #ff55d580}
+.home-subtitle{margin:8px 0 0;color:#d4c7e9;font-size:12px;line-height:1.45}
+.home-scene{position:relative;height:188px;margin:6px 0 12px;overflow:hidden;border:1px solid #8e68dc55;border-radius:17px;
+  background:radial-gradient(ellipse at 50% 48%,#7435a855,transparent 58%),linear-gradient(145deg,#090b2c,#1b1042 55%,#300e46)}
+.home-scene:before,.home-scene:after{content:"";position:absolute;border-radius:50%;filter:blur(1px)}
+.home-scene:before{width:3px;height:3px;left:15%;top:23%;background:#fff;box-shadow:42px 25px #fff,88px 82px #d5caff,246px 29px #fff,310px 120px #8dfaff,350px 48px #fff}
+.home-scene:after{width:120px;height:120px;right:9%;top:14%;border:1px solid #b68bff66;box-shadow:0 0 22px #a35bff33}
+.home-orbit{position:absolute;border:1px solid #9a7aff64;border-radius:50%;transform:rotate(-25deg)}
+.orbit-one{width:245px;height:82px;left:17%;top:53px}
+.orbit-two{width:315px;height:120px;left:7%;top:31px;border-color:#70e8ff48}
+.home-planet{position:absolute;border-radius:50%;box-shadow:0 0 20px currentColor}
+.planet-one{width:36px;height:36px;right:17%;top:41px;color:#b486ff;background:radial-gradient(circle at 30% 25%,#ffe8ff,#bb75ff 35%,#4b237d 78%)}
+.planet-two{width:19px;height:19px;left:17%;bottom:35px;color:#61efff;background:radial-gradient(circle at 30% 25%,#e6ffff,#59d6ef 40%,#23608e)}
+.home-hero{position:absolute;width:118px;height:118px;object-fit:cover;object-position:center 38%;left:50%;top:50%;transform:translate(-50%,-48%);border-radius:50%;border:3px solid #f6d5ff;box-shadow:0 0 0 7px #b15fff30,0 0 32px #ff58d788}
+.home-star{position:absolute;color:#fff4bb;text-shadow:0 0 12px #fff5b4}
+.star-one{top:22px;left:27%;font-size:18px}.star-two{top:65px;right:30%;font-size:22px}.star-three{bottom:18px;left:34%;font-size:14px}
+.home-primary{min-height:48px;font-size:14px}
+.home-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.home-secondary{min-height:39px;margin-top:8px;font-size:10px}
+.home-panel .tagline{margin-top:11px;font-size:11px}
+.menu-panel{width:min(100%,390px);padding:18px 17px 15px}
+.menu-panel h2{font-size:clamp(27px,7vw,36px);margin:7px 0 13px}
+.world-grid{gap:9px;margin:10px 0 12px}
+.world-card{min-height:78px;grid-template-columns:42px 1fr;column-gap:9px;padding:8px;border-radius:13px}
+.world-card.selected{padding:7px}
+.world-art{width:40px;height:50px;border-radius:10px;font-size:25px}
+.world-card strong{font-size:12px}.world-card small{font-size:10px}
+.menu-tip{font-size:10px;margin-top:8px}.tagline{font-size:11px}
+.primary{min-height:42px;font-size:13px}
+.world-back{min-height:34px;margin-top:8px;font-size:10px}
+@media(max-height:740px){
+ .home-panel{padding:13px}.home-scene{height:142px;margin:3px 0 7px}.home-hero{width:94px;height:94px}
+ .menu-panel{padding:11px}.menu-panel h2{font-size:27px;margin:4px 0 8px}
+ .world-card{min-height:62px;grid-template-columns:35px 1fr;padding:6px}
+ .world-art{width:33px;height:40px;font-size:21px}
+ .world-card strong{font-size:11px}.world-card small{font-size:9px}
+ .world-grid{gap:6px;margin:6px 0 8px}
+}
+
+input,select,textarea{-webkit-user-select:auto !important;user-select:auto !important;-webkit-touch-callout:default !important}
