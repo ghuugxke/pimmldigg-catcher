@@ -102,7 +102,7 @@ let player,platforms=[],pickups=[],particles=[],stars=[];
 let left=false,right=false,keyboardLeft=false,keyboardRight=false,tiltEnabled=false,tiltPending=false,tiltX=0,neutralGamma=null,lastSensor=0,tiltRequestToken=0,centerSince=0,lastCenterSync=0,calibrationRequested=false;
 let soundOn=readSound(),audio=null,musicVolume=readVolume(MUSIC_VOL_KEY,20),effectsVolume=readVolume(EFFECTS_VOL_KEY,45);
 let tiltSensitivity=readSensitivity(),overlayReturnState="title";
-const multiplayer={peer:null,conn:null,role:null,code:"",connected:false,inRoom:false,avatar:"hero",name:"",remote:null,lastSend:0,roundSeed:0};
+const multiplayer={peer:null,conn:null,role:null,code:"",connected:false,inRoom:false,avatar:"hero",name:"",remote:null,remoteSnapshots:[],lastSend:0,sequence:0,lastRemoteSequence:-1,roundSeed:0};
 let mapRng=0;
 ui.best.textContent=best;
 function readBest(){try{return +(localStorage.getItem(BEST_KEY)||0)}catch(_){return 0}}
@@ -208,10 +208,10 @@ function reset(){
  player={x:W/2,y:584,vx:0,vy:-10.9,w:62,h:90};
  platforms=[makePlatform(655,true)];pickups=[];particles=[];
  let y=565;
- for(let i=0;i<9;i++){let p=makePlatform(y);platforms.push(p);addPickupSometimes(p);y-=rand(83,104)}
+ for(let i=0;i<9;i++){let p=makePlatform(y);platforms.push(p);addPickupSometimes(p);y-=mapRand(83,104)}
  updateHud();
 }
-function start(seed=null){cancelAnimationFrame(raf);mapRng=Number.isFinite(seed)?((seed>>>0)||1):0;reset();multiplayer.inRoom=!!(multiplayer.connected&&multiplayer.conn?.open);state="playing";screen("playing");ui.pauseBtn.disabled=false;ui.pauseBtn.textContent="Ⅱ";last=0;createAudio();playMusic(true);soundEffect("start");raf=requestAnimationFrame(loop)}
+function start(seed=null){cancelAnimationFrame(raf);mapRng=Number.isFinite(seed)?((seed>>>0)||1):0;multiplayer.remoteSnapshots=[];multiplayer.sequence=0;multiplayer.lastRemoteSequence=-1;reset();multiplayer.inRoom=!!(multiplayer.connected&&multiplayer.conn?.open);state="playing";screen("playing");ui.pauseBtn.disabled=false;ui.pauseBtn.textContent="Ⅱ";last=0;createAudio();playMusic(true);soundEffect("start");raf=requestAnimationFrame(loop)}
 function pause(){if(state!=="playing")return;state="paused";cancelAnimationFrame(raf);pauseMusic();releaseAllDirectionPointers();screen("paused");ui.pauseBtn.textContent="▶";ui.pauseBtn.setAttribute("aria-label",language==="de"?"Spiel fortsetzen":"Resume game")}
 function resume(){if(state!=="paused")return;state="playing";screen("playing");ui.pauseBtn.textContent="Ⅱ";ui.pauseBtn.setAttribute("aria-label",language==="de"?"Spiel pausieren":"Pause game");last=0;playMusic(false);raf=requestAnimationFrame(loop)}
 function openMenu(){cancelAnimationFrame(raf);pauseMusic();releaseAllDirectionPointers();if(multiplayer.inRoom)leaveMulti(false);state="ready";ui.pauseBtn.disabled=true;screen("ready");render(0)}
@@ -425,14 +425,55 @@ function drawPlayer(){
  const img=multiplayer.inRoom&&multiplayer.avatar==="guest"?guestHead:head;
  drawAvatarAt(player.x,player.y,img,1,multiplayer.inRoom?multiplayer.name:"");
 }
-function drawRemotePlayer(){
- if(!multiplayer.inRoom||!multiplayer.remote||!player)return;
- const remoteY=584+travel-(multiplayer.remote.altitude||0);
- if(remoteY<-85||remoteY>H+85)return;
- const img=multiplayer.remote.avatar==="guest"?guestHead:head;
- drawAvatarAt(multiplayer.remote.x,remoteY,img,.76,multiplayer.remote.name||tr("multiOpponent"));
+function wrappedDeltaX(from,to){
+ let delta=to-from;
+ if(delta>W/2)delta-=W;
+ if(delta<-W/2)delta+=W;
+ return delta;
 }
-function render(t=0){drawSky(t);platforms.forEach(drawPlatform);pickups.forEach(c=>c.alive&&drawPickup(c,t));for(let q of particles){ctx.globalAlpha=clamp(q.life/q.max,0,1);ctx.fillStyle=worlds[worldIndex].object==="star"?"#a8efff":"#ff75df";ctx.shadowColor="#ff33cd";ctx.shadowBlur=8;ctx.beginPath();ctx.arc(q.x,q.y,q.size,0,6.28);ctx.fill()}ctx.globalAlpha=1;ctx.shadowBlur=0;if(player){drawRemotePlayer();drawPlayer()}}
+function wrapWorldX(x){
+ return ((x%W)+W)%W;
+}
+function getRemoteRenderState(frameTime){
+ const snapshots=multiplayer.remoteSnapshots;
+ if(!snapshots.length)return multiplayer.remote;
+ const targetTime=frameTime-110; // keep a small jitter buffer between network snapshots
+ if(snapshots.length===1)return snapshots[0];
+ if(targetTime<=snapshots[0].receivedAt)return snapshots[0];
+ for(let i=0;i<snapshots.length-1;i++){
+   const a=snapshots[i],b=snapshots[i+1];
+   if(targetTime>=a.receivedAt&&targetTime<=b.receivedAt){
+     const span=Math.max(1,b.receivedAt-a.receivedAt);
+     const t=clamp((targetTime-a.receivedAt)/span,0,1);
+     return {
+       x:wrapWorldX(a.x+wrappedDeltaX(a.x,b.x)*t),
+       altitude:a.altitude+(b.altitude-a.altitude)*t,
+       avatar:b.avatar||a.avatar,
+       name:b.name||a.name
+     };
+   }
+ }
+ // If a packet is briefly late, extrapolate a short distance using the last two snapshots.
+ const a=snapshots[snapshots.length-2],b=snapshots[snapshots.length-1];
+ const span=Math.max(1,b.receivedAt-a.receivedAt);
+ const ahead=clamp(targetTime-b.receivedAt,0,95);
+ const t=ahead/span;
+ return {
+   x:wrapWorldX(b.x+wrappedDeltaX(a.x,b.x)*t),
+   altitude:b.altitude+(b.altitude-a.altitude)*t,
+   avatar:b.avatar,name:b.name
+ };
+}
+function drawRemotePlayer(frameTime){
+ if(!multiplayer.inRoom||!multiplayer.remote||!player)return;
+ const remote=getRemoteRenderState(frameTime||performance.now());
+ if(!remote)return;
+ const remoteY=584+travel-(remote.altitude||0);
+ if(remoteY<-85||remoteY>H+85)return;
+ const img=remote.avatar==="guest"?guestHead:head;
+ drawAvatarAt(remote.x,remoteY,img,.78,remote.name||tr("multiOpponent"));
+}
+function render(t=0){drawSky(t);platforms.forEach(drawPlatform);pickups.forEach(c=>c.alive&&drawPickup(c,t));for(let q of particles){ctx.globalAlpha=clamp(q.life/q.max,0,1);ctx.fillStyle=worlds[worldIndex].object==="star"?"#a8efff":"#ff75df";ctx.shadowColor="#ff33cd";ctx.shadowBlur=8;ctx.beginPath();ctx.arc(q.x,q.y,q.size,0,6.28);ctx.fill()}ctx.globalAlpha=1;ctx.shadowBlur=0;if(player){drawRemotePlayer(t);drawPlayer()}}
 function loop(now){if(state!=="playing")return;let dt=last?clamp((now-last)/16.6667,.5,2.2):1;last=now;update(dt);syncMultiState(now);render(now);if(state==="playing")raf=requestAnimationFrame(loop)}
 
 function multiStatus(message,isError=false){
@@ -484,6 +525,8 @@ function sendMulti(message){
 }
 function setRemoteProfile(data){
  if(!data||typeof data!=="object")return;
+ const previousName=multiplayer.remote?.name||"";
+ const previousAvatar=multiplayer.remote?.avatar||"";
  multiplayer.remote={
    name:String(data.name||tr("multiOpponent")).replace(/[<>]/g,"").slice(0,18),
    avatar:data.avatar==="guest"?"guest":"hero",
@@ -492,13 +535,47 @@ function setRemoteProfile(data){
    score:Math.max(0,Number(data.score)||0),
    tokens:Math.max(0,Number(data.tokens)||0)
  };
- updateMultiPanel();
+ if(previousName!==multiplayer.remote.name||previousAvatar!==multiplayer.remote.avatar){
+   updateMultiPanel();
+ }
+}
+function pushRemoteSnapshot(data){
+ if(!data||typeof data!=="object")return;
+ const sequence=Number(data.seq);
+ if(Number.isFinite(sequence)){
+   if(sequence<=multiplayer.lastRemoteSequence)return;
+   multiplayer.lastRemoteSequence=sequence;
+ }
+ const name=String(data.name||multiplayer.remote?.name||tr("multiOpponent")).replace(/[<>]/g,"").slice(0,18);
+ const avatar=data.avatar==="guest"?"guest":(data.avatar==="hero"?"hero":(multiplayer.remote?.avatar||"hero"));
+ if(!multiplayer.remote||multiplayer.remote.name!==name||multiplayer.remote.avatar!==avatar){
+   setRemoteProfile({...data,name,avatar});
+ }
+ const snapshot={
+   receivedAt:performance.now(),
+   x:clamp(Number.isFinite(Number(data.x))?Number(data.x):multiplayer.remote.x,0,W),
+   altitude:Math.max(0,Number(data.altitude)||0),
+   score:Math.max(0,Number(data.score)||0),
+   tokens:Math.max(0,Number(data.tokens)||0),
+   avatar,name
+ };
+ multiplayer.remote.x=snapshot.x;
+ multiplayer.remote.altitude=snapshot.altitude;
+ multiplayer.remote.score=snapshot.score;
+ multiplayer.remote.tokens=snapshot.tokens;
+ multiplayer.remoteSnapshots.push(snapshot);
+ if(multiplayer.remoteSnapshots.length>14)multiplayer.remoteSnapshots.shift();
 }
 function syncMultiState(now){
- if(!multiplayer.inRoom||!multiplayer.conn||!multiplayer.conn.open||!player||now-multiplayer.lastSend<90)return;
+ if(!multiplayer.inRoom||!multiplayer.conn||!multiplayer.conn.open||!player||now-multiplayer.lastSend<50)return;
+ const channel=multiplayer.conn.dataChannel;
+ // Do not build a backlog of old position updates if the network is briefly busy.
+ if(channel&&channel.bufferedAmount>16000)return;
+ if(Number(multiplayer.conn.bufferSize)>3)return;
  multiplayer.lastSend=now;
  sendMulti({type:"state",player:{
    ...multiProfile(),
+   seq:++multiplayer.sequence,
    x:player.x,
    altitude:Math.max(0,584-player.y+travel),
    score:score,
@@ -519,10 +596,7 @@ function receiveMultiMessage(message){
  }else if(message.type==="profile"){
    setRemoteProfile(message.player);
  }else if(message.type==="state"){
-   setRemoteProfile(message.player);
-   if(multiplayer.remote){
-     $("multiPartner").textContent=`${multiplayer.remote.name} · ${tr("score")}: ${multiplayer.remote.score}`;
-   }
+   pushRemoteSnapshot(message.player);
  }else if(message.type==="start"&&multiplayer.role==="guest"){
    multiplayer.roundSeed=(Number(message.seed)>>>0)||1;
    multiplayer.inRoom=true;
@@ -536,10 +610,15 @@ function receiveMultiMessage(message){
  }
 }
 function attachMultiConnection(connection){
+ multiplayer.remoteSnapshots=[];multiplayer.lastRemoteSequence=-1;multiplayer.sequence=0;
  multiplayer.conn=connection;
  connection.on("open",()=>{
    if(multiplayer.role==="guest"){
-     sendMulti({type:"hello",player:{...multiProfile(),x:W/2,altitude:0,score:0,tokens:0}});
+     const hello={type:"hello",player:{...multiProfile(),x:W/2,altitude:0,score:0,tokens:0}};
+     sendMulti(hello);
+     [350,850,1500].forEach(delay=>setTimeout(()=>{
+       if(multiplayer.role==="guest"&&!multiplayer.connected&&multiplayer.conn===connection&&connection.open)sendMulti(hello);
+     },delay));
      multiStatus(tr("multiLoading"));
    }else{
      multiStatus(language==="de"?"Verbindung steht, Anmeldung läuft …":"Connection open, handshaking …");
@@ -568,7 +647,7 @@ function leaveMulti(showMessage=true){
  }
  if(multiplayer.peer){try{multiplayer.peer.destroy()}catch(_){}}
  multiplayer.peer=null;multiplayer.conn=null;multiplayer.role=null;multiplayer.code="";
- multiplayer.connected=false;multiplayer.inRoom=false;multiplayer.remote=null;multiplayer.lastSend=0;multiplayer.roundSeed=0;
+ multiplayer.connected=false;multiplayer.inRoom=false;multiplayer.remote=null;multiplayer.remoteSnapshots=[];multiplayer.lastSend=0;multiplayer.sequence=0;multiplayer.lastRemoteSequence=-1;multiplayer.roundSeed=0;
  updateMultiPanel();
  if(showMessage)multiStatus(tr("multiLeft"));
 }
@@ -612,7 +691,7 @@ function joinMultiRoom(){
    multiplayer.peer=new window.Peer(undefined,{debug:0});
    updateMultiPanel();
    multiplayer.peer.on("open",()=>{
-     const connection=multiplayer.peer.connect("bd-"+code.toLowerCase(),{reliable:true});
+     const connection=multiplayer.peer.connect("bd-"+code.toLowerCase(),{reliable:false,serialization:"binary"});
      attachMultiConnection(connection);
      setTimeout(()=>{
        if(multiplayer.role==="guest"&&!multiplayer.connected)multiStatus(tr("multiPeerMissing"),true);
@@ -823,8 +902,14 @@ document.addEventListener("wheel",e=>{if(e.ctrlKey)e.preventDefault()},{passive:
 
 document.addEventListener("contextmenu",e=>{if(e.target.closest?.(".app"))e.preventDefault()});
 const keyDir={ArrowLeft:-1,KeyA:-1,ArrowRight:1,KeyD:1};
+function isTextEntryTarget(target){
+ return !!target?.closest?.('input,textarea,select,[contenteditable="true"],[role="textbox"]');
+}
 window.addEventListener("keydown",e=>{
- const d=keyDir[e.code];if(!d)return;e.preventDefault();
+ const d=keyDir[e.code];if(!d)return;
+ // A/D are movement keys only outside text fields. In the join-code field, A must type A.
+ if(isTextEntryTarget(e.target))return;
+ e.preventDefault();
  if(state!=="playing")return;
  if(d<0)keyboardLeft=true;else keyboardRight=true;
  syncDirectionState();
@@ -843,7 +928,14 @@ $("multiJoinBtn").addEventListener("click",joinMultiRoom);
 $("multiStartBtn").addEventListener("click",startMultiRound);
 $("multiLeaveBtn").addEventListener("click",()=>leaveMulti(true));
 $("multiCopyBtn").addEventListener("click",copyMultiCode);
-$("multiCodeInput").addEventListener("blur",()=>{const code=normalizedCode($("multiCodeInput").value);if(code.length===8)$("multiCodeInput").value=prettyCode(code)});
+$("multiCodeInput").addEventListener("input",()=>{
+ const input=$("multiCodeInput");
+ input.value=input.value.toUpperCase().replace(/[^A-Z0-9-]/g,"").slice(0,9);
+});
+$("multiCodeInput").addEventListener("blur",()=>{
+ const code=normalizedCode($("multiCodeInput").value);
+ if(code.length===8)$("multiCodeInput").value=prettyCode(code);
+});
 $("multiWorldSelect").addEventListener("change",()=>{if(multiplayer.role!=="guest")updateMultiPanel()});
 $("multiName").addEventListener("input",()=>{$("multiName").dataset.userEdited="true";multiplayer.name=getPlayerName();sendMulti({type:"profile",player:{...multiProfile()}})});
 document.querySelectorAll(".avatar-card").forEach(card=>card.addEventListener("click",()=>setMultiAvatar(card.dataset.avatar)));

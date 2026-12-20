@@ -147,3 +147,26 @@ Upload the updated project files to the existing GitHub Pages repository. Keep t
 - Added clearer cyan, violet and pink lighting to the title menu, world cards and online button.
 - Visible title-screen version updated to 1.2.0.
 - Service-worker cache generation is now `pimmldigg-runtime-v12`.
+
+
+## Patch 14 – smoother online play and fixed join-code typing
+- Fixed the keyboard focus bug: the global `A`/`D` movement handler no longer calls `preventDefault()` while an input, textarea, select or editable control has focus. The join-code field can now accept `A` and all other valid letters.
+- Join-code input explicitly uses a text keyboard, uppercases input, strips unsupported characters and still accepts the displayed 4-4 hyphenated code.
+- Fixed a second source of map mismatch: the initial platform vertical gaps now use the same seeded random generator as the remaining platforms. Host and guest therefore begin from the same generated layout for a shared seed.
+- Position snapshots are sent every 50 ms (20 Hz) over a best-effort PeerJS DataChannel (`reliable:false`) instead of a reliable ordered channel that can queue stale movement messages.
+- Added a small client-side snapshot buffer and render-time interpolation, with short capped extrapolation during brief packet gaps. Horizontal wrap-around is interpolated in the correct direction.
+- Dropped outdated snapshots by sequence number and skip sending when the WebRTC/PeerJS send buffer is already busy.
+- Position updates no longer update lobby DOM elements on every packet.
+- This reduces visual stutter and stale-position jumps, but cannot eliminate delay caused by weak Wi-Fi/mobile reception or long-distance latency.
+- Service-worker cache generation is now `pimmldigg-runtime-v13`; visible app version is `1.3.0`.
+
+
+## Release 1.3.0 – online movement smoothing
+- A/D controls now ignore editable text fields, fixing the missing `A` and `D` characters in the join-code input.
+- The room code can be typed or pasted with or without its hyphen. The field uppercases letters and accepts A–Z and 0–9.
+- Multiplayer position updates now use an unreliable real-time data channel. Stale movement packets are skipped instead of being queued behind old packets.
+- Position snapshots run at 20 Hz and are interpolated between received samples with a short capped extrapolation for small packet gaps.
+- Snapshot sequence numbers reject out-of-order updates. The send queue is checked before sending.
+- The initial platform spacing now uses the same seeded random generator on host and guest, so the first part of the shared world is consistent.
+- The guest repeats the tiny connection greeting if a best-effort packet is lost.
+- Service-worker cache generation: `pimmldigg-runtime-v13`.
