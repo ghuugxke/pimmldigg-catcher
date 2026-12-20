@@ -106,3 +106,44 @@ Upload the updated project files to the existing GitHub Pages repository. Keep t
 - Added `v1.0.0 · © 2026 Biggy Diggy` to the in-game footer.
 - Updated PWA name and short name, while deliberately preserving the existing manifest `id`, `start_url` and `scope` so the installed Home Screen app keeps its identity.
 - Service-worker cache generation is now `pimmldigg-runtime-v8`.
+
+
+## Patch 11 – Online rooms, guest character and brighter arcade look
+- Added a two-player online room flow: **Create Room** generates an 8-character join code; a second player enters that code to join. The host chooses the game world and starts the round.
+- Player movement, altitude, score and character are shared over a PeerJS/WebRTC data connection. The other player appears as a ghost character and their score is shown in the room status.
+- The second, photo-based character is only selectable in the online lobby. Solo mode continues to use the original Biggy character.
+- Added the cropped transparent guest sprite as `guest-character.png`.
+- The first online implementation uses PeerJS 1.5.5 and its default PeerServer Cloud for signaling. Actual gameplay data is sent peer-to-peer through WebRTC; users do not need to configure a separate room server. PeerServer Cloud is shared, so this is intended for casual two-player sessions/testing, not a high-traffic public service. Some restrictive NAT/router combinations may still need a TURN relay.
+- Added stronger cyan/violet/pink/gold light details while retaining the dark neon-night look.
+- Replaced the soundtrack with a new original, upbeat 148 BPM chiptune-pop loop. The melody and arrangement are original and do not copy Nyan Cat's tune.
+- Service-worker cache generation is now `pimmldigg-runtime-v9`; `guest-character.png` is precached.
+- PeerJS client version 1.5.5 is loaded from jsDelivr. PeerJS is MIT-licensed; see https://peerjs.com and https://github.com/peers/peerjs.
+
+
+## Multiplayer integration notes (Patch 11.1)
+- The online button is a first-screen action, directly below **Start Game**, not hidden in Settings.
+- The button opens a dedicated lobby with player name, online-only avatar selection, host room creation, code entry, and the room code to share.
+- PeerJS uses the free shared signaling service by default. After signaling, game state goes directly between the two browsers using WebRTC. TURN may be needed on restrictive networks.
+- Host starts the round and selects the world. The same seed is sent to the guest to keep generated platform layouts aligned. Both clients send player position, altitude, score and character to the other client.
+- This is an initial two-player race/ghost implementation; game physics and scoring are computed independently on each device. It is not authoritative server-side anti-cheat multiplayer.
+
+- The lobby button remains a first-screen action and is not placed inside Settings.
+
+
+## Release 1.1.0
+- Online two-player mode is exposed directly on the title screen as a prominent button below Start Game.
+- The lobby supports host room creation, an eight-character code, joining, a two-player limit, online-only character selection and host-controlled start.
+
+
+## Patch 12 – World 4 spring platform colors
+- In World 4 (Palm Beach), normal platforms remain sandy yellow/brown.
+- High-bounce spring platforms are now bright emerald green with a mint top edge, vivid green glow and a more visible spring coil.
+- The other worlds keep their existing platform palettes.
+- Service-worker cache generation is now `pimmldigg-runtime-v11`.
+
+
+## Release 1.2.0 – brighter arcade and new chiptune
+- New original 144 BPM upbeat 8-bit/chiptune-pop loop (about 26.7 seconds) with a fresh melody, bell-like arpeggios, bouncy bass and restrained percussion. It captures the playful, high-energy feel of classic arcade music without reusing the Nyan Cat melody.
+- Added clearer cyan, violet and pink lighting to the title menu, world cards and online button.
+- Visible title-screen version updated to 1.2.0.
+- Service-worker cache generation is now `pimmldigg-runtime-v12`.

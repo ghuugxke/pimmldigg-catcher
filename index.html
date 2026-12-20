@@ -12,6 +12,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js" defer></script>
   <script src="game.js" defer></script>
   <script src="pwa.js" defer></script>
 </head>
@@ -57,12 +58,13 @@
           <img class="home-hero" src="pimmldigg-head.png" alt="">
         </div>
         <button id="mainStartBtn" class="primary home-primary" type="button">SPIEL STARTEN <span>↗</span></button>
+        <button id="homeMultiBtn" class="secondary home-multi" type="button">⚡ ONLINE MIT JEMANDEM SPIELEN</button>
         <div class="home-actions">
           <button id="homeSettingsBtn" class="secondary home-secondary" type="button">⚙ EINSTELLUNGEN</button>
           <button id="homeHelpBtn" class="secondary home-secondary" type="button">? SPIELREGELN</button>
         </div>
         <p class="tagline" id="homeTagline">„Springen ist Pflicht. Würde ist optional.“</p>
-        <p class="home-version">Version 1.0.0 · © 2026 Biggy Diggy</p>
+        <p class="home-version">Version 1.2.0 · © 2026 Biggy Diggy</p>
       </div>
     </div>
 
@@ -80,6 +82,50 @@
         <button id="worldBackBtn" class="secondary world-back" type="button">ZURÜCK ZUM STARTBILDSCHIRM</button>
         <p class="menu-tip" id="menuTip">Links/rechts unten · Neigung optional · Ton oben ♪</p>
         <p class="tagline" id="tagline">„Springen ist Pflicht. Würde ist optional.“</p>
+      </div>
+    </div>
+
+    <div id="multiLayer" class="layer hidden" role="dialog" aria-modal="true" aria-labelledby="multiTitle">
+      <div class="panel utility-panel multi-panel">
+        <div class="panel-heading">
+          <div><p class="kicker" id="multiKicker">ZWEI FIGUREN, EIN CHAOS</p><h2 id="multiTitle">Online-Multiplayer</h2></div>
+          <button id="multiCloseBtn" class="close-button" type="button" aria-label="Schließen">×</button>
+        </div>
+        <p id="multiLead" class="multi-lead">Raum erstellen oder mit einem Code beitreten.</p>
+        <label class="multi-field-label" for="multiName" id="multiNameLabel">Dein Spielername</label>
+        <input id="multiName" class="multi-input" type="text" maxlength="18" autocomplete="nickname" value="Spieler 1" placeholder="Dein Name">
+        <p class="multi-field-label" id="multiAvatarLabel">Deine Figur (nur im Online-Spiel)</p>
+        <div class="avatar-choice">
+          <button class="avatar-card selected" type="button" data-avatar="hero" aria-pressed="true">
+            <img src="pimmldigg-head.png" alt=""><span id="avatarHeroLabel">Biggy</span>
+          </button>
+          <button class="avatar-card" type="button" data-avatar="guest" aria-pressed="false">
+            <img src="guest-character.png" alt=""><span id="avatarGuestLabel">Sandy</span>
+          </button>
+        </div>
+        <label class="multi-field-label" for="multiWorldSelect" id="multiWorldLabel">Spielwelt (Host entscheidet)</label>
+        <select id="multiWorldSelect" class="language-select multi-world-select">
+          <option value="0">Welt 1 · Neon-Nacht</option>
+          <option value="1">Welt 2 · Nyan-Galaxie</option>
+          <option value="2">Welt 3 · Schoko-Stadt</option>
+          <option value="3">Welt 4 · Palmenstrand</option>
+        </select>
+        <div id="multiEntryPanel" class="multi-entry-panel">
+          <button id="multiHostBtn" class="primary" type="button">RAUM ERSTELLEN</button>
+          <div class="multi-join-row">
+            <input id="multiCodeInput" class="multi-input" type="text" maxlength="9" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="BEITRITTS-CODE">
+            <button id="multiJoinBtn" class="secondary" type="button">BEITRETEN</button>
+          </div>
+        </div>
+        <div id="multiRoomPanel" class="multi-room-panel hidden">
+          <p class="multi-code-caption" id="multiCodeLabel">DEIN BEITRITTS-CODE</p>
+          <div class="multi-code-row"><strong id="multiRoomCode">--------</strong><button id="multiCopyBtn" class="secondary" type="button">KOPIEREN</button></div>
+          <p id="multiPartner" class="multi-partner">Warte auf deinen Mitspieler …</p>
+          <button id="multiStartBtn" class="primary" type="button" disabled>SPIEL STARTEN</button>
+          <button id="multiLeaveBtn" class="secondary" type="button">RAUM VERLASSEN</button>
+        </div>
+        <p id="multiStatus" class="multi-status" role="status">Für Online-Spiel ist eine Internetverbindung nötig.</p>
+        <p id="multiFineprint" class="multi-fineprint">2 Spieler · direkte Verbindung · keine Kamera oder Mikrofon nötig</p>
       </div>
     </div>
 

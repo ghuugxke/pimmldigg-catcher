@@ -3,6 +3,7 @@
 const W=420,H=740,canvas=document.getElementById("screen"),ctx=canvas.getContext("2d");
 const $=id=>document.getElementById(id);
 const head=new Image();head.src="pimmldigg-head.png";
+const guestHead=new Image();guestHead.src="guest-character.png";
 const nyanSprite=new Image();nyanSprite.src="nyan-cat-sprite.png";
 const chocolateSprite=new Image();chocolateSprite.src="chocolate-bar-sprite.png";
 const worlds=[
@@ -15,7 +16,7 @@ const worlds=[
 const TEXT={
 de:{
  worlds:["Neon-Nacht","Nyan-Galaxie","Schoko-Stadt","Palmenstrand"],score:"Punkte",collections:"Sammlungen",best:"Bestwert",
- homeKicker:"NEON NIGHT ARCADE PRÄSENTIERT",homeSubtitle:"Vier Welten. Eine Mission. Möglichst elegant abstürzen.",mainStart:"SPIEL STARTEN",mainSettings:"EINSTELLUNGEN",mainHelp:"SPIELREGELN",homeTagline:"„Springen ist Pflicht. Würde ist optional.“",worldBack:"ZURÜCK ZUM STARTBILDSCHIRM",menuKicker:"WÄHLE DEINEN SPIELPLATZ",start:"WELT STARTEN",menuTip:"Links/rechts unten · Neigung optional · Ton oben ♪",tagline:"„Springen ist Pflicht. Würde ist optional.“",
+ homeKicker:"NEON NIGHT ARCADE PRÄSENTIERT",homeSubtitle:"Vier Welten. Eine Mission. Möglichst elegant abstürzen.",mainStart:"SPIEL STARTEN",mainSettings:"EINSTELLUNGEN",mainHelp:"SPIELREGELN",mainMulti:"⚡ ONLINE MIT JEMANDEM SPIELEN",multiKicker:"ZWEI FIGUREN, EIN CHAOS",multiTitle:"Online-Multiplayer",multiLead:"Erstellt einen Raum oder tretet mit einem Code bei.",multiNameLabel:"Dein Spielername",multiAvatarLabel:"Deine Figur (nur im Online-Spiel)",avatarHero:"Biggy",avatarGuest:"Sandy",multiWorldLabel:"Spielwelt (Host entscheidet)",multiHost:"RAUM ERSTELLEN",multiJoin:"BEITRETEN",multiCodePlaceholder:"BEITRITTS-CODE",multiCodeLabel:"DEIN BEITRITTS-CODE",multiCopy:"KOPIEREN",multiStart:"SPIEL STARTEN",multiLeave:"RAUM VERLASSEN",multiFineprint:"2 Spieler · direkte Verbindung · keine Kamera oder Mikrofon nötig",multiStatusDefault:"Für Online-Spiel ist eine Internetverbindung nötig.",multiLoading:"Verbindung wird aufgebaut …",multiWaiting:"Raum erstellt. Warte auf deinen Mitspieler …",multiConnected:"Mitspieler verbunden. Ihr könnt starten!",multiGuestWaiting:"Verbunden! Der Host startet gleich …",multiHostConnected:"Du bist mit dem Host verbunden.",multiCopied:"Code kopiert!",multiNoPeer:"Online-Verbindung konnte nicht geladen werden. Internet prüfen.",multiBadCode:"Bitte den vollständigen Beitrittscode eingeben.",multiPeerMissing:"Raum nicht gefunden oder bereits geschlossen.",multiPeerError:"Verbindung fehlgeschlagen. Prüft eure Internetverbindung und den Code.",multiOnlyTwo:"Dieser Raum ist bereits voll.",multiLeft:"Du hast den Raum verlassen.",multiOpponent:"Mitspieler",multiHostOnly:"Nur der Host kann das Spiel starten.",multiNetworkLost:"Verbindung zum Mitspieler verloren.",multiCodeCollision:"Der Code ist bereits vergeben. Erstelle bitte einen neuen Raum.",homeTagline:"„Springen ist Pflicht. Würde ist optional.“",worldBack:"ZURÜCK ZUM STARTBILDSCHIRM",menuKicker:"WÄHLE DEINEN SPIELPLATZ",start:"WELT STARTEN",menuTip:"Links/rechts unten · Neigung optional · Ton oben ♪",tagline:"„Springen ist Pflicht. Würde ist optional.“",
  pauseKicker:"KURZE VERSCHNAUFPAUSE",paused:"Pausiert",resume:"WEITERHÜPFEN",worldMenu:"ZUR WELTAUSWAHL",
  overKicker:"DER ABSTIEG WAR UNGEPLANT",gameOver:"Game Over",points:"Punkte",collected:"Gesammelt",retry:"NOCHMAL SPIELEN",otherWorld:"ANDERE WELT WÄHLEN",
  settingsKicker:"FEINTUNING FÜR PROFIS",settings:"Einstellungen",close:"Schließen",language:"Sprache",languageHint:"Menü und Spieltexte",sound:"Spiel-Sound",soundHint:"Musik und Effekte getrennt einstellen",musicVolumeLabel:"Musiklautstärke",musicVolumeHint:"Lautstärke der Hintergrundmusik",effectsVolumeLabel:"Effektlautstärke",effectsVolumeHint:"Sprünge, Sammelobjekte und Spielgeräusche",tiltSetting:"Neigungssteuerung",tiltSettingHint:"Bewegungssteuerung ein- oder ausschalten",tiltCalibrateLabel:"Neigung kalibrieren",tiltCalibrateHint:"Handy gerade halten und die Mitte neu setzen",tiltCalibrate:"MITTE SETZEN",tiltCalibrated:"Neigung neu zentriert",tiltCalibratePrompt:"Mitte wird gesetzt · Handy kurz ruhig halten",tiltCalibrateNeed:"Neigung erst aktivieren",
@@ -33,7 +34,7 @@ de:{
 },
 en:{
  worlds:["Neon Night","Nyan Galaxy","Choco City","Palm Beach"],score:"Score",collections:"Collected",best:"Best",
- homeKicker:"NEON NIGHT ARCADE PRESENTS",homeSubtitle:"Four worlds. One mission. Make the most stylish crash possible.",mainStart:"START GAME",mainSettings:"SETTINGS",mainHelp:"HOW TO PLAY",homeTagline:"“Jumping is mandatory. Dignity is optional.”",worldBack:"BACK TO TITLE SCREEN",menuKicker:"PICK YOUR PLAYGROUND",start:"START WORLD",menuTip:"Left/right below · Tilt optional · Sound above ♪",tagline:"“Jumping is mandatory. Dignity is optional.”",
+ homeKicker:"NEON NIGHT ARCADE PRESENTS",homeSubtitle:"Four worlds. One mission. Make the most stylish crash possible.",mainStart:"START GAME",mainSettings:"SETTINGS",mainHelp:"HOW TO PLAY",mainMulti:"⚡ PLAY ONLINE WITH SOMEONE",multiKicker:"TWO CHARACTERS, ONE CHAOS",multiTitle:"Online Multiplayer",multiLead:"Create a room or join with a code.",multiNameLabel:"Your player name",multiAvatarLabel:"Your character (online only)",avatarHero:"Biggy",avatarGuest:"Sandy",multiWorldLabel:"Game world (host decides)",multiHost:"CREATE ROOM",multiJoin:"JOIN",multiCodePlaceholder:"JOIN CODE",multiCodeLabel:"YOUR JOIN CODE",multiCopy:"COPY",multiStart:"START GAME",multiLeave:"LEAVE ROOM",multiFineprint:"2 players · direct connection · no camera or microphone needed",multiStatusDefault:"An internet connection is required for online play.",multiLoading:"Connecting …",multiWaiting:"Room created. Waiting for your player …",multiConnected:"Player connected. Ready to start!",multiGuestWaiting:"Connected! Waiting for the host to start …",multiHostConnected:"Connected to the host.",multiCopied:"Code copied!",multiNoPeer:"Could not load online connection. Check your internet.",multiBadCode:"Please enter the complete join code.",multiPeerMissing:"Room not found or already closed.",multiPeerError:"Connection failed. Check your internet and the code.",multiOnlyTwo:"This room is already full.",multiLeft:"You left the room.",multiOpponent:"Opponent",multiHostOnly:"Only the host can start the game.",multiNetworkLost:"Connection to the other player was lost.",multiCodeCollision:"That code is already taken. Please create a new room.",homeTagline:"“Jumping is mandatory. Dignity is optional.”",worldBack:"BACK TO TITLE SCREEN",menuKicker:"PICK YOUR PLAYGROUND",start:"START WORLD",menuTip:"Left/right below · Tilt optional · Sound above ♪",tagline:"“Jumping is mandatory. Dignity is optional.”",
  pauseKicker:"QUICK BREATHER",paused:"Paused",resume:"KEEP BOUNCING",worldMenu:"BACK TO WORLDS",
  overKicker:"THAT LANDING WAS... UNPLANNED",gameOver:"Game Over",points:"Score",collected:"Collected",retry:"PLAY AGAIN",otherWorld:"CHOOSE ANOTHER WORLD",
  settingsKicker:"PRO-LEVEL TWEAKS",settings:"Settings",close:"Close",language:"Language",languageHint:"Menus and in-game text",sound:"Game sound",soundHint:"Adjust music and effects separately",musicVolumeLabel:"Music volume",musicVolumeHint:"Background music level",effectsVolumeLabel:"Effects volume",effectsVolumeHint:"Jumps, collectibles and game sounds",tiltSetting:"Tilt control",tiltSettingHint:"Turn motion steering on or off",tiltCalibrateLabel:"Recalibrate tilt",tiltCalibrateHint:"Hold your phone straight and set the center again",tiltCalibrate:"SET CENTER",tiltCalibrated:"Tilt re-centered",tiltCalibratePrompt:"Setting center · Hold your phone still briefly",tiltCalibrateNeed:"Enable tilt first",
@@ -61,8 +62,8 @@ function applyLanguage(){
  $("pauseBtn").setAttribute("aria-label",language==="de"?"Spiel pausieren":"Pause game");
  $("leftBtn").setAttribute("aria-label",language==="de"?"Nach links bewegen":"Move left");
  $("rightBtn").setAttribute("aria-label",language==="de"?"Nach rechts bewegen":"Move right");
- ["homeKicker","homeSubtitle","mainStart","mainSettings","mainHelp","homeTagline","worldBack","menuKicker","start","menuTip","tagline","pauseKicker","paused","resume","worldMenu","overKicker","gameOver","points","collected","retry","otherWorld","settingsKicker","settings","language","languageHint","sound","soundHint","musicVolumeLabel","musicVolumeHint","effectsVolumeLabel","effectsVolumeHint","tiltSetting","tiltSettingHint","tiltCalibrateLabel","tiltCalibrateHint","tiltSensitivity","tiltSensitivityHint","tip","done","helpKicker","faqTitle","faqQ1","faqA1","faqQ2","faqA2","faqQ3","faqA3","faqQ4","faqA4","faqQ5","faqA5","allClear","left","right","footerSlogan","footerScore"].forEach(key=>{
-   const idMap={homeKicker:"homeKicker",homeSubtitle:"homeSubtitle",mainStart:"mainStartBtn",mainSettings:"homeSettingsBtn",mainHelp:"homeHelpBtn",homeTagline:"homeTagline",worldBack:"worldBackBtn",start:"startBtn",settings:"settingsTitle",done:"settingsDone",faqTitle:"helpTitle",allClear:"helpDone",worldMenu:"menuBtn",resume:"resumeBtn",retry:"againBtn",otherWorld:"overMenuBtn",paused:"pausedTitle",gameOver:"gameOverTitle",points:"finalPointsLabel",collected:"finalCollectedLabel",settingsKicker:"settingsKicker",helpKicker:"helpKicker",language:"languageLabel",languageHint:"languageHint",sound:"soundSettingLabel",soundHint:"soundSettingHint",musicVolumeLabel:"musicVolumeLabel",musicVolumeHint:"musicVolumeHint",effectsVolumeLabel:"effectsVolumeLabel",effectsVolumeHint:"effectsVolumeHint",tiltSetting:"tiltSettingLabel",tiltSettingHint:"tiltSettingHint",tiltCalibrateLabel:"tiltCalibrateLabel",tiltCalibrateHint:"tiltCalibrateHint",tiltSensitivity:"tiltSensitivityLabel",tiltSensitivityHint:"tiltSensitivityHint",tip:"settingsTip",left:"leftLabel",right:"rightLabel"};
+ ["homeKicker","homeSubtitle","mainStart","mainSettings","mainHelp","mainMulti","multiKicker","multiTitle","multiLead","multiNameLabel","multiAvatarLabel","avatarHero","avatarGuest","multiWorldLabel","multiHost","multiJoin","multiCodeLabel","multiCopy","multiStart","multiLeave","multiFineprint","homeTagline","worldBack","menuKicker","start","menuTip","tagline","pauseKicker","paused","resume","worldMenu","overKicker","gameOver","points","collected","retry","otherWorld","settingsKicker","settings","language","languageHint","sound","soundHint","musicVolumeLabel","musicVolumeHint","effectsVolumeLabel","effectsVolumeHint","tiltSetting","tiltSettingHint","tiltCalibrateLabel","tiltCalibrateHint","tiltSensitivity","tiltSensitivityHint","tip","done","helpKicker","faqTitle","faqQ1","faqA1","faqQ2","faqA2","faqQ3","faqA3","faqQ4","faqA4","faqQ5","faqA5","allClear","left","right","footerSlogan","footerScore"].forEach(key=>{
+   const idMap={homeKicker:"homeKicker",homeSubtitle:"homeSubtitle",mainStart:"mainStartBtn",mainSettings:"homeSettingsBtn",mainHelp:"homeHelpBtn",mainMulti:"homeMultiBtn",multiKicker:"multiKicker",multiTitle:"multiTitle",multiLead:"multiLead",multiNameLabel:"multiNameLabel",multiAvatarLabel:"multiAvatarLabel",avatarHero:"avatarHeroLabel",avatarGuest:"avatarGuestLabel",multiWorldLabel:"multiWorldLabel",multiHost:"multiHostBtn",multiJoin:"multiJoinBtn",multiCodeLabel:"multiCodeLabel",multiCopy:"multiCopyBtn",multiStart:"multiStartBtn",multiLeave:"multiLeaveBtn",multiFineprint:"multiFineprint",homeTagline:"homeTagline",worldBack:"worldBackBtn",start:"startBtn",settings:"settingsTitle",done:"settingsDone",faqTitle:"helpTitle",allClear:"helpDone",worldMenu:"menuBtn",resume:"resumeBtn",retry:"againBtn",otherWorld:"overMenuBtn",paused:"pausedTitle",gameOver:"gameOverTitle",points:"finalPointsLabel",collected:"finalCollectedLabel",settingsKicker:"settingsKicker",helpKicker:"helpKicker",language:"languageLabel",languageHint:"languageHint",sound:"soundSettingLabel",soundHint:"soundSettingHint",musicVolumeLabel:"musicVolumeLabel",musicVolumeHint:"musicVolumeHint",effectsVolumeLabel:"effectsVolumeLabel",effectsVolumeHint:"effectsVolumeHint",tiltSetting:"tiltSettingLabel",tiltSettingHint:"tiltSettingHint",tiltCalibrateLabel:"tiltCalibrateLabel",tiltCalibrateHint:"tiltCalibrateHint",tiltSensitivity:"tiltSensitivityLabel",tiltSensitivityHint:"tiltSensitivityHint",tip:"settingsTip",left:"leftLabel",right:"rightLabel"};
    set(idMap[key]||key,key);
  });
  $("settingsClose").setAttribute("aria-label",tr("close"));
@@ -76,21 +77,33 @@ function applyLanguage(){
    if(small)small.textContent=tr("worlds")[i];
  });
  $("languageSelect").value=language;
+ $("multiCodeInput").placeholder=tr("multiCodePlaceholder");
+ if(!$("multiName").dataset.userEdited)$("multiName").value=language==="de"?"Spieler 1":"Player 1";
+ const worldNames=language==="de"?["Welt 1 · Neon-Nacht","Welt 2 · Nyan-Galaxie","Welt 3 · Schoko-Stadt","Welt 4 · Palmenstrand"]:["World 1 · Neon Night","World 2 · Nyan Galaxy","World 3 · Choco City","World 4 · Palm Beach"];
+ [...$("multiWorldSelect").options].forEach((option,i)=>option.textContent=worldNames[i]);
  updateWorldLabel();updateSoundButton();updateTiltButton();syncSettings();
 }
 
 const ui={
- score:$("score"),tokens:$("tokens"),best:$("best"),home:$("homeLayer"),start:$("startLayer"),pause:$("pauseLayer"),over:$("overLayer"),
+ score:$("score"),tokens:$("tokens"),best:$("best"),home:$("homeLayer"),start:$("startLayer"),pause:$("pauseLayer"),over:$("overLayer"),multi:$("multiLayer"),
  pauseBtn:$("pauseBtn"),soundBtn:$("soundBtn"),tiltBtn:$("tiltBtn"),tiltStatus:$("tiltStatus"),
  worldLabel:$("worldLabel"),settings:$("settingsLayer"),help:$("helpLayer")
 };
 const BEST_KEY="pimmldiggCatcherBestV2",SOUND_KEY="pimmldiggCatcherSound",MUSIC_VOL_KEY="pimmldiggMusicVolume",EFFECTS_VOL_KEY="pimmldiggEffectsVolume";
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rand=(a,b)=>a+Math.random()*(b-a);
+function mapRandom(){
+ if(!mapRng)return Math.random();
+ let x=mapRng>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;mapRng=x>>>0;
+ return mapRng/4294967296;
+}
+const mapRand=(a,b)=>a+mapRandom()*(b-a);
 let state="title",worldIndex=0,raf=0,last=0,elapsed=0,score=0,heightScore=0,peakAltitude=0,tokens=0,travel=0,lastPickupY=NaN,best=readBest();
 let player,platforms=[],pickups=[],particles=[],stars=[];
 let left=false,right=false,keyboardLeft=false,keyboardRight=false,tiltEnabled=false,tiltPending=false,tiltX=0,neutralGamma=null,lastSensor=0,tiltRequestToken=0,centerSince=0,lastCenterSync=0,calibrationRequested=false;
 let soundOn=readSound(),audio=null,musicVolume=readVolume(MUSIC_VOL_KEY,20),effectsVolume=readVolume(EFFECTS_VOL_KEY,45);
 let tiltSensitivity=readSensitivity(),overlayReturnState="title";
+const multiplayer={peer:null,conn:null,role:null,code:"",connected:false,inRoom:false,avatar:"hero",name:"",remote:null,lastSend:0,roundSeed:0};
+let mapRng=0;
 ui.best.textContent=best;
 function readBest(){try{return +(localStorage.getItem(BEST_KEY)||0)}catch(_){return 0}}
 function saveBest(){try{localStorage.setItem(BEST_KEY,String(best))}catch(_){}}
@@ -106,7 +119,8 @@ function screen(which){
  ui.over.classList.toggle("hidden",which!=="over");
  ui.settings.classList.toggle("hidden",which!=="settings");
  ui.help.classList.toggle("hidden",which!=="help");
- const utilityFromMenu=(which==="settings"||which==="help")&&(overlayReturnState==="title"||overlayReturnState==="ready");
+ ui.multi.classList.toggle("hidden",which!=="multi");
+ const utilityFromMenu=(which==="settings"||which==="help"||which==="multi")&&(overlayReturnState==="title"||overlayReturnState==="ready");
  document.querySelector(".app").classList.toggle("is-menu",which==="title"||which==="ready"||utilityFromMenu);
 }
 function updateHud(){ui.score.textContent=score;ui.tokens.textContent=tokens;ui.best.textContent=best}
@@ -180,12 +194,12 @@ function soundEffect(kind){
 }
 function updateSoundButton(){ui.soundBtn.classList.toggle("sound-on",soundOn);ui.soundBtn.classList.toggle("sound-off",!soundOn);ui.soundBtn.innerHTML=soundOn?`♪ <span>${tr("soundOn")}</span>`:`♪ <span>${tr("soundOff")}</span>`;ui.soundBtn.setAttribute("aria-label",soundOn?tr("soundOnAria"):tr("soundOffAria"))}
 function toggleSound(){soundOn=!soundOn;try{localStorage.setItem(SOUND_KEY,soundOn?"on":"off")}catch(_){}updateSoundButton();syncSettings();if(soundOn){createAudio();if(state==="playing")playMusic(false)}else pauseMusic()}
-function makePlatform(y,first=false){let w=first?116:rand(76,105),p={x:first?(W-w)/2:rand(10,W-w-10),y,w,h:13,type:first?"normal":(Math.random()<.13?"spring":Math.random()<.15?"moving":"normal"),phase:rand(0,6.28),baseX:0,range:rand(22,48)};p.baseX=p.x;return p}
-function pickup(p){return{x:p.x+p.w/2,y:p.y-rand(42,59),phase:rand(0,6.28),alive:true}}
+function makePlatform(y,first=false){let w=first?116:mapRand(76,105),p={x:first?(W-w)/2:mapRand(10,W-w-10),y,w,h:13,type:first?"normal":(mapRandom()<.13?"spring":mapRandom()<.15?"moving":"normal"),phase:mapRand(0,6.28),baseX:0,range:mapRand(22,48)};p.baseX=p.x;return p}
+function pickup(p){return{x:p.x+p.w/2,y:p.y-mapRand(42,59),phase:mapRand(0,6.28),alive:true}}
 function addPickupSometimes(platform){
  const candidateY=platform.y-50;
  // Keep collectibles at least ~260 px apart vertically, even after one is collected.
- if(Math.random()<.34&&(!Number.isFinite(lastPickupY)||Math.abs(candidateY-lastPickupY)>260)){
+ if(mapRandom()<.34&&(!Number.isFinite(lastPickupY)||Math.abs(candidateY-lastPickupY)>260)){
    pickups.push(pickup(platform));lastPickupY=candidateY;
  }
 }
@@ -197,12 +211,12 @@ function reset(){
  for(let i=0;i<9;i++){let p=makePlatform(y);platforms.push(p);addPickupSometimes(p);y-=rand(83,104)}
  updateHud();
 }
-function start(){cancelAnimationFrame(raf);reset();state="playing";screen("playing");ui.pauseBtn.disabled=false;ui.pauseBtn.textContent="Ⅱ";last=0;createAudio();playMusic(true);soundEffect("start");raf=requestAnimationFrame(loop)}
+function start(seed=null){cancelAnimationFrame(raf);mapRng=Number.isFinite(seed)?((seed>>>0)||1):0;reset();multiplayer.inRoom=!!(multiplayer.connected&&multiplayer.conn?.open);state="playing";screen("playing");ui.pauseBtn.disabled=false;ui.pauseBtn.textContent="Ⅱ";last=0;createAudio();playMusic(true);soundEffect("start");raf=requestAnimationFrame(loop)}
 function pause(){if(state!=="playing")return;state="paused";cancelAnimationFrame(raf);pauseMusic();releaseAllDirectionPointers();screen("paused");ui.pauseBtn.textContent="▶";ui.pauseBtn.setAttribute("aria-label",language==="de"?"Spiel fortsetzen":"Resume game")}
 function resume(){if(state!=="paused")return;state="playing";screen("playing");ui.pauseBtn.textContent="Ⅱ";ui.pauseBtn.setAttribute("aria-label",language==="de"?"Spiel pausieren":"Pause game");last=0;playMusic(false);raf=requestAnimationFrame(loop)}
-function openMenu(){cancelAnimationFrame(raf);pauseMusic();releaseAllDirectionPointers();state="ready";ui.pauseBtn.disabled=true;screen("ready");render(0)}
-function finish(){if(state!=="playing")return;state="over";cancelAnimationFrame(raf);pauseMusic();releaseAllDirectionPointers();best=Math.max(best,score);saveBest();updateHud();$("finalScore").textContent=score;$("finalTokens").textContent=tokens;screen("over");ui.pauseBtn.disabled=true;soundEffect("over")}
-function spawn(){let min=Math.min(...platforms.map(p=>p.y));while(min>-105){min-=rand(84,106);let p=makePlatform(min);platforms.push(p);addPickupSometimes(p)}}
+function openMenu(){cancelAnimationFrame(raf);pauseMusic();releaseAllDirectionPointers();if(multiplayer.inRoom)leaveMulti(false);state="ready";ui.pauseBtn.disabled=true;screen("ready");render(0)}
+function finish(){if(state!=="playing")return;if(multiplayer.inRoom)sendMulti({type:"finish",score});state="over";cancelAnimationFrame(raf);pauseMusic();releaseAllDirectionPointers();best=Math.max(best,score);saveBest();updateHud();$("finalScore").textContent=score;$("finalTokens").textContent=tokens;screen("over");ui.pauseBtn.disabled=true;soundEffect("over")}
+function spawn(){let min=Math.min(...platforms.map(p=>p.y));while(min>-105){min-=mapRand(84,106);let p=makePlatform(min);platforms.push(p);addPickupSometimes(p)}}
 function burst(x,y){for(let i=0;i<18;i++){let a=rand(0,6.28),s=rand(1,4.2);particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(22,37),max:37,size:rand(1.7,3.8)})}}
 function update(dt){
  elapsed+=dt;let input=(right?1:0)-(left?1:0);if(!input&&tiltEnabled)input=tiltX;
@@ -322,13 +336,39 @@ function drawPlatform(p){
  if(worldIndex===1){top=spring?"#e6f4ff":"#c7a8ff";bottom=spring?"#32eaff":"#6950e8";glow=spring?"#62f4ff":"#a48aff"}
  if(worldIndex===0){top=spring?"#c6ffe9":"#c4b8ff";bottom=spring?"#23d8ac":"#5939a9";glow=spring?"#39ffbf":"#9d83ff"}
  if(worldIndex===2){top="#fff2c9";bottom="#a35f32";glow="#ffbb74"}
- if(worldIndex===3){top="#fff6cb";bottom="#b56c47";glow="#70f5e1"}
- ctx.save();ctx.shadowColor=glow;ctx.shadowBlur=worldIndex===1?20:spring?18:12;
+ if(worldIndex===3){
+   if(spring){
+     // Palm Beach: green spring pads stand out clearly from the sandy-yellow normal pads.
+     top="#d9ffd0";bottom="#19a956";glow="#78ff83";
+   }else{
+     top="#fff6cb";bottom="#b56c47";glow="#70f5e1";
+   }
+ }
+ ctx.save();ctx.shadowColor=glow;ctx.shadowBlur=spring?22:worldIndex===1?20:12;
  const g=ctx.createLinearGradient(0,p.y,0,p.y+p.h);g.addColorStop(0,top);g.addColorStop(1,bottom);
  ctx.fillStyle=g;round(p.x,p.y,p.w,p.h,7);ctx.fill();
  ctx.shadowBlur=0;ctx.fillStyle="rgba(255,255,255,.62)";round(p.x+8,p.y+2,p.w-16,2,2);ctx.fill();
  if(worldIndex===1){ctx.fillStyle="rgba(255,255,255,.46)";for(let i=0;i<Math.floor(p.w/18);i++){ctx.beginPath();ctx.arc(p.x+10+i*18,p.y+6,1.3,0,6.28);ctx.fill()}}
- if(spring){ctx.strokeStyle=worldIndex===1?"#b8f8ff":"#b5fff8";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p.x+p.w/2-7,p.y);ctx.lineTo(p.x+p.w/2-3,p.y-8);ctx.lineTo(p.x+p.w/2+3,p.y-8);ctx.lineTo(p.x+p.w/2+7,p.y);ctx.stroke()}
+ if(spring){
+   ctx.strokeStyle=worldIndex===3?"#e8ffd0":worldIndex===1?"#b8f8ff":"#b5fff8";
+   ctx.lineWidth=worldIndex===3?2.6:2;
+   ctx.shadowColor=worldIndex===3?"#8bff71":glow;
+   ctx.shadowBlur=worldIndex===3?10:0;
+   ctx.beginPath();
+   ctx.moveTo(p.x+p.w/2-8,p.y);
+   ctx.lineTo(p.x+p.w/2-5,p.y-4);
+   ctx.lineTo(p.x+p.w/2-2,p.y-8);
+   ctx.lineTo(p.x+p.w/2+2,p.y-8);
+   ctx.lineTo(p.x+p.w/2+5,p.y-4);
+   ctx.lineTo(p.x+p.w/2+8,p.y);
+   ctx.stroke();
+   if(worldIndex===3){
+     // Small neon-green edge marks make the booster recognizable at a glance.
+     ctx.shadowBlur=0;ctx.strokeStyle="rgba(226,255,194,.9)";ctx.lineWidth=1.2;
+     ctx.beginPath();ctx.moveTo(p.x+8,p.y+5);ctx.lineTo(p.x+18,p.y+5);
+     ctx.moveTo(p.x+p.w-18,p.y+5);ctx.lineTo(p.x+p.w-8,p.y+5);ctx.stroke();
+   }
+ }
  ctx.restore();
 }
 function drawPimmelToken(){
@@ -366,9 +406,249 @@ function drawChocolate(){
 }
 function drawCocktail(){ctx.shadowColor="#ff9fe7";ctx.shadowBlur=17;ctx.fillStyle="#fff2fb";ctx.beginPath();ctx.moveTo(-15,-15);ctx.lineTo(15,-15);ctx.lineTo(3,2);ctx.lineTo(2,15);ctx.lineTo(9,17);ctx.lineTo(-9,17);ctx.lineTo(-2,15);ctx.lineTo(-3,2);ctx.closePath();ctx.fill();ctx.fillStyle="#ff65c5";ctx.beginPath();ctx.moveTo(-12,-11);ctx.lineTo(12,-11);ctx.lineTo(3,1);ctx.lineTo(-3,1);ctx.closePath();ctx.fill();ctx.strokeStyle="#72f5ee";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(2,-12);ctx.lineTo(10,-27);ctx.stroke();ctx.fillStyle="#ffe57c";ctx.beginPath();ctx.arc(-9,-16,6,Math.PI,0);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-9,-22);ctx.lineTo(-9,-10);ctx.stroke()}
 function drawPickup(c,t){let bob=Math.sin(t*.004+c.phase)*4;ctx.save();ctx.translate(c.x,c.y+bob);ctx.rotate(Math.sin(t*.002+c.phase)*.07);switch(worlds[worldIndex].object){case"pimmel":drawPimmelToken();break;case"star":drawStarToken();break;case"chocolate":drawChocolate();break;case"cocktail":drawCocktail();break}ctx.restore()}
-function drawPlayer(){if(head.complete&&head.naturalWidth){let h=92,w=h*head.naturalWidth/head.naturalHeight;ctx.save();ctx.shadowColor="#ff51dbb3";ctx.shadowBlur=16;ctx.drawImage(head,player.x-w/2,player.y-h/2-3,w,h);ctx.restore()}else{ctx.fillStyle="#ff77df";ctx.beginPath();ctx.arc(player.x,player.y,25,0,6.28);ctx.fill()}}
-function render(t=0){drawSky(t);platforms.forEach(drawPlatform);pickups.forEach(c=>c.alive&&drawPickup(c,t));for(let q of particles){ctx.globalAlpha=clamp(q.life/q.max,0,1);ctx.fillStyle=worlds[worldIndex].object==="star"?"#a8efff":"#ff75df";ctx.shadowColor="#ff33cd";ctx.shadowBlur=8;ctx.beginPath();ctx.arc(q.x,q.y,q.size,0,6.28);ctx.fill()}ctx.globalAlpha=1;ctx.shadowBlur=0;if(player)drawPlayer()}
-function loop(now){if(state!=="playing")return;let dt=last?clamp((now-last)/16.6667,.5,2.2):1;last=now;update(dt);render(now);if(state==="playing")raf=requestAnimationFrame(loop)}
+function drawAvatarAt(x,y,img,alpha=1,label=""){
+ if(img&&img.complete&&img.naturalWidth){
+   const h=92,w=h*img.naturalWidth/img.naturalHeight;
+   ctx.save();ctx.globalAlpha=alpha;ctx.shadowColor="#61efff";ctx.shadowBlur=18;
+   ctx.drawImage(img,x-w/2,y-h/2-3,w,h);ctx.restore();
+ }else{
+   ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle="#ff77df";ctx.beginPath();ctx.arc(x,y,25,0,6.28);ctx.fill();ctx.restore();
+ }
+ if(label){
+   ctx.save();ctx.font="bold 10px system-ui";const width=ctx.measureText(label).width+14;
+   ctx.fillStyle="rgba(13,8,35,.84)";ctx.strokeStyle="rgba(104,239,255,.85)";ctx.lineWidth=1;
+   round(x-width/2,y-64,width,18,8);ctx.fill();ctx.stroke();
+   ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(label,x,y-55);ctx.restore();
+ }
+}
+function drawPlayer(){
+ const img=multiplayer.inRoom&&multiplayer.avatar==="guest"?guestHead:head;
+ drawAvatarAt(player.x,player.y,img,1,multiplayer.inRoom?multiplayer.name:"");
+}
+function drawRemotePlayer(){
+ if(!multiplayer.inRoom||!multiplayer.remote||!player)return;
+ const remoteY=584+travel-(multiplayer.remote.altitude||0);
+ if(remoteY<-85||remoteY>H+85)return;
+ const img=multiplayer.remote.avatar==="guest"?guestHead:head;
+ drawAvatarAt(multiplayer.remote.x,remoteY,img,.76,multiplayer.remote.name||tr("multiOpponent"));
+}
+function render(t=0){drawSky(t);platforms.forEach(drawPlatform);pickups.forEach(c=>c.alive&&drawPickup(c,t));for(let q of particles){ctx.globalAlpha=clamp(q.life/q.max,0,1);ctx.fillStyle=worlds[worldIndex].object==="star"?"#a8efff":"#ff75df";ctx.shadowColor="#ff33cd";ctx.shadowBlur=8;ctx.beginPath();ctx.arc(q.x,q.y,q.size,0,6.28);ctx.fill()}ctx.globalAlpha=1;ctx.shadowBlur=0;if(player){drawRemotePlayer();drawPlayer()}}
+function loop(now){if(state!=="playing")return;let dt=last?clamp((now-last)/16.6667,.5,2.2):1;last=now;update(dt);syncMultiState(now);render(now);if(state==="playing")raf=requestAnimationFrame(loop)}
+
+function multiStatus(message,isError=false){
+ const el=$("multiStatus");el.textContent=message;el.classList.toggle("error",!!isError);
+}
+function getPlayerName(){
+ const value=$("multiName").value.trim().replace(/[<>]/g,"").slice(0,18);
+ return value||(language==="de"?"Spieler":"Player");
+}
+function normalizedCode(value){return String(value||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8)}
+function prettyCode(value){return value?value.slice(0,4)+"-"+value.slice(4):"--------"}
+function createRoomCode(){
+ const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+ const random=new Uint32Array(8);
+ if(window.crypto?.getRandomValues)window.crypto.getRandomValues(random);
+ else for(let i=0;i<8;i++)random[i]=Math.floor(Math.random()*4294967296);
+ return [...random].map(v=>chars[v%chars.length]).join("");
+}
+function updateMultiPanel(){
+ const hasPeer=!!multiplayer.peer;
+ $("multiEntryPanel").classList.toggle("hidden",hasPeer);
+ $("multiRoomPanel").classList.toggle("hidden",!hasPeer);
+ $("multiRoomCode").textContent=prettyCode(multiplayer.code);
+ $("multiStartBtn").disabled=!(multiplayer.role==="host"&&multiplayer.connected);
+ $("multiWorldSelect").disabled=multiplayer.role==="guest";
+ $("multiHostBtn").disabled=hasPeer;
+ $("multiJoinBtn").disabled=hasPeer;
+ document.querySelectorAll(".avatar-card").forEach(card=>{
+   const selected=card.dataset.avatar===multiplayer.avatar;
+   card.classList.toggle("selected",selected);
+   card.setAttribute("aria-pressed",String(selected));
+ });
+ if(multiplayer.remote){
+   $("multiPartner").textContent=(language==="de"?"Verbunden mit: ":"Connected to: ")+multiplayer.remote.name;
+ }else if(multiplayer.role==="guest"){
+   $("multiPartner").textContent=language==="de"?"Verbinde mit dem Host …":"Connecting to host …";
+ }else{
+   $("multiPartner").textContent=tr("multiWaiting");
+ }
+}
+function multiProfile(){
+ return {name:multiplayer.name,avatar:multiplayer.avatar};
+}
+function sendMulti(message){
+ if(multiplayer.conn&&multiplayer.conn.open){
+   try{multiplayer.conn.send(message);return true}catch(_){}
+ }
+ return false;
+}
+function setRemoteProfile(data){
+ if(!data||typeof data!=="object")return;
+ multiplayer.remote={
+   name:String(data.name||tr("multiOpponent")).replace(/[<>]/g,"").slice(0,18),
+   avatar:data.avatar==="guest"?"guest":"hero",
+   x:clamp(Number.isFinite(Number(data.x))?Number(data.x):W/2,0,W),
+   altitude:Math.max(0,Number(data.altitude)||0),
+   score:Math.max(0,Number(data.score)||0),
+   tokens:Math.max(0,Number(data.tokens)||0)
+ };
+ updateMultiPanel();
+}
+function syncMultiState(now){
+ if(!multiplayer.inRoom||!multiplayer.conn||!multiplayer.conn.open||!player||now-multiplayer.lastSend<90)return;
+ multiplayer.lastSend=now;
+ sendMulti({type:"state",player:{
+   ...multiProfile(),
+   x:player.x,
+   altitude:Math.max(0,584-player.y+travel),
+   score:score,
+   tokens:tokens
+ }});
+}
+function receiveMultiMessage(message){
+ if(!message||typeof message!=="object")return;
+ if(message.type==="hello"&&multiplayer.role==="host"){
+   setRemoteProfile(message.player);
+   multiplayer.connected=true;
+   sendMulti({type:"welcome",player:{...multiProfile(),x:W/2,altitude:0,score:0,tokens:0}});
+   multiStatus(tr("multiConnected"));updateMultiPanel();
+ }else if(message.type==="welcome"&&multiplayer.role==="guest"){
+   setRemoteProfile(message.player);
+   multiplayer.connected=true;
+   multiStatus(tr("multiHostConnected"));updateMultiPanel();
+ }else if(message.type==="profile"){
+   setRemoteProfile(message.player);
+ }else if(message.type==="state"){
+   setRemoteProfile(message.player);
+   if(multiplayer.remote){
+     $("multiPartner").textContent=`${multiplayer.remote.name} · ${tr("score")}: ${multiplayer.remote.score}`;
+   }
+ }else if(message.type==="start"&&multiplayer.role==="guest"){
+   multiplayer.roundSeed=(Number(message.seed)>>>0)||1;
+   multiplayer.inRoom=true;
+   selectWorld(clamp(Number(message.world)||0,0,worlds.length-1));
+   start(multiplayer.roundSeed);
+ }else if(message.type==="leave"){
+   multiplayer.connected=false;multiplayer.remote=null;multiplayer.inRoom=false;
+   multiStatus(tr("multiNetworkLost"),true);updateMultiPanel();
+ }else if(message.type==="finish"){
+   multiStatus((multiplayer.remote?.name||tr("multiOpponent"))+" · "+tr("score")+": "+(Number(message.score)||0));
+ }
+}
+function attachMultiConnection(connection){
+ multiplayer.conn=connection;
+ connection.on("open",()=>{
+   if(multiplayer.role==="guest"){
+     sendMulti({type:"hello",player:{...multiProfile(),x:W/2,altitude:0,score:0,tokens:0}});
+     multiStatus(tr("multiLoading"));
+   }else{
+     multiStatus(language==="de"?"Verbindung steht, Anmeldung läuft …":"Connection open, handshaking …");
+   }
+ });
+ connection.on("data",receiveMultiMessage);
+ connection.on("close",()=>{
+   multiplayer.connected=false;multiplayer.inRoom=false;multiplayer.remote=null;multiplayer.conn=null;
+   multiStatus(tr("multiNetworkLost"),true);updateMultiPanel();
+ });
+ connection.on("error",()=>{
+   multiplayer.connected=false;multiplayer.inRoom=false;
+   multiStatus(tr("multiPeerError"),true);updateMultiPanel();
+ });
+}
+function openMultiplayer(){
+ multiplayer.name=getPlayerName();
+ $("multiWorldSelect").value=String(worldIndex);
+ updateMultiPanel();multiStatus(tr("multiStatusDefault"));
+ openUtility("multi");
+}
+function leaveMulti(showMessage=true){
+ if(multiplayer.conn){
+   try{sendMulti({type:"leave"})}catch(_){}
+   try{multiplayer.conn.close()}catch(_){}
+ }
+ if(multiplayer.peer){try{multiplayer.peer.destroy()}catch(_){}}
+ multiplayer.peer=null;multiplayer.conn=null;multiplayer.role=null;multiplayer.code="";
+ multiplayer.connected=false;multiplayer.inRoom=false;multiplayer.remote=null;multiplayer.lastSend=0;multiplayer.roundSeed=0;
+ updateMultiPanel();
+ if(showMessage)multiStatus(tr("multiLeft"));
+}
+function createMultiRoom(){
+ if(typeof window.Peer!=="function"){multiStatus(tr("multiNoPeer"),true);return}
+ leaveMulti(false);
+ multiplayer.role="host";multiplayer.name=getPlayerName();
+ multiplayer.code=createRoomCode();
+ multiplayer.avatar=multiplayer.avatar==="guest"?"guest":"hero";
+ multiStatus(tr("multiLoading"));updateMultiPanel();
+ const peerId="bd-"+multiplayer.code.toLowerCase();
+ try{
+   multiplayer.peer=new window.Peer(peerId,{debug:0});
+   updateMultiPanel();
+   multiplayer.peer.on("open",()=>{multiStatus(tr("multiWaiting"));updateMultiPanel()});
+   multiplayer.peer.on("connection",connection=>{
+     if(multiplayer.conn){connection.close();multiStatus(tr("multiOnlyTwo"),true);return}
+     attachMultiConnection(connection);
+   });
+   multiplayer.peer.on("error",error=>{
+     if(error&&error.type==="unavailable-id"){
+       multiStatus(tr("multiCodeCollision"),true);
+       leaveMulti(false);
+     }else if(error&&error.type==="peer-unavailable"){
+       multiStatus(tr("multiPeerMissing"),true);
+     }else{
+       multiStatus(tr("multiPeerError"),true);
+     }
+   });
+ }catch(_){leaveMulti(false);multiStatus(tr("multiPeerError"),true)}
+}
+function joinMultiRoom(){
+ if(typeof window.Peer!=="function"){multiStatus(tr("multiNoPeer"),true);return}
+ const code=normalizedCode($("multiCodeInput").value);
+ if(code.length!==8){multiStatus(tr("multiBadCode"),true);return}
+ leaveMulti(false);
+ multiplayer.role="guest";multiplayer.name=getPlayerName();multiplayer.code=code;
+ multiplayer.avatar=multiplayer.avatar==="guest"?"guest":"hero";
+ multiStatus(tr("multiLoading"));updateMultiPanel();
+ try{
+   multiplayer.peer=new window.Peer(undefined,{debug:0});
+   updateMultiPanel();
+   multiplayer.peer.on("open",()=>{
+     const connection=multiplayer.peer.connect("bd-"+code.toLowerCase(),{reliable:true});
+     attachMultiConnection(connection);
+     setTimeout(()=>{
+       if(multiplayer.role==="guest"&&!multiplayer.connected)multiStatus(tr("multiPeerMissing"),true);
+     },12000);
+   });
+   multiplayer.peer.on("error",()=>multiStatus(tr("multiPeerError"),true));
+ }catch(_){leaveMulti(false);multiStatus(tr("multiPeerError"),true)}
+}
+function setMultiAvatar(avatar){
+ multiplayer.avatar=avatar==="guest"?"guest":"hero";
+ updateMultiPanel();
+ sendMulti({type:"profile",player:{...multiProfile(),x:player?.x||W/2,altitude:player?Math.max(0,584-player.y+travel):0,score,tokens}});
+}
+function startMultiRound(){
+ if(multiplayer.role!=="host"||!multiplayer.connected||!multiplayer.conn?.open){
+   multiStatus(tr("multiHostOnly"),true);return;
+ }
+ const randomSeed=window.crypto?.getRandomValues?window.crypto.getRandomValues(new Uint32Array(1))[0]:Math.floor(Math.random()*4294967296);
+ const seed=(randomSeed>>>0)||1;
+ const selectedWorld=clamp(Number($("multiWorldSelect").value)||0,0,worlds.length-1);
+ multiplayer.roundSeed=seed;multiplayer.inRoom=true;
+ sendMulti({type:"start",world:selectedWorld,seed});
+ selectWorld(selectedWorld);
+ start(seed);
+}
+function leaveToTitle(){
+ leaveMulti(false);showTitle();
+}
+function copyMultiCode(){
+ if(!multiplayer.code)return;
+ const code=prettyCode(multiplayer.code);
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(code).then(()=>multiStatus(tr("multiCopied"))).catch(()=>multiStatus(code));
+ }else multiStatus(code);
+}
+
 function openUtility(which){
  overlayReturnState=state;
  if(state==="playing"){cancelAnimationFrame(raf);pauseMusic();}
@@ -556,10 +836,29 @@ window.addEventListener("keyup",e=>{
 });
 document.querySelectorAll(".world-card").forEach(card=>card.addEventListener("click",()=>selectWorld(+card.dataset.world)));
 $("mainStartBtn").addEventListener("click",showWorldPicker);
+$("homeMultiBtn").addEventListener("click",openMultiplayer);
+$("multiCloseBtn").addEventListener("click",()=>{leaveMulti(false);closeUtility()});
+$("multiHostBtn").addEventListener("click",createMultiRoom);
+$("multiJoinBtn").addEventListener("click",joinMultiRoom);
+$("multiStartBtn").addEventListener("click",startMultiRound);
+$("multiLeaveBtn").addEventListener("click",()=>leaveMulti(true));
+$("multiCopyBtn").addEventListener("click",copyMultiCode);
+$("multiCodeInput").addEventListener("blur",()=>{const code=normalizedCode($("multiCodeInput").value);if(code.length===8)$("multiCodeInput").value=prettyCode(code)});
+$("multiWorldSelect").addEventListener("change",()=>{if(multiplayer.role!=="guest")updateMultiPanel()});
+$("multiName").addEventListener("input",()=>{$("multiName").dataset.userEdited="true";multiplayer.name=getPlayerName();sendMulti({type:"profile",player:{...multiProfile()}})});
+document.querySelectorAll(".avatar-card").forEach(card=>card.addEventListener("click",()=>setMultiAvatar(card.dataset.avatar)));
+$("againBtn").removeEventListener?.("click",start);
+$("againBtn").addEventListener("click",()=>{
+ if(multiplayer.inRoom){
+   if(multiplayer.role==="host"){state="multi";screen("multi");startMultiRound()}
+   else {multiStatus(tr("multiGuestWaiting"));state="over";screen("over")}
+ }else start();
+});
+
 $("homeSettingsBtn").addEventListener("click",()=>{syncSettings();openUtility("settings")});
 $("homeHelpBtn").addEventListener("click",()=>openUtility("help"));
 $("worldBackBtn").addEventListener("click",showTitle);
-$("startBtn").addEventListener("click",start);$("againBtn").addEventListener("click",start);$("resumeBtn").addEventListener("click",resume);$("menuBtn").addEventListener("click",openMenu);$("overMenuBtn").addEventListener("click",openMenu);
+$("startBtn").addEventListener("click",start);$("resumeBtn").addEventListener("click",resume);$("menuBtn").addEventListener("click",openMenu);$("overMenuBtn").addEventListener("click",openMenu);
 ui.pauseBtn.addEventListener("click",()=>state==="playing"?pause():resume());ui.tiltBtn.addEventListener("click",enableTilt);ui.soundBtn.addEventListener("click",toggleSound);
 $("settingsBtn").addEventListener("click",()=>{syncSettings();openUtility("settings")});
 $("helpBtn").addEventListener("click",()=>openUtility("help"));

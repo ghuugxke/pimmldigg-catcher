@@ -154,3 +154,56 @@ canvas{width:100%;height:100%;max-width:100%;max-height:100%}
 #footerTech{font-size:6.5px;letter-spacing:-.15px}
 
 .home-version{margin:2px 0 0;color:#8878a7;font:8px ui-monospace,monospace;letter-spacing:.25px;text-align:center}
+
+/* Brightened arcade details: retain the dark space palette, but add crisp cyan, violet and pink light. */
+:root{--pink:#ff4dd7;--cyan:#62f5ff;--violet:#a887ff;--gold:#ffe58a}
+.topbar{position:relative}
+.topbar:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:linear-gradient(90deg,transparent,#6ef7ff99,#ff5bdcbb,#ffe58a99,transparent);filter:drop-shadow(0 0 5px #ff5bdc)}
+.brand h1 span,.home-logo span,.menu-panel h2 span{filter:drop-shadow(0 0 7px #ff55d5)}
+.hud>div{border-color:#9c7dff88;box-shadow:inset 0 0 18px #9a65ff10,0 0 10px #6b55ff16}
+.hud>div:first-child{border-top-color:#6bf4ffb5}
+.hud>div:nth-child(2){border-top-color:#ff64d9}
+.hud>div:nth-child(3){border-top-color:#ffe58a}
+.game{border-color:#ca78ff;box-shadow:0 9px 28px #0006,0 0 10px #a84cff44,0 0 26px #45edff19}
+.direction{border-color:#8f82ff99;box-shadow:inset 0 1px 0 #ffffff17,0 0 9px #8f6cff16}
+.direction b{color:#f5ecff;text-shadow:0 0 10px #a77cff}
+.direction.pressed{border-color:#61f3ff;background:linear-gradient(145deg,#58308f,#272056);box-shadow:0 0 17px #68efff66}
+.tilt{border-color:#ff70df;background:linear-gradient(100deg,#85308bcf,#35257de6);box-shadow:0 0 12px #ff4dd92a}
+.utility{border-color:#a988ffb0;box-shadow:inset 0 1px 0 #ffffff14}
+.primary{background:linear-gradient(105deg,#ff42c9 0%,#b14dff 55%,#687dff 100%);box-shadow:0 6px 21px #d33cd14a,0 0 15px #8b62ff27}
+.secondary{border-color:#8e7be2a0;background:linear-gradient(120deg,#302052,#1b1740);box-shadow:inset 0 1px 0 #ffffff10}
+.panel{border-color:#b56aff9e;box-shadow:0 14px 40px #0007,0 0 22px #c63bde24,0 0 1px 1px #60eaff18}
+.home-multi{min-height:39px;margin-top:8px;color:#c9fbff;border-color:#64eefa9c;background:linear-gradient(100deg,#183e58,#36205f)}
+.home-multi:before{content:""}
+.multi-panel{width:min(100%,390px);max-height:100%;overflow:auto}
+.multi-lead{margin:3px 0 12px;color:#d4c6ee;font-size:11px;line-height:1.45}
+.multi-field-label{display:block;margin:9px 0 5px;color:#bcecff;font-size:10px;font-weight:800;letter-spacing:.04em}
+.multi-input{width:100%;min-width:0;padding:10px 11px;border:1px solid #8e7be2b0;border-radius:10px;background:#110c2b;color:#fff;font:700 12px system-ui;outline:none}
+.multi-input:focus{border-color:#68f2ff;box-shadow:0 0 0 2px #68f2ff2e}
+.avatar-choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+.avatar-card{min-width:0;display:flex;align-items:center;gap:9px;padding:8px;border:1px solid #8d78d077;border-radius:11px;background:linear-gradient(120deg,#1d1738,#211240);color:#e9defd;font-size:11px;font-weight:800;text-align:left}
+.avatar-card img{width:45px;height:45px;object-fit:contain;object-position:center bottom;border-radius:9px;background:radial-gradient(circle,#55327d,#160d2b)}
+.avatar-card.selected{border:2px solid #61efff;padding:7px;box-shadow:0 0 15px #63e9ff35}
+.multi-world-select{display:block;width:100%;margin-bottom:11px}
+.multi-entry-panel{display:grid;gap:6px}
+.multi-join-row{display:grid;grid-template-columns:1fr 105px;gap:7px}
+.multi-join-row .secondary{margin:0}
+.multi-room-panel{margin-top:11px;padding:12px;border:1px solid #68eaff7c;border-radius:12px;background:linear-gradient(130deg,#142447b8,#321b52b8);text-align:center;box-shadow:inset 0 0 15px #63f4ff0b}
+.multi-room-panel.hidden{display:none}
+.multi-code-caption{margin:0 0 4px;color:#96eeff;font:800 9px ui-monospace,monospace;letter-spacing:.16em}
+.multi-code-row{display:flex;justify-content:center;align-items:center;gap:8px}
+.multi-code-row strong{color:#fff;font:900 clamp(21px,6vw,27px) ui-monospace,monospace;letter-spacing:.12em;text-shadow:0 0 14px #61eaff75}
+.multi-code-row .secondary{width:auto;margin:0;padding:8px 10px;color:#caffff;border-color:#61efff77}
+.multi-partner{min-height:17px;margin:8px 0;color:#e5d6ff;font-size:10px}
+.multi-room-panel .primary{margin-top:2px}
+.multi-status{margin:10px 0 0;padding:8px;border-radius:9px;background:#1a1637;color:#9ff8ee;font-size:10px;line-height:1.35;text-align:center}
+.multi-status.error{color:#ffc0d9;background:#3a1832}
+.multi-fineprint{margin:8px 0 0;color:#9588b1;font-size:8px;text-align:center}
+@media(max-height:740px){.multi-panel{padding:10px}.multi-lead{margin:2px 0 7px}.multi-field-label{margin:6px 0 4px}.avatar-choice{margin:4px 0 6px}.avatar-card img{width:36px;height:36px}.multi-room-panel{margin-top:7px;padding:8px}}
+
+/* Release 1.2: make the arcade feel brighter without losing the night-sky identity. */
+.home-multi{border:1px solid #6df7ff;background:linear-gradient(100deg,#14516a,#443078 62%,#7a286d);color:#eaffff;box-shadow:0 0 0 1px #6df7ff22,0 0 22px #55eaff36}
+.home-primary{box-shadow:0 7px 25px #e54dcd55,0 0 17px #8b7bff44}
+.home-panel,.menu-panel{background:linear-gradient(145deg,#21133eeb,#110b29f7);border-color:#c481ff}
+.home-scene{border-color:#75f4ff88;box-shadow:inset 0 0 30px #4bdfff20,0 0 18px #8e5cff25}
+.world-card.selected{border-color:#62f5ff;box-shadow:0 0 17px #62f5ff33,0 0 0 1px #62f5ff55}
