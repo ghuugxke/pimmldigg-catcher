@@ -1,0 +1,26 @@
+PIMMELDIGG CATCHER – PWA AUTO-UPDATE PATCH
+
+DIESE 4 DATEIEN EINMALIG ins bestehende GitHub-Repository hochladen:
+- index.html (ersetzen)
+- manifest.webmanifest (ersetzen)
+- pwa.js (neu)
+- service-worker.js (neu)
+
+Danach Commit changes. Die vorhandene GitHub-Pages-Adresse und das bestehende Home-Bildschirm-Icon NICHT ändern.
+
+WAS PASSIERT AB DANN?
+- Beim Start der Home-Bildschirm-App wird der Service Worker registriert und aktiv nach Updates gefragt.
+- HTML, CSS, JavaScript und Bilder werden online bevorzugt frisch von GitHub geladen.
+- Die neu geholten Dateien werden gleichzeitig lokal gespeichert.
+- Ohne Internet wird die letzte gespeicherte Version verwendet.
+- Wenn sich der Service Worker selbst ändert, übernimmt er sofort und lädt die Seite einmal neu.
+- Für normale Spiel-Patches müssen die vier Auto-Update-Dateien nicht jedes Mal geändert werden. Ihr ladet wie bisher nur die geänderten Spiel-Dateien (z. B. game.js, style.css oder Bilder) hoch.
+
+WICHTIG:
+- Den Dateinamen service-worker.js nicht ändern.
+- Die GitHub-Pages-URL und den Repository-Namen nicht wechseln.
+- Das Manifest behält start_url "./" und erhält eine feste ID passend zu https://ghuugxke.github.io/pimmldigg-catcher/.
+- Service Worker funktionieren nur über HTTPS (GitHub Pages ist HTTPS) oder localhost.
+- Der automatische Update-Check braucht eine Internetverbindung. Offline bleibt die letzte Version verfügbar.
+
+Beim ersten Einrichten kann die App nach erfolgreicher Aktivierung einmal selbst neu laden. Das ist normal.

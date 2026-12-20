@@ -1,8 +1,10 @@
 {
+  "id": "https://ghuugxke.github.io/pimmldigg-catcher/",
   "name": "Pimmldigg Catcher",
   "short_name": "Pimmldigg",
   "description": "Neon Jump'n'Run mit vier Welten",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#090516",
   "theme_color": "#090516",
