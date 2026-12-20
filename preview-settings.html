@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#090516">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <meta name="description" content="Pimmldigg Catcher: vier verrückte Welten, Sound und Neon-Action.">
+  <title>Pimmldigg Catcher</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+  <script src="pwa.js" defer></script>
+</head>
+<body>
+  <audio id="backgroundMusic" preload="auto" loop playsinline src="game-music.mp3"></audio>
+<main class="app">
+  <header class="topbar">
+    <div class="brand">
+      <p class="eyebrow">NEON NIGHT ARCADE</p>
+      <h1>Pimmldigg <span>Catcher</span></h1>
+      <p id="worldLabel" class="world-label">Welt 1 · Neon-Nacht</p>
+    </div>
+    <div class="top-actions">
+      <button id="helpBtn" class="top-button utility" type="button" aria-label="Hilfe und FAQ" title="Hilfe und FAQ">?</button>
+      <button id="settingsBtn" class="top-button utility" type="button" aria-label="Einstellungen" title="Einstellungen">⚙</button>
+      <button id="soundBtn" class="top-button sound-on" type="button" aria-label="Ton ausschalten" title="Ton ein/aus">♪ <span>Ton an</span></button>
+      <button id="pauseBtn" class="top-button pause" type="button" aria-label="Spiel pausieren" disabled>Ⅱ</button>
+    </div>
+  </header>
+
+  <section class="hud" aria-label="Spielstand">
+    <div><small>Punkte</small><b id="score">0</b></div>
+    <div><small>Sammlungen</small><b id="tokens">0</b></div>
+    <div><small>Bestwert</small><b id="best">0</b></div>
+  </section>
+
+  <section class="game" aria-label="Spielbereich">
+    <canvas id="screen" width="420" height="740" aria-label="Springe auf Plattformen und sammle Gegenstände.">
+      Dein Browser unterstützt Canvas nicht.
+    </canvas>
+
+    <div id="homeLayer" class="layer">
+      <div class="panel home-panel">
+        <p class="kicker" id="homeKicker">NEON NIGHT ARCADE PRESENTS</p>
+        <div class="home-logo">Pimmldigg <span>Catcher</span></div>
+        <p class="home-subtitle" id="homeSubtitle">Vier Welten. Eine Mission. Möglichst elegant abstürzen.</p>
+        <div class="home-scene" aria-hidden="true">
+          <div class="home-orbit orbit-one"></div>
+          <div class="home-orbit orbit-two"></div>
+          <div class="home-planet planet-one"></div>
+          <div class="home-planet planet-two"></div>
+          <div class="home-star star-one">✦</div><div class="home-star star-two">✧</div><div class="home-star star-three">✦</div>
+          <img class="home-hero" src="pimmldigg-head.png" alt="">
+        </div>
+        <button id="mainStartBtn" class="primary home-primary" type="button">SPIEL STARTEN <span>↗</span></button>
+        <div class="home-actions">
+          <button id="homeSettingsBtn" class="secondary home-secondary" type="button">⚙ EINSTELLUNGEN</button>
+          <button id="homeHelpBtn" class="secondary home-secondary" type="button">? SPIELREGELN</button>
+        </div>
+        <p class="tagline" id="homeTagline">„Springen ist Pflicht. Würde ist optional.“</p>
+      </div>
+    </div>
+
+    <div id="startLayer" class="layer hidden">
+      <div class="panel menu-panel">
+        <p class="kicker" id="menuKicker">WÄHLE DEINEN SPIELPLATZ</p>
+        <h2>Pimmldigg <span>Catcher</span></h2>
+        <div class="world-grid" role="group" aria-label="Weltenauswahl">
+          <button class="world-card selected" data-world="0" type="button" aria-pressed="true"><span class="world-art night-art">🌙</span><strong>Welt 1</strong><small>Neon-Nacht</small></button>
+          <button class="world-card" data-world="1" type="button" aria-pressed="false"><span class="world-art galaxy-art">🌌</span><strong>Welt 2</strong><small>Nyan-Galaxie</small></button>
+          <button class="world-card" data-world="2" type="button" aria-pressed="false"><span class="world-art city-art">🍫</span><strong>Welt 3</strong><small>Schoko-Stadt</small></button>
+          <button class="world-card" data-world="3" type="button" aria-pressed="false"><span class="world-art beach-art">🍹</span><strong>Welt 4</strong><small>Palmenstrand</small></button>
+        </div>
+        <button id="startBtn" class="primary" type="button">WELT STARTEN <span>↗</span></button>
+        <button id="worldBackBtn" class="secondary world-back" type="button">ZURÜCK ZUM STARTBILDSCHIRM</button>
+        <p class="menu-tip" id="menuTip">Links/rechts unten · Neigung optional · Ton oben ♪</p>
+        <p class="tagline" id="tagline">„Springen ist Pflicht. Würde ist optional.“</p>
+      </div>
+    </div>
+
+    <div id="pauseLayer" class="layer hidden">
+      <div class="panel compact"><p class="kicker" id="pauseKicker">KURZE VERSCHNAUFPAUSE</p><h2 id="pausedTitle">Pausiert</h2><button id="resumeBtn" class="primary" type="button">WEITERHÜPFEN</button><button id="menuBtn" class="secondary" type="button">ZUR WELTAUSWAHL</button></div>
+    </div>
+
+    <div id="overLayer" class="layer hidden">
+      <div class="panel compact"><p class="kicker" id="overKicker">DER ABSTIEG WAR UNGEPLANT</p><h2 id="gameOverTitle">Game Over</h2><p class="result-line"><span id="finalPointsLabel">Punkte</span>: <b id="finalScore">0</b><br><span id="finalCollectedLabel">Gesammelt</span>: <b id="finalTokens">0</b></p><button id="againBtn" class="primary" type="button">NOCHMAL SPIELEN <span>↻</span></button><button id="overMenuBtn" class="secondary" type="button">ANDERE WELT WÄHLEN</button></div>
+    </div>
+
+    <div id="settingsLayer" class="layer hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="panel utility-panel">
+        <div class="panel-heading"><div><p class="kicker" id="settingsKicker">FEINTUNING FÜR PROFIS</p><h2 id="settingsTitle">Einstellungen</h2></div><button id="settingsClose" class="close-button" type="button" aria-label="Schließen">×</button></div>
+        <div class="setting-row"><div><strong id="languageLabel">Sprache</strong><small id="languageHint">Menü und Spieltexte</small></div><select id="languageSelect" class="language-select" aria-label="Sprache"><option value="de">Deutsch</option><option value="en">English</option></select></div>
+        <div class="setting-row"><div><strong id="soundSettingLabel">Spiel-Sound</strong><small id="soundSettingHint">Musik und Soundeffekte</small></div><button id="settingsSoundBtn" class="setting-toggle" type="button">Ton an</button></div>
+        <div class="setting-row setting-range audio-range"><div><strong id="musicVolumeLabel">Musiklautstärke</strong><small id="musicVolumeHint">Hintergrundmusik</small><input id="musicVolume" type="range" min="0" max="100" step="1" value="20" aria-label="Musiklautstärke"></div><output id="musicVolumeValue">20%</output></div>
+        <div class="setting-row setting-range audio-range"><div><strong id="effectsVolumeLabel">Effektlautstärke</strong><small id="effectsVolumeHint">Sprünge, Sammelobjekte und Spielgeräusche</small><input id="effectsVolume" type="range" min="0" max="100" step="1" value="45" aria-label="Effektlautstärke"></div><output id="effectsVolumeValue">45%</output></div>
+        <div class="setting-row"><div><strong id="tiltSettingLabel">Neigungssteuerung</strong><small id="tiltSettingHint">Bewegungssteuerung ein- oder ausschalten</small></div><button id="settingsTiltBtn" class="setting-toggle" type="button" aria-pressed="false">NEIGUNG AKTIVIEREN</button></div>
+        <div class="setting-row"><div><strong id="tiltCalibrateLabel">Neigung kalibrieren</strong><small id="tiltCalibrateHint">Handy gerade halten und die Mitte neu setzen</small></div><button id="tiltCalibrateBtn" class="setting-toggle" type="button" disabled>MITTE SETZEN</button></div>
+        <div class="setting-row setting-range"><div><strong id="tiltSensitivityLabel">Neigungs-Empfindlichkeit</strong><small id="tiltSensitivityHint">Wie stark das Handy reagieren soll</small><input id="tiltSensitivity" type="range" min="12" max="42" step="2" value="24"></div><output id="tiltValue">Mittel</output></div>
+        <div class="setting-note" id="settingsTip">Tipp: Die Links-/Rechts-Tasten unten funktionieren auch ohne Sensorfreigabe. Die Neigung muss auf dem iPhone einmal ausdrücklich erlaubt werden.</div>
+        <button id="settingsDone" class="primary" type="button">FERTIG</button>
+      </div>
+    </div>
+
+    <div id="helpLayer" class="layer hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="panel utility-panel help-panel">
+        <div class="panel-heading"><div><p class="kicker" id="helpKicker">DAS KLEINE SPIEL-HANDBUCH</p><h2 id="helpTitle">FAQ & Spielregeln</h2></div><button id="helpClose" class="close-button" type="button" aria-label="Schließen">×</button></div>
+        <div class="faq-list">
+          <details open><summary id="faqQ1">Wie spiele ich?</summary><p id="faqA1">Auf Plattformen landen, automatisch hochhüpfen und nicht nach unten rausfallen. Das klingt leicht. Ist es nicht. 😏</p></details>
+          <details><summary id="faqQ2">Wie steuere ich?</summary><p id="faqA2">Die Pfeile unter dem Spielfeld gedrückt halten oder oben die Neigungsfunktion aktivieren. Am Rechner gehen ←, →, A und D.</p></details>
+          <details><summary id="faqQ3">Was bringen die Sammelobjekte?</summary><p id="faqA3">Jedes Objekt bringt 50 Bonuspunkte. In jeder Welt gibt es ein eigenes Sammelmotiv.</p></details>
+          <details><summary id="faqQ4">Warum ist das Spiel so geil?</summary><p id="faqA4">Vier Welten, eine ziemlich wilde Hauptfigur, Nyan Cat, Schokolade, Cocktails und ein Soundtrack, der sich für größer hält als er ist. Reicht als wissenschaftliche Begründung.</p></details>
+          <details><summary id="faqQ5">Wird mein Rekord gespeichert?</summary><p id="faqA5">Ja, lokal in diesem Browser auf deinem Gerät. Beim Löschen der Website-Daten kann er verschwinden.</p></details>
+        </div>
+        <button id="helpDone" class="primary" type="button">ALLES KLAR!</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="control-bar" aria-label="Steuerung">
+    <button id="leftBtn" class="direction" type="button" aria-label="Nach links bewegen"><b>←</b><small id="leftLabel">LINKS</small></button>
+    <div class="control-center"><button id="tiltBtn" class="tilt" type="button">⌁ <span>NEIGUNG AKTIVIEREN</span></button><p id="tiltStatus" role="status">Handy neigen oder Pfeile drücken</p></div>
+    <button id="rightBtn" class="direction" type="button" aria-label="Nach rechts bewegen"><b>→</b><small id="rightLabel">RECHTS</small></button>
+  </section>
+
+  <footer><span id="footerSlogan">✦ Vier Welten, null Langeweile</span><span id="footerTech">HTML5 · Canvas</span><span id="footerScore">Highscore lokal</span></footer>
+</main>
+<script>window.addEventListener("load",()=>setTimeout(()=>{document.getElementById("homeSettingsBtn").click()},250))</script></body>
+</html>

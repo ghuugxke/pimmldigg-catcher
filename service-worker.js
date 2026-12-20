@@ -1,4 +1,4 @@
-/* Pimmldigg Catcher – Network-first PWA Service Worker
+/* Biggy Diggy – Network-first PWA Service Worker
  *
  * Wichtig:
  * - Dateiname service-worker.js beibehalten.
@@ -9,7 +9,7 @@
 
 "use strict";
 
-const CACHE_NAME = "pimmldigg-runtime-v7";
+const CACHE_NAME = "pimmldigg-runtime-v8";
 
 const APP_SHELL = [
   "./",
@@ -35,7 +35,7 @@ self.addEventListener("install", (event) => {
       const response = await fetch(url.href, { cache: "reload" });
 
       if (!response.ok) {
-        throw new Error(`Pimmldigg-Datei konnte nicht vorgeladen werden: ${url.pathname}`);
+        throw new Error(`Biggy-Diggy-Datei konnte nicht vorgeladen werden: ${url.pathname}`);
       }
 
       await cache.put(url.href, response);

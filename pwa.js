@@ -1,9 +1,9 @@
-// Pimmldigg Catcher: automatische Updates für die Home-Bildschirm-App.
+// Biggy Diggy: automatische Updates für die Home-Bildschirm-App.
 (() => {
   "use strict";
 
   if (!("serviceWorker" in navigator)) {
-    console.info("[Pimmldigg] Dieser Browser unterstützt keine Service Worker.");
+    console.info("[Biggy Diggy] Dieser Browser unterstützt keine Service Worker.");
     return;
   }
 
@@ -23,7 +23,7 @@
       await registration.update();
     } catch (error) {
       // Offline? Kein Problem: Der aktive Service Worker liefert den letzten Cache.
-      console.info("[Pimmldigg] Update-Prüfung gerade nicht möglich.", error);
+      console.info("[Biggy Diggy] Update-Prüfung gerade nicht möglich.", error);
     }
   }
 
@@ -49,7 +49,7 @@
       window.addEventListener("pageshow", checkForUpdate);
     } catch (error) {
       // Das Spiel bleibt auch ohne Service Worker normal spielbar.
-      console.warn("[Pimmldigg] Auto-Update konnte nicht eingerichtet werden.", error);
+      console.warn("[Biggy Diggy] Auto-Update konnte nicht eingerichtet werden.", error);
     }
   }
 

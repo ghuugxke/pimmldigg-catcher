@@ -24,3 +24,7 @@ WICHTIG:
 - Der automatische Update-Check braucht eine Internetverbindung. Offline bleibt die letzte Version verfügbar.
 
 Beim ersten Einrichten kann die App nach erfolgreicher Aktivierung einmal selbst neu laden. Das ist normal.
+
+
+## App branding
+The visible app name is now **Biggy Diggy** (v1.0.0, © 2026). The existing GitHub Pages URL and manifest ID stay unchanged so an already-installed Home Screen icon remains associated with the same app.

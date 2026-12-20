@@ -23,7 +23,7 @@ de:{
  done:"FERTIG",helpKicker:"DAS KLEINE SPIEL-HANDBUCH",faqTitle:"FAQ & Spielregeln",
  faqQ1:"Wie spiele ich?",faqA1:"Auf Plattformen landen, automatisch hochhüpfen und nicht nach unten rausfallen. Das klingt leicht. Ist es nicht. 😏",
  faqQ2:"Wie steuere ich?",faqA2:"Die Pfeile unter dem Spielfeld gedrückt halten oder oben die Neigungsfunktion aktivieren. Am Rechner gehen ←, →, A und D.",
- faqQ3:"Was bringen die Sammelobjekte?",faqA3:"Jedes Objekt bringt 50 Bonuspunkte. In jeder Welt gibt es ein eigenes Sammelmotiv.",
+ faqQ3:"Was bringen die Sammelobjekte?",faqA3:"Je höher du kommst, desto mehr Höhenpunkte bekommst du. Jedes Sammelobjekt bringt zusätzlich exakt 50 Bonuspunkte und taucht nur gelegentlich auf.",
  faqQ4:"Warum ist das Spiel so geil?",faqA4:"Vier Welten, eine wilde Hauptfigur, Nyan Cat, Schokolade, Cocktails und ein Soundtrack mit mehr Persönlichkeit als dein letzter Ex. Wissenschaftlich quasi bewiesen.",
  faqQ5:"Wird mein Rekord gespeichert?",faqA5:"Ja, lokal in diesem Browser auf deinem Gerät. Beim Löschen der Website-Daten kann er verschwinden.",
  allClear:"ALLES KLAR!",left:"LINKS",right:"RECHTS",soundOn:"Ton an",soundOff:"Ton aus",soundOnAria:"Ton ausschalten",soundOffAria:"Ton einschalten",
@@ -41,7 +41,7 @@ en:{
  done:"DONE",helpKicker:"THE TINY GAME MANUAL",faqTitle:"FAQ & Rules",
  faqQ1:"How do I play?",faqA1:"Land on platforms, bounce automatically and do not fall off the bottom. Sounds easy. It isn't. 😏",
  faqQ2:"How do I steer?",faqA2:"Hold the arrows below the game or enable tilt control. On a computer, use ←, →, A and D.",
- faqQ3:"What do collectibles do?",faqA3:"Every item gives you 50 bonus points. Each world has its own collectible.",
+ faqQ3:"What do collectibles do?",faqA3:"The higher you climb, the more altitude points you earn. Each collectible adds exactly 50 bonus points and appears only occasionally.",
  faqQ4:"Why is this game so awesome?",faqA4:"Four worlds, one chaotic hero, Nyan Cat, chocolate, cocktails and a soundtrack with more personality than your last ex. Peer-reviewed enough.",
  faqQ5:"Is my high score saved?",faqA5:"Yes, locally in this browser on your device. It may disappear if you clear website data.",
  allClear:"GOT IT!",left:"LEFT",right:"RIGHT",soundOn:"Sound on",soundOff:"Sound off",soundOnAria:"Turn sound off",soundOffAria:"Turn sound on",
@@ -86,7 +86,7 @@ const ui={
 };
 const BEST_KEY="pimmldiggCatcherBestV2",SOUND_KEY="pimmldiggCatcherSound",MUSIC_VOL_KEY="pimmldiggMusicVolume",EFFECTS_VOL_KEY="pimmldiggEffectsVolume";
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rand=(a,b)=>a+Math.random()*(b-a);
-let state="title",worldIndex=0,raf=0,last=0,elapsed=0,score=0,tokens=0,travel=0,best=readBest();
+let state="title",worldIndex=0,raf=0,last=0,elapsed=0,score=0,heightScore=0,peakAltitude=0,tokens=0,travel=0,lastPickupY=NaN,best=readBest();
 let player,platforms=[],pickups=[],particles=[],stars=[];
 let left=false,right=false,keyboardLeft=false,keyboardRight=false,tiltEnabled=false,tiltPending=false,tiltX=0,neutralGamma=null,lastSensor=0,tiltRequestToken=0,centerSince=0,lastCenterSync=0,calibrationRequested=false;
 let soundOn=readSound(),audio=null,musicVolume=readVolume(MUSIC_VOL_KEY,20),effectsVolume=readVolume(EFFECTS_VOL_KEY,45);
@@ -160,35 +160,49 @@ function soundEffect(kind){
  if(!soundOn||effectsVolume<=0)return;
  // Short effects sit underneath the music and never dominate the mix.
  if(kind==="jump"){
-   sfxTone(245,0,.14,.018,"triangle",415);
-   sfxTone(659,.035,.075,.0048,"sine",784);
+   sfxTone(293.66,0,.13,.017,"triangle",440.00);
+   sfxTone(587.33,.035,.075,.0048,"sine",783.99);
  }
  if(kind==="spring"){
-   sfxTone(175,0,.28,.024,"triangle",523);
-   sfxTone(659,.10,.19,.008,"sine",784);
-   sfxTone(1046,.20,.14,.004,"sine");
+   sfxTone(196.00,0,.25,.022,"triangle",392.00);
+   sfxTone(587.33,.085,.17,.008,"sine",783.99);
+   sfxTone(987.77,.18,.13,.0038,"sine");
  }
  if(kind==="collect"){
-   [523.25,659.25,783.99,1046.5].forEach((f,i)=>sfxTone(f,i*.055,.22-i*.02,.014-i*.001,"sine"));
+   [392.00,493.88,587.33,783.99].forEach((f,i)=>sfxTone(f,i*.052,.21-i*.018,.013-i*.0008,"square"));
  }
  if(kind==="start"){
-   [392,523.25,659.25,783.99].forEach((f,i)=>sfxTone(f,i*.075,.20,.010,"triangle"));
+   [392.00,493.88,587.33,783.99].forEach((f,i)=>sfxTone(f,i*.070,.18,.009,"triangle"));
  }
  if(kind==="over"){
-   [659.25,587.33,523.25,392].forEach((f,i)=>sfxTone(f,i*.12,.28,.012,"triangle"));
+   [783.99,698.46,587.33,493.88].forEach((f,i)=>sfxTone(f,i*.11,.25,.010,"triangle"));
  }
 }
 function updateSoundButton(){ui.soundBtn.classList.toggle("sound-on",soundOn);ui.soundBtn.classList.toggle("sound-off",!soundOn);ui.soundBtn.innerHTML=soundOn?`♪ <span>${tr("soundOn")}</span>`:`♪ <span>${tr("soundOff")}</span>`;ui.soundBtn.setAttribute("aria-label",soundOn?tr("soundOnAria"):tr("soundOffAria"))}
 function toggleSound(){soundOn=!soundOn;try{localStorage.setItem(SOUND_KEY,soundOn?"on":"off")}catch(_){}updateSoundButton();syncSettings();if(soundOn){createAudio();if(state==="playing")playMusic(false)}else pauseMusic()}
 function makePlatform(y,first=false){let w=first?116:rand(76,105),p={x:first?(W-w)/2:rand(10,W-w-10),y,w,h:13,type:first?"normal":(Math.random()<.13?"spring":Math.random()<.15?"moving":"normal"),phase:rand(0,6.28),baseX:0,range:rand(22,48)};p.baseX=p.x;return p}
 function pickup(p){return{x:p.x+p.w/2,y:p.y-rand(42,59),phase:rand(0,6.28),alive:true}}
-function reset(){score=tokens=travel=elapsed=0;player={x:W/2,y:584,vx:0,vy:-10.9,w:62,h:90};platforms=[makePlatform(655,true)];pickups=[];particles=[];let y=565;for(let i=0;i<9;i++){let p=makePlatform(y);platforms.push(p);if(i%2===0||Math.random()<.33)pickups.push(pickup(p));y-=rand(83,104)}updateHud()}
+function addPickupSometimes(platform){
+ const candidateY=platform.y-50;
+ // Keep collectibles at least ~260 px apart vertically, even after one is collected.
+ if(Math.random()<.34&&(!Number.isFinite(lastPickupY)||Math.abs(candidateY-lastPickupY)>260)){
+   pickups.push(pickup(platform));lastPickupY=candidateY;
+ }
+}
+function reset(){
+ score=heightScore=peakAltitude=tokens=travel=elapsed=0;lastPickupY=NaN;
+ player={x:W/2,y:584,vx:0,vy:-10.9,w:62,h:90};
+ platforms=[makePlatform(655,true)];pickups=[];particles=[];
+ let y=565;
+ for(let i=0;i<9;i++){let p=makePlatform(y);platforms.push(p);addPickupSometimes(p);y-=rand(83,104)}
+ updateHud();
+}
 function start(){cancelAnimationFrame(raf);reset();state="playing";screen("playing");ui.pauseBtn.disabled=false;ui.pauseBtn.textContent="Ⅱ";last=0;createAudio();playMusic(true);soundEffect("start");raf=requestAnimationFrame(loop)}
 function pause(){if(state!=="playing")return;state="paused";cancelAnimationFrame(raf);pauseMusic();releaseAllDirectionPointers();screen("paused");ui.pauseBtn.textContent="▶";ui.pauseBtn.setAttribute("aria-label",language==="de"?"Spiel fortsetzen":"Resume game")}
 function resume(){if(state!=="paused")return;state="playing";screen("playing");ui.pauseBtn.textContent="Ⅱ";ui.pauseBtn.setAttribute("aria-label",language==="de"?"Spiel pausieren":"Pause game");last=0;playMusic(false);raf=requestAnimationFrame(loop)}
 function openMenu(){cancelAnimationFrame(raf);pauseMusic();releaseAllDirectionPointers();state="ready";ui.pauseBtn.disabled=true;screen("ready");render(0)}
 function finish(){if(state!=="playing")return;state="over";cancelAnimationFrame(raf);pauseMusic();releaseAllDirectionPointers();best=Math.max(best,score);saveBest();updateHud();$("finalScore").textContent=score;$("finalTokens").textContent=tokens;screen("over");ui.pauseBtn.disabled=true;soundEffect("over")}
-function spawn(){let min=Math.min(...platforms.map(p=>p.y));while(min>-105){min-=rand(84,106);let p=makePlatform(min);platforms.push(p);if(Math.random()<.58)pickups.push(pickup(p))}}
+function spawn(){let min=Math.min(...platforms.map(p=>p.y));while(min>-105){min-=rand(84,106);let p=makePlatform(min);platforms.push(p);addPickupSometimes(p)}}
 function burst(x,y){for(let i=0;i<18;i++){let a=rand(0,6.28),s=rand(1,4.2);particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(22,37),max:37,size:rand(1.7,3.8)})}}
 function update(dt){
  elapsed+=dt;let input=(right?1:0)-(left?1:0);if(!input&&tiltEnabled)input=tiltX;
@@ -197,8 +211,13 @@ function update(dt){
  let oldBottom=player.y+player.h/2;player.vy+=.36*dt;player.y+=player.vy*dt;
  for(let p of platforms)if(p.type==="moving")p.x=clamp(p.baseX+Math.sin(elapsed*.0016+p.phase)*p.range,3,W-p.w-3);
  if(player.vy>0){for(let p of platforms){let overlap=player.x+player.w*.28>p.x&&player.x-player.w*.28<p.x+p.w,cross=oldBottom<=p.y+3&&player.y+player.h/2>=p.y;if(overlap&&cross){player.y=p.y-player.h/2;player.vy=p.type==="spring"?-15.1:-11.1;soundEffect(p.type==="spring"?"spring":"jump");break}}}
- if(player.y<H*.43&&player.vy<0){let shift=H*.43-player.y;player.y+=shift;platforms.forEach(p=>p.y+=shift);pickups.forEach(c=>c.y+=shift);particles.forEach(q=>q.y+=shift);travel+=shift;score=Math.max(score,Math.floor(travel/4))}
- for(let c of pickups){if(!c.alive)continue;let dx=c.x-player.x,dy=c.y-player.y;if(dx*dx+dy*dy<39*39){c.alive=false;tokens++;score+=50;burst(c.x,c.y);soundEffect("collect")}}
+ if(player.y<H*.43&&player.vy<0){let shift=H*.43-player.y;player.y+=shift;platforms.forEach(p=>p.y+=shift);pickups.forEach(c=>c.y+=shift);particles.forEach(q=>q.y+=shift);travel+=shift;if(Number.isFinite(lastPickupY))lastPickupY+=shift}
+ // Score is based on the highest altitude reached, not on collectibles.
+ const altitude=Math.max(0,584-player.y+travel);
+ peakAltitude=Math.max(peakAltitude,altitude);
+ heightScore=Math.floor(peakAltitude/4);
+ score=heightScore+tokens*50;
+ for(let c of pickups){if(!c.alive)continue;let dx=c.x-player.x,dy=c.y-player.y;if(dx*dx+dy*dy<39*39){c.alive=false;tokens++;score=heightScore+tokens*50;burst(c.x,c.y);soundEffect("collect")}}
  for(let q of particles){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=.065*dt;q.life-=dt}
  platforms=platforms.filter(p=>p.y<H+45);pickups=pickups.filter(c=>c.alive&&c.y<H+35);particles=particles.filter(q=>q.life>0);spawn();updateHud();
  if(player.y-player.h/2>H+80)finish();

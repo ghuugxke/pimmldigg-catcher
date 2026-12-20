@@ -1,4 +1,4 @@
-# Pimmldigg Catcher – Deluxe Update
+# Biggy Diggy – Arcade Jump
 
 HTML5-Jump'n'Run für iPhone, Android und Desktop. Keine Installation, kein npm und kein Build-Schritt nötig.
 
@@ -94,3 +94,15 @@ Upload the updated project files to the existing GitHub Pages repository. Keep t
 - Added viewport zoom restrictions (pinch, double-tap and Ctrl+wheel fallbacks) for the game UI.
 - Tightened safe-area handling and responsive sizing so the game remains centered and fitted to the available phone display in portrait and landscape.
 - Service-worker cache generation is now `pimmldigg-runtime-v7`.
+
+
+## Patch 10 – Biggy Diggy scoring, branding and chiptune
+- Scoring now follows vertical progress: the highest altitude reached awards height points (1 point per 4 px climbed).
+- The height score and collectible bonus are tracked separately. Each collectible adds exactly 50 points on top of the altitude score.
+- Collectibles now spawn occasionally, with a minimum vertical separation of about 260 px, instead of appearing on most platforms.
+- Replaced the previous soundtrack with an original, upbeat 132 BPM 8-bit arcade/chiptune composition in G major. It uses a fresh melody, arpeggios, bass and restrained retro percussion; it does not copy the Nyan Cat tune.
+- Jump, spring, collect, start and game-over effects were retuned to the same G-major sound palette.
+- Changed the visible app/game name to **Biggy Diggy** and the favicon initials to **BD**.
+- Added `v1.0.0 · © 2026 Biggy Diggy` to the in-game footer.
+- Updated PWA name and short name, while deliberately preserving the existing manifest `id`, `start_url` and `scope` so the installed Home Screen app keeps its identity.
+- Service-worker cache generation is now `pimmldigg-runtime-v8`.
