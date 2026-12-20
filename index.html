@@ -43,6 +43,7 @@
     <canvas id="screen" width="420" height="740" aria-label="Springe auf Plattformen und sammle Gegenstände.">
       Dein Browser unterstützt Canvas nicht.
     </canvas>
+    <div id="onlineOpponentNotice" class="online-opponent-notice hidden" role="status">Dein Mitspieler ist ausgeschieden. Beende deine Runde!</div>
 
     <div id="homeLayer" class="layer">
       <div class="panel home-panel">
@@ -64,7 +65,7 @@
           <button id="homeHelpBtn" class="secondary home-secondary" type="button">? SPIELREGELN</button>
         </div>
         <p class="tagline" id="homeTagline">„Springen ist Pflicht. Würde ist optional.“</p>
-        <p class="home-version">Version 1.5.0 · © 2026 Biggy Diggy</p>
+        <p class="home-version">Version 1.6.0 · © 2026 Biggy Diggy</p>
       </div>
     </div>
 
@@ -118,8 +119,10 @@
             </div>
             <button id="multiHostBtn" class="primary" type="button">RAUM ERSTELLEN</button>
             <div id="multiRoomPanel" class="multi-room-panel hidden">
-              <p class="multi-code-caption" id="multiCodeLabel">DEIN BEITRITTS-CODE</p>
-              <div class="multi-code-row"><strong id="multiRoomCode">--------</strong><button id="multiCopyBtn" class="secondary" type="button">KOPIEREN</button></div>
+              <div id="multiInviteBlock" class="multi-invite-block">
+                <p class="multi-code-caption" id="multiCodeLabel">DEIN BEITRITTS-CODE</p>
+                <div class="multi-code-row"><strong id="multiRoomCode">--------</strong><button id="multiCopyBtn" class="secondary" type="button">KOPIEREN</button></div>
+              </div>
               <p id="multiPartner" class="multi-partner">Warte auf deinen Mitspieler …</p>
               <button id="multiStartBtn" class="primary" type="button" disabled>SPIEL STARTEN</button>
               <button id="multiLeaveBtn" class="secondary" type="button">RAUM VERLASSEN</button>
@@ -152,6 +155,16 @@
 
     <div id="overLayer" class="layer hidden">
       <div class="panel compact"><p class="kicker" id="overKicker">DER ABSTIEG WAR UNGEPLANT</p><h2 id="gameOverTitle">Game Over</h2><p class="result-line"><span id="finalPointsLabel">Punkte</span>: <b id="finalScore">0</b><br><span id="finalCollectedLabel">Gesammelt</span>: <b id="finalTokens">0</b></p><button id="againBtn" class="primary" type="button">NOCHMAL SPIELEN <span>↻</span></button><button id="overMenuBtn" class="secondary" type="button">ANDERE WELT WÄHLEN</button></div>
+    </div>
+
+    <div id="onlineFinishLayer" class="layer hidden" role="status" aria-live="polite">
+      <div class="panel compact online-finish-panel">
+        <p class="kicker" id="onlineFinishKicker">RUNDE BEENDET</p>
+        <h2 id="onlineFinishTitle">Du bist ausgeschieden!</h2>
+        <p class="result-line"><span id="onlineFinishScoreLine">Deine Punkte:</span> <b id="onlineFinishScore">0</b></p>
+        <p class="online-finish-hint" id="onlineFinishHint">Du kommst jetzt zurück in eure gemeinsame Online-Lobby.</p>
+        <div class="online-finish-loader"><span></span></div>
+      </div>
     </div>
 
     <div id="settingsLayer" class="layer hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">

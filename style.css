@@ -237,3 +237,15 @@ canvas{width:100%;height:100%;max-width:100%;max-height:100%}
 .multi-fineprint{font-size:9px;margin-top:10px}
 @media(min-width:640px){.multi-choice-grid{grid-template-columns:1fr 1fr}.multi-panel{max-width:680px}.multi-choice-card{padding:16px}}
 @media(max-height:760px){.multi-panel{max-height:calc(100dvh - 26px);padding:12px}.multi-choice-card{padding:10px}.multi-choice-heading{margin-bottom:7px}.multi-status{min-height:48px;margin-top:9px}}
+
+/* A clear transition after being eliminated online. */
+.online-finish-panel{width:min(100%,360px);padding:25px 22px;text-align:center;border-color:#76efff;box-shadow:0 0 34px #5feaff2a,0 16px 42px #0008}
+.online-finish-panel h2{margin:8px 0 13px;font-size:clamp(28px,7vw,37px);line-height:1.04}
+.online-finish-panel .result-line{margin:0;color:#d9c9f5;font-size:15px}
+.online-finish-hint{margin:13px 0 4px;color:#bffaff;font-size:12px;line-height:1.5;font-weight:700}
+.online-finish-loader{height:5px;margin:17px auto 0;width:85%;overflow:hidden;border-radius:20px;background:#ffffff17}
+.online-finish-loader span{display:block;width:35%;height:100%;border-radius:20px;background:linear-gradient(90deg,#ff43ce,#68f5ff);box-shadow:0 0 10px #68f5ff;animation:online-finish-progress 2.6s linear forwards}
+@keyframes online-finish-progress{from{transform:translateX(-110%)}to{transform:translateX(310%)}}
+.multi-invite-block.hidden{display:none}
+.online-opponent-notice{position:absolute;z-index:5;top:10px;left:50%;transform:translateX(-50%);width:min(90%,420px);padding:10px 13px;border:1px solid #6bf3ff;border-radius:12px;background:linear-gradient(110deg,#13384fef,#302052ef);color:#eaffff;text-align:center;font-size:11px;font-weight:800;box-shadow:0 0 18px #65eaff36;pointer-events:none}
+.online-opponent-notice.hidden{display:none}

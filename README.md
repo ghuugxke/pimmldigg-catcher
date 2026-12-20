@@ -191,3 +191,14 @@ Upload the updated project files to the existing GitHub Pages repository. Keep t
 - A finished opponent's sprite is hidden without changing the local player's chosen avatar. The finished state is preserved if profile information arrives after the round ends.
 - The previous 12-second join timeout is removed.
 - Service-worker cache generation: `pimmldigg-runtime-v15`; visible version: `1.5.0`.
+
+
+## Patch 16 – online elimination transition and invite-code cleanup
+- Once a room is connected, the host's generated invite code and copy control are hidden. The same connected room remains active for rematches; no code is needed to return to it.
+- When a player loses in an online round, they first see a dedicated **You are out / Du bist ausgeschieden** transition panel with their score and a clear message that they are returning to the shared lobby.
+- After 2.6 seconds, the eliminated player returns to the same online lobby and waits there for the other player to finish.
+- The player who is still alive gets a visible on-screen notice that their opponent has been eliminated. They can continue their round.
+- When both players have finished, the host can start the next round in the same room as before.
+- Version: 1.6.0; service-worker cache: `pimmldigg-runtime-v16`.
+
+- Release 1.6.0 adds a short elimination transition before the persistent online lobby and hides the invitation code after the first successful connection.
