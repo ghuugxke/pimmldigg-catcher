@@ -170,3 +170,24 @@ Upload the updated project files to the existing GitHub Pages repository. Keep t
 - The initial platform spacing now uses the same seeded random generator on host and guest, so the first part of the shared world is consistent.
 - The guest repeats the tiny connection greeting if a best-effort packet is lost.
 - Service-worker cache generation: `pimmldigg-runtime-v13`.
+
+
+## Patch 15 – clearer online lobby and round rematches
+- Rebuilt the lobby into two distinct cards: **Create a room** (the room code and copy action appear inside this same card) and **Join with a code**. The guest has a dedicated connected/waiting panel.
+- The connection status is now a larger, high-contrast banner at the bottom, so “waiting”, “connected”, “round finished” and errors are harder to miss.
+- Host-created room codes remain valid for a full **120 seconds** while waiting for the first player. The join attempt also gets a 120-second timeout rather than the previous 12-second one. Once someone connects, the host room stays open until explicitly left.
+- Online game-over no longer routes the player to the solo world selector. It returns to the same online lobby and keeps the Peer connection and partner.
+- A player who loses is marked as finished; their avatar is hidden for the rest of that round, while the local player's character identity stays unchanged.
+- The host can start the next round only after both players have finished the current round. The guest waits in the same room and starts automatically when the host sends the next round.
+- Round start/finish control messages are repeated briefly over the best-effort channel to reduce the chance of a lost control packet.
+- Service-worker cache generation is now `pimmldigg-runtime-v14`; visible app version is `1.4.0`.
+
+
+## Patch 15.1 – online lobby refinements
+- Clarified the two separate lobby paths and nested the host's generated room code directly under **Create a room**. The guest code field and join action remain in their own card.
+- The guest now gets a dedicated connected/waiting panel; the bottom room status is larger and high-contrast.
+- A host code remains valid for 120 seconds while waiting for the first player; a join attempt may also wait for 120 seconds. Once connected, the room remains available until someone explicitly leaves.
+- Online game-over returns directly to the online lobby without closing the PeerJS connection. The host can start the next round after both clients have finished.
+- A finished opponent's sprite is hidden without changing the local player's chosen avatar. The finished state is preserved if profile information arrives after the round ends.
+- The previous 12-second join timeout is removed.
+- Service-worker cache generation: `pimmldigg-runtime-v15`; visible version: `1.5.0`.
