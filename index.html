@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090516">
+  <meta name="description" content="Pimmldigg Catcher: ein neonbuntes HTML5-Jump'n'Run für Browser und Smartphone.">
+  <title>Pimmldigg Catcher</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div><p class="eyebrow">NEON NIGHT ARCADE</p><h1>Pimmldigg <span>Catcher</span></h1></div>
+    <button id="pauseBtn" class="pause" type="button" aria-label="Spiel pausieren" disabled>Ⅱ</button>
+  </header>
+  <section class="hud" aria-label="Spielstand">
+    <div><small>Punkte</small><b id="score">0</b></div>
+    <div><small>Neon-Tokens</small><b id="tokens">0</b></div>
+    <div><small>Bestwert</small><b id="best">0</b></div>
+  </section>
+  <section class="game" aria-label="Spielbereich">
+    <canvas id="screen" width="420" height="740" aria-label="Springe auf Plattformen und sammle Neon-Tokens.">Dein Browser unterstützt Canvas nicht.</canvas>
+    <div id="startLayer" class="layer">
+      <div class="panel">
+        <div class="monogram">PC</div><p class="kicker">DIE NACHT IST DEIN SPRUNGBRETT</p>
+        <h2>Pimmldigg<br><span>Catcher</span></h2>
+        <p>Hüpf immer höher, lande auf den Plattformen und sammle die leuchtenden Neon-Tokens. Wie weit kommst du?</p>
+        <button id="startBtn" class="primary">Spiel starten <span>↗</span></button>
+        <small class="tip">Handy neigen, Touch-Buttons oder ← → / A D</small>
+      </div>
+    </div>
+    <div id="pauseLayer" class="layer hidden">
+      <div class="panel compact"><p class="kicker">KURZE VERSCHNAUFPAUSE</p><h2>Pausiert</h2><button id="resumeBtn" class="primary">Weiterhüpfen</button></div>
+    </div>
+    <div id="overLayer" class="layer hidden">
+      <div class="panel compact"><p class="kicker">DER ABSTIEG WAR UNGEPLANT</p><h2>Game Over</h2>
+        <p>Punkte: <b id="finalScore">0</b><br>Tokens: <b id="finalTokens">0</b></p>
+        <button id="againBtn" class="primary">Nochmal spielen <span>↻</span></button>
+      </div>
+    </div>
+  </section>
+  <nav class="controls" aria-label="Steuerung">
+    <button id="leftBtn" class="direction" type="button" aria-label="Nach links bewegen"><b>←</b><small>LINKS</small></button>
+    <div class="center">
+      <button id="tiltBtn" class="tilt" type="button">⌁ Neigung aktivieren</button>
+      <p id="tiltStatus" role="status">Neigungssteuerung nicht aktiviert</p>
+    </div>
+    <button id="rightBtn" class="direction" type="button" aria-label="Nach rechts bewegen"><b>→</b><small>RECHTS</small></button>
+  </nav>
+  <footer><span>✦ Neon-Nachtmodus</span><span>HTML5 · Canvas</span><span>Ohne Game-Engine</span></footer>
+</main>
+</body>
+</html>

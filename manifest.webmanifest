@@ -1,0 +1,10 @@
+{
+  "name": "Pimmldigg Catcher",
+  "short_name": "Pimmldigg",
+  "description": "Neon-Nacht Jump'n'Run",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090516",
+  "theme_color": "#090516",
+  "orientation": "portrait"
+}
