@@ -18,6 +18,15 @@
 </head>
 <body>
   <audio id="backgroundMusic" preload="none" loop playsinline src="game-music.mp3"></audio>
+<div id="updateBanner" class="update-banner hidden" role="status" aria-live="polite">
+  <div class="update-banner-icon" aria-hidden="true">↻</div>
+  <div class="update-banner-copy">
+    <strong id="updateBannerTitle">Update verfügbar!</strong>
+    <span id="updateBannerText">Eine neue Version von Biggy Diggy ist bereit.</span>
+  </div>
+  <button id="updateNowBtn" type="button">JETZT AKTUALISIEREN</button>
+  <button id="updateLaterBtn" class="update-later" type="button" aria-label="Später erinnern">×</button>
+</div>
 <main class="app">
   <header class="topbar">
     <div class="brand">
@@ -56,7 +65,8 @@
           <div class="home-planet planet-one"></div>
           <div class="home-planet planet-two"></div>
           <div class="home-star star-one">✦</div><div class="home-star star-two">✧</div><div class="home-star star-three">✦</div>
-          <img class="home-hero" src="pimmldigg-head.png" alt="">
+          <div class="home-character-platform"></div>
+          <img class="home-hero" src="pimmldigg-full-body.png" alt="">
         </div>
         <button id="mainStartBtn" class="primary home-primary" type="button">SPIEL STARTEN <span>↗</span></button>
         <button id="homeMultiBtn" class="secondary home-multi" type="button">⚡ ONLINE MIT JEMANDEM SPIELEN</button>
@@ -65,7 +75,7 @@
           <button id="homeHelpBtn" class="secondary home-secondary" type="button">? SPIELREGELN</button>
         </div>
         <p class="tagline" id="homeTagline">„Springen ist Pflicht. Würde ist optional.“</p>
-        <p class="home-version">Version 1.7.0 · © 2026 Biggy Diggy</p>
+        <p class="home-version">Version 1.8.0 · © 2026 Biggy Diggy</p>
       </div>
     </div>
 
@@ -73,13 +83,14 @@
       <div class="panel menu-panel">
         <p class="kicker" id="menuKicker">WÄHLE DEINEN SPIELPLATZ</p>
         <h2>Biggy <span>Diggy</span></h2>
+        <p class="menu-subtitle" id="menuSubtitle">Sechs Welten. Wo geht dein nächster Sprung hin?</p>
         <div class="world-grid" role="group" aria-label="Weltenauswahl">
           <button class="world-card selected" data-world="0" type="button" aria-pressed="true"><span class="world-art night-art">🌙</span><strong>Welt 1</strong><small>Neon-Nacht</small></button>
           <button class="world-card" data-world="1" type="button" aria-pressed="false"><span class="world-art galaxy-art">🌌</span><strong>Welt 2</strong><small>Nyan-Galaxie</small></button>
           <button class="world-card" data-world="2" type="button" aria-pressed="false"><span class="world-art city-art">🍫</span><strong>Welt 3</strong><small>Schoko-Stadt</small></button>
           <button class="world-card" data-world="3" type="button" aria-pressed="false"><span class="world-art beach-art">🍹</span><strong>Welt 4</strong><small>Palmenstrand</small></button>
-          <button class="world-card" data-world="4" type="button" aria-pressed="false"><span class="world-art poland-art">🥟</span><strong>Welt 5</strong><small>Pierogi-Paradies</small></button>
-          <button class="world-card" data-world="5" type="button" aria-pressed="false"><span class="world-art beaver-art">🦫</span><strong>Welt 6</strong><small>Bober-Land</small></button>
+          <button class="world-card" data-world="4" type="button" aria-pressed="false"><span class="world-art poland-art"><img src="pierogi-token.png" alt=""></span><strong>Welt 5</strong><small>Pierogi-Paradies</small></button>
+          <button class="world-card" data-world="5" type="button" aria-pressed="false"><span class="world-art beaver-art"><img src="bober-token.png" alt=""></span><strong>Welt 6</strong><small>Bober-Land</small></button>
         </div>
         <button id="startBtn" class="primary" type="button">WELT STARTEN <span>↗</span></button>
         <button id="worldBackBtn" class="secondary world-back" type="button">ZURÜCK ZUM STARTBILDSCHIRM</button>
@@ -100,7 +111,7 @@
         <p class="multi-field-label" id="multiAvatarLabel">Deine Figur (nur im Online-Spiel)</p>
         <div class="avatar-choice">
           <button class="avatar-card selected" type="button" data-avatar="hero" aria-pressed="true">
-            <img src="pimmldigg-head.png" alt=""><span id="avatarHeroLabel">Biggy</span>
+            <img src="pimmldigg-full-body.png" alt=""><span id="avatarHeroLabel">Biggy</span>
           </button>
           <button class="avatar-card" type="button" data-avatar="guest" aria-pressed="false">
             <img src="guest-character.png" alt=""><span id="avatarGuestLabel">Sandy</span>
@@ -207,7 +218,7 @@
     <button id="rightBtn" class="direction" type="button" aria-label="Nach rechts bewegen"><b>→</b><small id="rightLabel">RECHTS</small></button>
   </section>
 
-  <footer><span id="footerSlogan">✦ Sechs Welten, null Langeweile</span><span id="footerTech">v1.7.0 · © 2026 Biggy Diggy</span><span id="footerScore">Highscore lokal</span></footer>
+  <footer><span id="footerSlogan">✦ Sechs Welten, null Langeweile</span><span id="footerTech">HTML5 · Canvas</span><span id="footerScore">Highscore lokal</span></footer>
 </main>
 </body>
 </html>

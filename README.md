@@ -216,3 +216,15 @@ Upload the updated project files to the existing GitHub Pages repository. Keep t
 - The user-provided 123RF beaver photo was not altered to remove its watermark; an original vector beaver sprite is used instead. The signed pierogi reference is also replaced by original artwork.
 
 - App version 1.7.0 adds two new stages and original vector collectibles. Both new SVGs are included in the offline app shell.
+
+
+## Patch 18 – character art, world 6 scenery, menus and one-tap updates
+- Replaced the old cookie-like Pierogi token with the user's preferred glossy mascot artwork from the supplied transparent PNG. The sprite is cropped and scaled for the game canvas.
+- Replaced the previous rough Beaver token with a new warm, detailed cartoon beaver mascot featuring the recognizable broad paddle tail and buck teeth. The checkerboard background from the generated art was removed using edge-connected background segmentation; the source image with stock watermark was not used.
+- Biggy now appears as a full-body jumping arcade character. The original, unaltered face cutout is composited onto a newly drawn jacket/body/legs/sneakers sprite.
+- Rebuilt Bober-Land scenery with layered forest silhouettes, a timber lodge on the bank, a wide triangular interlocked-log dam, multiple animated spillways, falling water, whitewater foam, river reflections, moving ripples, rocks, reeds, cattails, lily pads and fireflies.
+- Brightened the main menu with a full-body Biggy, more cyan/teal/gold counter-colours and a more abstract glowing galaxy scene.
+- Expanded the six-world selector cards with larger artwork areas, clearer labels, distinct world accent colours and improved spacing.
+- Added a fixed top update banner. A new service worker downloads and caches the update in the background but waits for the player's tap. **Jetzt aktualisieren** sends `SKIP_WAITING`; after the new worker takes control, the page reloads itself once. No manual app close/reopen is required.
+- The previous automatic `skipWaiting()` during installation was removed so the update prompt can actually appear.
+- App version: `1.8.0`; service-worker cache: `pimmldigg-runtime-v18`.

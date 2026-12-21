@@ -1,54 +1,126 @@
-// Biggy Diggy: automatische Updates für die Home-Bildschirm-App.
+// Biggy Diggy: Update-Banner mit manuellem Installieren und automatischem Neustart.
 (() => {
   "use strict";
 
-  if (!("serviceWorker" in navigator)) {
-    console.info("[Biggy Diggy] Dieser Browser unterstützt keine Service Worker.");
-    return;
-  }
+  if (!("serviceWorker" in navigator)) return;
+
+  const banner = document.getElementById("updateBanner");
+  const title = document.getElementById("updateBannerTitle");
+  const message = document.getElementById("updateBannerText");
+  const updateButton = document.getElementById("updateNowBtn");
+  const laterButton = document.getElementById("updateLaterBtn");
 
   let registration = null;
+  let waitingWorker = null;
   let reloadStarted = false;
+  let dismissed = false;
 
-  // Wenn ein neuer Service Worker übernimmt, einmal mit den neuen Dateien starten.
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (reloadStarted) return;
-    reloadStarted = true;
-    window.location.reload();
-  });
+  function isEnglish() {
+    return document.documentElement.lang === "en";
+  }
+
+  function localizeBanner() {
+    if (!banner) return;
+    const en = isEnglish();
+    laterButton?.setAttribute("aria-label", en ? "Later" : "Später erinnern");
+    if (updateButton.disabled) {
+      updateButton.textContent = en ? "INSTALLING …" : "WIRD INSTALLIERT …";
+      title.textContent = en ? "Activating update" : "Update wird aktiviert";
+      message.textContent = en ? "Biggy Diggy will restart with the new version." : "Biggy Diggy startet gleich mit der neuen Version neu.";
+    } else {
+      updateButton.textContent = en ? "UPDATE NOW" : "JETZT AKTUALISIEREN";
+      title.textContent = en ? "Update available!" : "Update verfügbar!";
+      message.textContent = en ? "A new version of Biggy Diggy is ready." : "Eine neue Version von Biggy Diggy ist bereit.";
+    }
+  }
+
+  function showUpdate(worker) {
+    if (!banner || !worker) return;
+    if (dismissed && waitingWorker === worker) return;
+    waitingWorker = worker;
+    dismissed = false;
+    updateButton.disabled = false;
+    localizeBanner();
+    banner.classList.remove("hidden");
+  }
+
+  function showInstalling() {
+    updateButton.disabled = true;
+    localizeBanner();
+  }
+
+  function watchInstalling(worker) {
+    if (!worker) return;
+    worker.addEventListener("statechange", () => {
+      if (worker.state === "installed" && navigator.serviceWorker.controller) {
+        showUpdate(registration?.waiting || worker);
+      }
+    });
+  }
 
   async function checkForUpdate() {
     if (!registration) return;
     try {
       await registration.update();
+      if (registration.waiting && navigator.serviceWorker.controller) {
+        showUpdate(registration.waiting);
+      }
     } catch (error) {
-      // Offline? Kein Problem: Der aktive Service Worker liefert den letzten Cache.
+      // Offline? Die zuletzt gespeicherte Spielversion bleibt verfügbar.
       console.info("[Biggy Diggy] Update-Prüfung gerade nicht möglich.", error);
     }
   }
+
+  async function activateUpdate() {
+    if (!waitingWorker) {
+      await checkForUpdate();
+      if (!waitingWorker) return;
+    }
+    showInstalling();
+    waitingWorker.postMessage({ type: "SKIP_WAITING" });
+  }
+
+  window.addEventListener("biggy-language-change", localizeBanner);
+  updateButton?.addEventListener("click", activateUpdate);
+  laterButton?.addEventListener("click", () => {
+    dismissed = true;
+    banner?.classList.add("hidden");
+  });
+
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (reloadStarted) return;
+    reloadStarted = true;
+    // The new service worker is already controlling the page; one reload loads its files.
+    window.location.reload();
+  });
 
   async function installUpdater() {
     try {
       const swUrl = new URL("./service-worker.js", document.baseURI);
       const scopeUrl = new URL("./", document.baseURI);
-
       registration = await navigator.serviceWorker.register(swUrl.href, {
         scope: scopeUrl.pathname,
         updateViaCache: "none"
       });
 
-      // Eine eventuell bereits wartende Version direkt aktivieren.
-      if (registration.waiting) {
-        registration.waiting.postMessage({ type: "SKIP_WAITING" });
+      registration.addEventListener("updatefound", () => {
+        const installing = registration.installing;
+        if (installing) watchInstalling(installing);
+      });
+
+      // A downloaded update may already be waiting when the app is opened.
+      if (registration.waiting && navigator.serviceWorker.controller) {
+        showUpdate(registration.waiting);
       }
 
-      // Beim Start des Home-Bildschirm-Icons aktiv nach Updates fragen.
+      // Check on launch, when the app returns to the foreground, and periodically.
       await checkForUpdate();
-
-      // Auch beim Wiederöffnen einer aus dem Hintergrund zurückgeholten App prüfen.
       window.addEventListener("pageshow", checkForUpdate);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) checkForUpdate();
+      });
+      window.setInterval(checkForUpdate, 120000);
     } catch (error) {
-      // Das Spiel bleibt auch ohne Service Worker normal spielbar.
       console.warn("[Biggy Diggy] Auto-Update konnte nicht eingerichtet werden.", error);
     }
   }

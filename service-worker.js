@@ -9,7 +9,7 @@
 
 "use strict";
 
-const CACHE_NAME = "pimmldigg-runtime-v17";
+const CACHE_NAME = "pimmldigg-runtime-v18";
 
 const APP_SHELL = [
   "./",
@@ -18,9 +18,12 @@ const APP_SHELL = [
   "./game.js",
   "./pwa.js",
   "./pimmldigg-head.png",
+  "./pimmldigg-full-body.png",
   "./guest-character.png",
   "./nyan-cat-sprite.png",
   "./chocolate-bar-sprite.png",
+  "./pierogi-token.png",
+  "./bober-token.png",
   "./pierogi-token.svg",
   "./bober-token.svg",
   "./game-music.mp3",
@@ -44,8 +47,8 @@ self.addEventListener("install", (event) => {
       await cache.put(url.href, response);
     }));
 
-    // Nicht auf das Schließen alter App-Fenster warten.
-    await self.skipWaiting();
+    // Bei Updates wartet die neue Version auf die bewusste Freigabe im Update-Banner.
+    // Bei der Erstinstallation aktiviert der Browser den Worker ohne Vorgängerversion direkt.
   })());
 });
 
@@ -65,7 +68,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
+    event.waitUntil(self.skipWaiting());
   }
 });
 
