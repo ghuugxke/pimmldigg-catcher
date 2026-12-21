@@ -228,3 +228,23 @@ Upload the updated project files to the existing GitHub Pages repository. Keep t
 - Added a fixed top update banner. A new service worker downloads and caches the update in the background but waits for the player's tap. **Jetzt aktualisieren** sends `SKIP_WAITING`; after the new worker takes control, the page reloads itself once. No manual app close/reopen is required.
 - The previous automatic `skipWaiting()` during installation was removed so the update prompt can actually appear.
 - App version: `1.8.0`; service-worker cache: `pimmldigg-runtime-v18`.
+
+
+## Patch 19 – arcade redesign, bigger hero and rebuilt Bober-Land
+- Main menu redesign now uses a real vivid cosmic backdrop (purple/blue nebula, cyan orbit lines, bright planets, portal and crystal islands). Biggy is centered as the only human character on the title screen; the towel character is not shown there.
+- The main logo now uses a high-contrast ice-blue/white treatment for “Biggy” and a brighter pink-to-violet treatment for “Diggy”, with a yellow crown accent so the final word remains readable against the glow.
+- Added the Pierogi and Bober collectible mascots as small sidekicks in the title scene, not the second player avatar.
+- The title scene, buttons, panels and world cards use stronger cyan, electric-blue, gold and pink accents for a more colorful arcade identity.
+- World selector cards have larger art windows, improved spacing and stronger per-world accent colors, while retaining a two-column mobile grid.
+- Biggy and the remote player are now drawn at 132px canvas height (up from 92px), so the playable avatar is visibly larger than the collectible sprites.
+- Rebuilt Bober-Land into a narrow, winding woodland creek with forest ridges, sun shafts, a cabin on the riverbank, a small branch-and-root beaver dam woven across the stream, one main animated spillway, foamy water, ripples, floating leaves, reeds, ferns, rocks and fireflies. The previous broad stack of horizontal logs has been removed.
+- Added `biggy-space-scene.webp` to the PWA precache.
+- App version: `1.9.0`; service-worker cache: `pimmldigg-runtime-v19`.
+
+
+## Release 1.9.0 final checks
+- Added a brighter, more cinematic title-scene background and two collectible mascots around the Biggy-only hero.
+- The title logo uses high-contrast white/ice-blue and vivid pink/violet text fills with a yellow crown accent.
+- Bober-Land is now a narrow winding creek with a bank-side cabin, woven branch dam, single spillway and animated river details.
+- Biggy is rendered at 132 canvas pixels high, visibly larger than the new collectible sprites.
+- Mobile browser automation was blocked by the execution environment; only static syntax, DOM-reference, cache-asset and CSS parsing checks could be completed here.

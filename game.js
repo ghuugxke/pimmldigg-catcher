@@ -483,175 +483,194 @@ function drawPolandSky(t){
  }
 }
 function drawBoberSky(t){
- // Bober-Land: a layered forest valley at golden hour, with a proper beaver-built dam.
- const sky=ctx.createLinearGradient(0,0,0,520);
- sky.addColorStop(0,"#15334c");sky.addColorStop(.38,"#3d777a");sky.addColorStop(.68,"#f1a779");sky.addColorStop(1,"#e8c28c");
+ // Bober-Land: a narrow forest stream, a naturally woven beaver dam and a single main spillway.
+ const sky=ctx.createLinearGradient(0,0,0,H);
+ sky.addColorStop(0,"#102d40");sky.addColorStop(.28,"#315f60");sky.addColorStop(.56,"#8cb18b");sky.addColorStop(.78,"#d4b77e");sky.addColorStop(1,"#e3c18c");
  ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
 
- // Warm light breaking through the trees.
- const sun=ctx.createRadialGradient(319,183,5,319,183,112);
- sun.addColorStop(0,"rgba(255,244,184,.9)");sun.addColorStop(.28,"rgba(255,204,132,.35)");sun.addColorStop(1,"rgba(255,177,116,0)");
- ctx.fillStyle=sun;ctx.beginPath();ctx.arc(319,183,112,0,6.28);ctx.fill();
- for(let i=0;i<4;i++){
-   const x=((i*137+t*.007)%560)-70,y=95+i*38;
-   ctx.fillStyle="rgba(255,230,206,.08)";ctx.beginPath();ctx.ellipse(x,y,65,13,0,0,6.28);ctx.fill();
- }
+ // Sunrise peeking through the canopy.
+ const sun=ctx.createRadialGradient(303,148,5,303,148,132);
+ sun.addColorStop(0,"rgba(255,244,190,.96)");sun.addColorStop(.22,"rgba(255,221,157,.34)");sun.addColorStop(1,"rgba(255,215,145,0)");
+ ctx.fillStyle=sun;ctx.beginPath();ctx.arc(303,148,132,0,6.283);ctx.fill();
 
- // Distant hills and pine silhouettes create depth instead of a flat triangle wall.
- ctx.fillStyle="#315b5a";ctx.beginPath();ctx.moveTo(0,394);ctx.quadraticCurveTo(76,310,153,372);ctx.quadraticCurveTo(267,276,420,369);ctx.lineTo(420,500);ctx.lineTo(0,500);ctx.closePath();ctx.fill();
- const trees=[
-  [12,405,155,"#183f42"],[53,410,192,"#1d4b48"],[97,411,130,"#28574d"],
-  [146,414,178,"#1a4945"],[198,405,148,"#285b50"],[248,405,196,"#194742"],
-  [300,407,144,"#24554a"],[354,410,188,"#17443f"],[402,410,137,"#28594d"]
- ];
- for(const [x,base,h,c] of trees){
-   ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x,base-h);ctx.lineTo(x-34,base-22);ctx.lineTo(x-17,base-24);ctx.lineTo(x-43,base-59);ctx.lineTo(x-19,base-55);ctx.lineTo(x-30,base-91);ctx.lineTo(x,base-h+12);ctx.lineTo(x+28,base-89);ctx.lineTo(x+17,base-55);ctx.lineTo(x+43,base-58);ctx.lineTo(x+18,base-22);ctx.lineTo(x+35,base-20);ctx.lineTo(x,base);ctx.closePath();ctx.fill();
- }
- // Tree trunks on both river banks.
- for(const x of [18,390]){
-   ctx.fillStyle="#573c31";ctx.fillRect(x-8,292,17,185);
-   ctx.fillStyle="#80523c";ctx.fillRect(x-5,300,5,166);
-   for(let branch=0;branch<3;branch++){
-     ctx.strokeStyle="#644333";ctx.lineWidth=7;ctx.lineCap="round";
-     ctx.beginPath();ctx.moveTo(x,342+branch*38);ctx.quadraticCurveTo(x+(x<100?22:-22),312+branch*38,x+(x<100?48:-48),300+branch*38);ctx.stroke();
+ // Distant forest ridges and mist.
+ for(let layer=0;layer<3;layer++){
+   const y=330+layer*31;
+   ctx.fillStyle=["#234f4d","#1e4944","#173e3e"][layer];
+   ctx.beginPath();ctx.moveTo(0,y);
+   for(let x=0;x<=W;x+=35){
+     const peak=y-42-((x*7+layer*31)%82);
+     ctx.lineTo(x,peak);ctx.lineTo(x+17,y+((x+layer*18)%20));
    }
-   for(let leaf=0;leaf<4;leaf++){
-     ctx.fillStyle=leaf%2?"#397a59":"#4d925f";ctx.beginPath();
-     ctx.ellipse(x+(leaf%2?14:-15),276+leaf*26,28,15,-.5,0,6.28);ctx.fill();
-   }
+   ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
  }
-
- // Riverbed and the upstream reservoir.
- const river=ctx.createLinearGradient(0,360,0,H);
- river.addColorStop(0,"#65b6ad");river.addColorStop(.23,"#368f98");river.addColorStop(.63,"#1e6f80");river.addColorStop(1,"#12465e");
- ctx.fillStyle=river;ctx.fillRect(0,360,W,H-360);
- // Reflections of the sunset.
- const reflection=ctx.createLinearGradient(250,360,250,610);
- reflection.addColorStop(0,"rgba(255,215,154,.4)");reflection.addColorStop(1,"rgba(255,215,154,0)");
- ctx.fillStyle=reflection;ctx.beginPath();ctx.moveTo(235,360);ctx.lineTo(365,360);ctx.lineTo(304,622);ctx.lineTo(258,622);ctx.closePath();ctx.fill();
-
- // Rocky banks frame the stream and anchor the dam.
- function rock(x,y,rx,ry,c){
-   const rg=ctx.createLinearGradient(x-rx,y-ry,x+rx,y+ry);rg.addColorStop(0,"#b1a58b");rg.addColorStop(.45,c);rg.addColorStop(1,"#455b58");
-   ctx.fillStyle=rg;ctx.beginPath();ctx.moveTo(x-rx,y);ctx.quadraticCurveTo(x-rx*.8,y-ry,x,y-ry);ctx.quadraticCurveTo(x+rx*1.1,y-ry*.7,x+rx,y);ctx.quadraticCurveTo(x+rx*.6,y+ry*.6,x,y+ry*.42);ctx.quadraticCurveTo(x-rx*.9,y+ry*.5,x-rx,y);ctx.fill();
-   ctx.strokeStyle="rgba(238,232,206,.25)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-rx*.55,y-ry*.35);ctx.quadraticCurveTo(x,y-ry*.7,x+rx*.38,y-ry*.25);ctx.stroke();
+ // Back trees, varied heights and soft layered canopies.
+ for(let i=0;i<18;i++){
+   const x=i*27-18,base=370+(i%3)*16,h=130+((i*37)%95);
+   ctx.fillStyle=i%2?"#173f3d":"#205348";
+   ctx.fillRect(x-5,base-h*.35,10,h*.35);
+   ctx.beginPath();ctx.moveTo(x,base-h);ctx.lineTo(x-32,base-h*.37);ctx.lineTo(x-13,base-h*.39);
+   ctx.lineTo(x-37,base-h*.14);ctx.lineTo(x-14,base-h*.18);
+   ctx.lineTo(x,base);ctx.lineTo(x+15,base-h*.18);ctx.lineTo(x+38,base-h*.14);
+   ctx.lineTo(x+15,base-h*.39);ctx.lineTo(x+32,base-h*.37);ctx.closePath();ctx.fill();
  }
- for(const [x,y,rx,ry,c] of [
-   [16,505,42,30,"#75897a"],[42,535,32,24,"#526d68"],[403,498,39,29,"#6f8674"],
-   [382,538,44,31,"#526e6b"],[70,572,26,18,"#48666a"],[348,573,31,22,"#526e69"]
- ])rock(x,y,rx,ry,c);
-
- // Beaver lodge on the right bank, sitting on land (not floating on water).
- ctx.save();
- ctx.shadowColor="rgba(255,196,115,.25)";ctx.shadowBlur=14;
- ctx.fillStyle="#553a2b";ctx.beginPath();ctx.moveTo(292,402);ctx.lineTo(332,343);ctx.lineTo(378,402);ctx.closePath();ctx.fill();
- ctx.fillStyle="#865c3d";round(301,391,69,67,7);ctx.fill();
- ctx.strokeStyle="#c08a57";ctx.lineWidth=5;
- for(let y=399;y<454;y+=13){ctx.beginPath();ctx.moveTo(305,y);ctx.lineTo(366,y);ctx.stroke()}
- ctx.fillStyle="#261c23";round(326,420,22,38,10);ctx.fill();
- ctx.fillStyle="#ffe19a";ctx.shadowColor="#ffd16d";ctx.shadowBlur=12;round(308,406,12,14,3);ctx.fill();
- ctx.restore();ctx.shadowBlur=0;
-
- // Upstream water piled against the dam.
- ctx.fillStyle="rgba(127,220,207,.32)";ctx.beginPath();ctx.moveTo(0,421);ctx.quadraticCurveTo(110,407,205,420);ctx.quadraticCurveTo(315,434,420,415);ctx.lineTo(420,466);ctx.quadraticCurveTo(300,483,205,465);ctx.quadraticCurveTo(90,450,0,468);ctx.closePath();ctx.fill();
- for(let i=0;i<9;i++){
-   const x=(i*57+((t*.028)%57))-50,y=420+(i%3)*13;
-   ctx.strokeStyle="rgba(218,255,234,.36)";ctx.lineWidth=2;ctx.beginPath();
-   ctx.moveTo(x,y);ctx.quadraticCurveTo(x+16,y-3+Math.sin(t*.002+i)*2,x+34,y);ctx.stroke();
- }
-
- // Actual dam: a broad triangular weave of overlapping timber logs with cross-bracing.
- // The footprint widens toward the river bed, so it reads as a piled beaver dam.
- const rows=[
-   {y:424,x:135,w:150},{y:440,x:113,w:194},{y:456,x:91,w:238},
-   {y:472,x:69,w:282},{y:488,x:49,w:322},{y:504,x:35,w:350},
-   {y:520,x:25,w:370}
- ];
- for(let r=0;r<rows.length;r++){
-   const row=rows[r];
-   ctx.save();ctx.lineCap="round";
-   for(let part=0;part<3;part++){
-     const sx=row.x+part*(row.w/3)+4,ex=row.x+(part+1)*(row.w/3)-5;
-     const yy=row.y+(part%2?2:-1);
-     ctx.strokeStyle=(r+part)%3===0?"#65412e":(r+part)%3===1?"#855338":"#a36b43";
-     ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(sx,yy);ctx.lineTo(ex,yy-3);ctx.stroke();
-     ctx.strokeStyle="rgba(235,184,121,.58)";ctx.lineWidth=2.2;
-     ctx.beginPath();ctx.moveTo(sx+7,yy-3);ctx.lineTo(ex-8,yy-6);ctx.stroke();
-     ctx.strokeStyle="rgba(48,34,32,.55)";ctx.lineWidth=1.5;
-     ctx.beginPath();ctx.moveTo(sx+4,yy+4);ctx.lineTo(ex-4,yy+2);ctx.stroke();
-   }
-   ctx.restore();
- }
- // Two strong diagonal braces tie the logs together.
- ctx.save();ctx.lineCap="round";
- for(const sign of [-1,1]){
-   ctx.strokeStyle="#553929";ctx.lineWidth=14;ctx.beginPath();
-   ctx.moveTo(210+sign*116,420);ctx.lineTo(210-sign*124,527);ctx.stroke();
-   ctx.strokeStyle="rgba(220,169,111,.65)";ctx.lineWidth=3;ctx.beginPath();
-   ctx.moveTo(210+sign*112,423);ctx.lineTo(210-sign*122,523);ctx.stroke();
+ // Light shafts and soft drifting pollen.
+ ctx.save();ctx.globalAlpha=.12;
+ for(let i=0;i<5;i++){
+   const x=45+i*82;
+   const beam=ctx.createLinearGradient(x,105,x+65,405);
+   beam.addColorStop(0,"rgba(255,244,185,.0)");beam.addColorStop(.5,"rgba(255,244,185,.5)");beam.addColorStop(1,"rgba(255,244,185,0)");
+   ctx.fillStyle=beam;ctx.beginPath();ctx.moveTo(x,105);ctx.lineTo(x+21,105);ctx.lineTo(x+90,410);ctx.lineTo(x+45,410);ctx.closePath();ctx.fill();
  }
  ctx.restore();
 
- // Cascading spillways: several translucent water ribbons run over and through the dam.
- const flow=(t*.11)%34;
- for(const x0 of [166,206,246,286]){
-   const width=x0===206?24:17;
-   const grad=ctx.createLinearGradient(x0,459,x0+8,585);
-   grad.addColorStop(0,"rgba(191,255,237,.82)");grad.addColorStop(.45,"rgba(86,221,222,.76)");grad.addColorStop(1,"rgba(193,255,246,.07)");
-   ctx.fillStyle=grad;ctx.beginPath();
-   ctx.moveTo(x0-10,461);ctx.bezierCurveTo(x0-14,488,x0-6+Math.sin(t*.002+x0)*5,522,x0-4,574);
-   ctx.quadraticCurveTo(x0+width,582,x0+width+4,570);
-   ctx.bezierCurveTo(x0+width-2,525,x0+width+7,494,x0+width+5,462);ctx.closePath();ctx.fill();
-   ctx.strokeStyle="rgba(229,255,247,.7)";ctx.lineWidth=2;
-   for(let streak=0;streak<3;streak++){
-     const yy=470+((streak*31+flow)%100);
-     ctx.beginPath();ctx.moveTo(x0-3+streak*5,yy);ctx.lineTo(x0-1+streak*5,Math.min(573,yy+16));ctx.stroke();
-   }
+ // Forest banks: the river stays relatively narrow, winding from the distance toward the player.
+ const leftBank=ctx.createLinearGradient(0,320,0,H);
+ leftBank.addColorStop(0,"#477d55");leftBank.addColorStop(.5,"#315f45");leftBank.addColorStop(1,"#1d493d");
+ const rightBank=ctx.createLinearGradient(0,320,0,H);
+ rightBank.addColorStop(0,"#558657");rightBank.addColorStop(.55,"#315d43");rightBank.addColorStop(1,"#1b453b");
+ ctx.fillStyle=leftBank;ctx.beginPath();ctx.moveTo(0,300);ctx.lineTo(160,300);
+ ctx.bezierCurveTo(151,385,132,465,99,550);ctx.bezierCurveTo(67,630,35,690,0,740);ctx.closePath();ctx.fill();
+ ctx.fillStyle=rightBank;ctx.beginPath();ctx.moveTo(260,300);ctx.lineTo(W,300);ctx.lineTo(W,740);
+ ctx.bezierCurveTo(374,681,348,611,318,548);ctx.bezierCurveTo(288,475,270,391,260,300);ctx.closePath();ctx.fill();
+
+ // River channel: narrow in the distance, broad toward the foreground, with curved banks.
+ const river=ctx.createLinearGradient(160,315,245,740);
+ river.addColorStop(0,"#86c6b0");river.addColorStop(.22,"#3eaaa2");river.addColorStop(.58,"#1e8293");river.addColorStop(1,"#145b76");
+ ctx.fillStyle=river;ctx.beginPath();ctx.moveTo(160,300);
+ ctx.bezierCurveTo(180,356,135,407,144,465);
+ ctx.bezierCurveTo(153,533,78,638,43,740);
+ ctx.lineTo(377,740);
+ ctx.bezierCurveTo(342,635,267,535,276,465);
+ ctx.bezierCurveTo(285,406,240,356,260,300);
+ ctx.closePath();ctx.fill();
+ // Bank edges, pebbles, moss and ferns.
+ ctx.strokeStyle="rgba(224,232,174,.55)";ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(160,303);ctx.bezierCurveTo(180,360,135,408,144,465);ctx.bezierCurveTo(153,533,78,638,43,740);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(260,303);ctx.bezierCurveTo(240,360,285,408,276,465);ctx.bezierCurveTo(267,533,342,638,377,740);ctx.stroke();
+
+ // A cosy timber cabin sits back on the right bank.
+ ctx.save();ctx.shadowColor="rgba(255,190,103,.35)";ctx.shadowBlur=18;
+ ctx.fillStyle="#60452e";ctx.beginPath();ctx.moveTo(304,361);ctx.lineTo(345,304);ctx.lineTo(389,361);ctx.closePath();ctx.fill();
+ ctx.fillStyle="#936644";round(315,352,69,68,5);ctx.fill();
+ ctx.strokeStyle="#c3945b";ctx.lineWidth=4;
+ for(let y=362;y<415;y+=13){ctx.beginPath();ctx.moveTo(319,y);ctx.lineTo(380,y);ctx.stroke()}
+ ctx.fillStyle="#ffe19a";ctx.shadowColor="#ffd16d";ctx.shadowBlur=15;round(327,371,15,20,3);ctx.fill();
+ ctx.fillStyle="#33231e";round(354,382,17,38,7);ctx.fill();
+ ctx.restore();ctx.shadowBlur=0;
+
+ // Upstream pool above the dam, edged by stones and reeds.
+ ctx.fillStyle="rgba(159,222,199,.34)";ctx.beginPath();ctx.moveTo(145,390);
+ ctx.quadraticCurveTo(207,375,275,392);ctx.lineTo(278,452);
+ ctx.quadraticCurveTo(207,467,142,450);ctx.closePath();ctx.fill();
+
+ function stone(x,y,rx,ry,c){
+   const grad=ctx.createLinearGradient(x-rx,y-ry,x+rx,y+ry);
+   grad.addColorStop(0,"#b4b69a");grad.addColorStop(.45,c);grad.addColorStop(1,"#51645a");
+   ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(x-rx,y);
+   ctx.quadraticCurveTo(x-rx*.8,y-ry,x,y-ry);
+   ctx.quadraticCurveTo(x+rx*1.1,y-ry*.7,x+rx,y);
+   ctx.quadraticCurveTo(x+rx*.5,y+ry*.75,x,y+ry*.45);
+   ctx.quadraticCurveTo(x-rx,y+ry*.5,x-rx,y);ctx.fill();
+   ctx.strokeStyle="rgba(246,239,206,.3)";ctx.lineWidth=1.5;
+   ctx.beginPath();ctx.moveTo(x-rx*.42,y-ry*.35);ctx.quadraticCurveTo(x,y-ry*.72,x+rx*.35,y-ry*.25);ctx.stroke();
  }
- // Whitewater and foam at the base of the falls.
- for(let i=0;i<22;i++){
-   const x=117+(i*19)%190,y=573+Math.sin(t*.005+i*1.3)*8+(i%3)*7;
-   ctx.globalAlpha=.35+.35*Math.sin(t*.004+i);
-   ctx.fillStyle="#e1fff1";ctx.beginPath();ctx.ellipse(x,y,5+(i%4),2.3,Math.sin(i)*.2,0,6.28);ctx.fill();
+ for(const s of [[145,431,16,10,"#6e8170"],[274,425,15,11,"#64796c"],[125,510,20,13,"#5b7467"],[292,530,18,13,"#61796c"],[75,662,28,18,"#4f6c62"],[348,678,27,17,"#526b62"]])stone(...s);
+
+ // The dam is a woven bundle of branches anchored between the two banks.
+ // Its profile is a shallow crescent across the narrow river, not a raft or wall of parallel boards.
+ ctx.save();
+ ctx.lineCap="round";ctx.lineJoin="round";
+ // Dark twig core, irregular diagonal branches and forked sticks.
+ const sticks=[
+  [148,465,207,488,11,"#503827"],[164,447,229,486,9,"#694632"],[180,441,245,478,8,"#7a5233"],
+  [198,445,257,489,10,"#5b3b2b"],[220,442,270,473,8,"#815738"],[135,476,199,487,8,"#805438"],
+  [151,490,214,476,9,"#5d3b2b"],[171,491,242,463,8,"#895d39"],[192,495,269,478,10,"#62412d"],
+  [152,455,185,503,7,"#754a30"],[179,448,211,503,7,"#5c3a2a"],[224,449,244,502,7,"#754c31"],
+  [246,449,266,493,7,"#533828"],[140,466,171,444,6,"#9a7046"],[238,486,281,462,6,"#9d7045"],
+  [167,481,205,446,6,"#9b7049"],[206,472,255,445,6,"#7b5737"]
+ ];
+ for(const [x1,y1,x2,y2,w,col] of sticks){
+   ctx.strokeStyle="rgba(18,34,27,.45)";ctx.lineWidth=w+4;ctx.beginPath();ctx.moveTo(x1+2,y1+4);ctx.lineTo(x2+2,y2+4);ctx.stroke();
+   ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+   ctx.strokeStyle="rgba(228,184,121,.43)";ctx.lineWidth=Math.max(1,w*.17);ctx.beginPath();ctx.moveTo(x1+2,y1-2);ctx.lineTo(x2-3,y2-2);ctx.stroke();
+ }
+ // Forked twig tips make the bundle look hand-built by a beaver.
+ for(const [x,y,dir] of [[152,465,-1],[177,450,1],[202,493,-1],[239,446,1],[265,481,1]]){
+   ctx.strokeStyle="#6a472e";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dir*11,y-13);ctx.moveTo(x+dir*11,y-13);ctx.lineTo(x+dir*18,y-18);ctx.stroke();
+ }
+ // Moss and tiny leaves between the branches.
+ for(let i=0;i<10;i++){
+   const x=150+(i*13)%121,y=448+(i*17)%40;
+   ctx.fillStyle=i%2?"#83b76c":"#5f9a5c";ctx.beginPath();
+   ctx.ellipse(x,y,5,2.4,Math.sin(i)*.45,0,6.283);ctx.fill();
+ }
+ ctx.restore();
+
+ // A single main spillway: flowing water passes over the dam into a narrow plunge pool.
+ const waterTop=ctx.createLinearGradient(0,477,0,583);
+ waterTop.addColorStop(0,"rgba(222,255,236,.84)");
+ waterTop.addColorStop(.3,"rgba(123,231,221,.8)");
+ waterTop.addColorStop(1,"rgba(73,186,199,.08)");
+ ctx.fillStyle=waterTop;ctx.beginPath();
+ ctx.moveTo(188,479);ctx.bezierCurveTo(190,505,183+Math.sin(t*.002)*4,538,187,571);
+ ctx.quadraticCurveTo(211,586,233,571);
+ ctx.bezierCurveTo(236,540,228+Math.sin(t*.0022)*4,508,230,479);
+ ctx.closePath();ctx.fill();
+ // Falling-water streaks.
+ for(let i=0;i<9;i++){
+   const x=190+i*5,y=486+((i*17+t*.105)%78);
+   ctx.strokeStyle=i%2?"rgba(238,255,245,.75)":"rgba(133,232,224,.78)";
+   ctx.lineWidth=i%3===0?2:1.2;ctx.beginPath();
+   ctx.moveTo(x,y);ctx.bezierCurveTo(x-2,y+12,x+3,y+22,x+(i%2?1:-1),Math.min(573,y+32));ctx.stroke();
+ }
+ // Foam at the base of the drop.
+ for(let i=0;i<21;i++){
+   const x=164+(i*11)%93,y=579+Math.sin(t*.006+i)*5+(i%3)*4;
+   ctx.globalAlpha=.35+.45*Math.sin(t*.004+i*1.2);
+   ctx.fillStyle="#e5fff5";ctx.beginPath();ctx.ellipse(x,y,4+(i%3),2.1,Math.sin(i)*.2,0,6.283);ctx.fill();
  }
  ctx.globalAlpha=1;
 
- // Downstream ripples and moving reflections.
+ // Foreground stream lines follow the river's perspective; drifting leaves and bright ripples animate continuously.
  for(let row=0;row<8;row++){
-   const y=594+row*23;
-   ctx.strokeStyle=row%2?"rgba(183,249,228,.22)":"rgba(89,214,224,.29)";
-   ctx.lineWidth=row%3===0?2.1:1.3;ctx.beginPath();
-   for(let x=0;x<=W;x+=12){
-     const yy=y+Math.sin(x*.024+t*.0022+row*1.1)*4+Math.sin(x*.051-t*.0014)*2;
-     if(x===0)ctx.moveTo(x,yy);else ctx.lineTo(x,yy);
+   const y=606+row*19;
+   ctx.strokeStyle=row%2?"rgba(184,250,231,.24)":"rgba(83,215,218,.31)";
+   ctx.lineWidth=row%3===0?2:1.2;ctx.beginPath();
+   for(let x=48;x<=373;x+=8){
+     const channelX=210+(x-210)*(1+(y-600)*.0015);
+     const yy=y+Math.sin(x*.027+t*.0025+row)*3.1+Math.sin(x*.06-t*.0017+row)*1.3;
+     if(x===48)ctx.moveTo(channelX,yy);else ctx.lineTo(channelX,yy);
    }
    ctx.stroke();
  }
- for(let i=0;i<15;i++){
-   const x=(i*47+t*.034)%455-18,y=614+(i*31)%120;
-   ctx.strokeStyle="rgba(235,255,241,.3)";ctx.lineWidth=1.5;ctx.beginPath();
-   ctx.moveTo(x,y);ctx.quadraticCurveTo(x+8,y-2+Math.sin(t*.002+i)*2,x+18,y);ctx.stroke();
+ for(let i=0;i<8;i++){
+   const x=86+((i*39+t*.022)%245),y=626+(i*23)%101;
+   ctx.fillStyle=i%2?"rgba(184,239,190,.85)":"rgba(229,255,238,.5)";
+   ctx.beginPath();ctx.ellipse(x,y,7+(i%3)*2,3,Math.sin(t*.001+i)*.15,0,6.283);ctx.fill();
+   ctx.strokeStyle="rgba(237,255,242,.5)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+3,y-2);ctx.stroke();
  }
 
- // Reeds, cattails, lily pads and tiny fireflies give the river banks life.
- for(const x of [14,390]){
-   for(let i=0;i<4;i++){
-     const bx=x+i*7,lean=Math.sin(t*.0016+i+x)*5;
-     ctx.strokeStyle=i%2?"#579c70":"#73b77d";ctx.lineWidth=3.5;ctx.beginPath();
-     ctx.moveTo(bx,610);ctx.quadraticCurveTo(bx+lean,555,bx+lean-7,508-i*9);ctx.stroke();
-     ctx.fillStyle="#79543d";ctx.beginPath();ctx.ellipse(bx+lean-7,504-i*9,4,10,-.1,0,6.28);ctx.fill();
+ // Ferns and reeds on the banks.
+ for(const side of [-1,1]){
+   const baseX=side<0?27:393;
+   for(let i=0;i<5;i++){
+     const x=baseX+side*i*5,y=682-i*17;
+     ctx.strokeStyle=i%2?"#55965b":"#78ad62";ctx.lineWidth=3;ctx.beginPath();
+     ctx.moveTo(x,y+20);ctx.quadraticCurveTo(x-side*9,y-4,x-side*(18+i*2),y-23);ctx.stroke();
+     for(let leaf=0;leaf<3;leaf++){
+       const lx=x-side*(7+leaf*5),ly=y+10-leaf*13;
+       ctx.fillStyle=leaf%2?"#79ae62":"#9ac66c";ctx.beginPath();
+       ctx.ellipse(lx,ly,8,3,-side*.5,0,6.283);ctx.fill();
+     }
    }
  }
- for(let i=0;i<3;i++){
-   const x=46+i*147+Math.sin(t*.001+i)*8,y=666+(i%2)*30;
-   ctx.fillStyle="#69bb9d";ctx.beginPath();ctx.ellipse(x,y,14,5,Math.sin(t*.001+i)*.15,0,6.28);ctx.fill();
-   ctx.strokeStyle="#d4ffe3";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+2,y-2);ctx.stroke();
- }
- for(let i=0;i<10;i++){
-   const x=(i*61+23+t*.008)%W,y=203+(i*37%250);
+ // Fireflies among the trunks.
+ for(let i=0;i<14;i++){
+   const x=(i*47+20+t*.012)%W,y=175+(i*31)%300;
    ctx.globalAlpha=.3+.45*Math.sin(t*.002+i);
-   ctx.fillStyle="#e0ffb3";ctx.shadowColor="#e0ffb3";ctx.shadowBlur=10;
-   ctx.beginPath();ctx.arc(x,y,1.8+(i%2)*.7,0,6.28);ctx.fill();
+   ctx.fillStyle="#e4ffb4";ctx.shadowColor="#dfff9c";ctx.shadowBlur=12;
+   ctx.beginPath();ctx.arc(x,y,1.5+(i%2)*.7,0,6.283);ctx.fill();
  }
  ctx.globalAlpha=1;ctx.shadowBlur=0;
 }
@@ -742,23 +761,24 @@ function drawSVGPickup(img,w,h,glow){
  if(img.complete&&img.naturalWidth){ctx.save();ctx.shadowColor=glow;ctx.shadowBlur=20;ctx.drawImage(img,-w/2,-h/2,w,h);ctx.restore()}
  else{ctx.fillStyle=glow;ctx.beginPath();ctx.arc(0,0,16,0,6.28);ctx.fill()}
 }
-function drawPierogiToken(){drawSVGPickup(pierogiSprite,78,54,"#ffc86a")}
-function drawBoberToken(){drawSVGPickup(boberSprite,62,64,"#b7794d")}
+function drawPierogiToken(){drawSVGPickup(pierogiSprite,74,50,"#ffc86a")}
+function drawBoberToken(){drawSVGPickup(boberSprite,58,60,"#b7794d")}
 function drawCocktail(){ctx.shadowColor="#ff9fe7";ctx.shadowBlur=17;ctx.fillStyle="#fff2fb";ctx.beginPath();ctx.moveTo(-15,-15);ctx.lineTo(15,-15);ctx.lineTo(3,2);ctx.lineTo(2,15);ctx.lineTo(9,17);ctx.lineTo(-9,17);ctx.lineTo(-2,15);ctx.lineTo(-3,2);ctx.closePath();ctx.fill();ctx.fillStyle="#ff65c5";ctx.beginPath();ctx.moveTo(-12,-11);ctx.lineTo(12,-11);ctx.lineTo(3,1);ctx.lineTo(-3,1);ctx.closePath();ctx.fill();ctx.strokeStyle="#72f5ee";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(2,-12);ctx.lineTo(10,-27);ctx.stroke();ctx.fillStyle="#ffe57c";ctx.beginPath();ctx.arc(-9,-16,6,Math.PI,0);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-9,-22);ctx.lineTo(-9,-10);ctx.stroke()}
 function drawPickup(c,t){let bob=Math.sin(t*.004+c.phase)*4;ctx.save();ctx.translate(c.x,c.y+bob);ctx.rotate(Math.sin(t*.002+c.phase)*.045);switch(worlds[worldIndex].object){case"pimmel":drawPimmelToken();break;case"star":drawStarToken();break;case"chocolate":drawChocolate();break;case"cocktail":drawCocktail();break;case"pierogi":drawPierogiToken();break;case"bober":drawBoberToken();break}ctx.restore()}
 function drawAvatarAt(x,y,img,alpha=1,label=""){
  if(img&&img.complete&&img.naturalWidth){
-   const h=92,w=h*img.naturalWidth/img.naturalHeight;
-   ctx.save();ctx.globalAlpha=alpha;ctx.shadowColor="#61efff";ctx.shadowBlur=18;
-   ctx.drawImage(img,x-w/2,y-h/2-3,w,h);ctx.restore();
+   // Bigger than a collectible: the player is the main character, not another pickup.
+   const h=132,w=h*img.naturalWidth/img.naturalHeight;
+   ctx.save();ctx.globalAlpha=alpha;ctx.shadowColor="#61efff";ctx.shadowBlur=23;
+   ctx.drawImage(img,x-w/2,y-h/2-4,w,h);ctx.restore();
  }else{
-   ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle="#ff77df";ctx.beginPath();ctx.arc(x,y,25,0,6.28);ctx.fill();ctx.restore();
+   ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle="#ff77df";ctx.beginPath();ctx.arc(x,y,30,0,6.28);ctx.fill();ctx.restore();
  }
  if(label){
    ctx.save();ctx.font="bold 10px system-ui";const width=ctx.measureText(label).width+14;
-   ctx.fillStyle="rgba(13,8,35,.84)";ctx.strokeStyle="rgba(104,239,255,.85)";ctx.lineWidth=1;
-   round(x-width/2,y-64,width,18,8);ctx.fill();ctx.stroke();
-   ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(label,x,y-55);ctx.restore();
+   ctx.fillStyle="rgba(13,8,35,.88)";ctx.strokeStyle="rgba(104,239,255,.95)";ctx.lineWidth=1;
+   round(x-width/2,y-82,width,18,8);ctx.fill();ctx.stroke();
+   ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(label,x,y-73);ctx.restore();
  }
 }
 function drawPlayer(){

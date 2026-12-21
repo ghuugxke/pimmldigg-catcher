@@ -57,7 +57,7 @@
     <div id="homeLayer" class="layer">
       <div class="panel home-panel">
         <p class="kicker" id="homeKicker">NEON NIGHT ARCADE PRESENTS</p>
-        <div class="home-logo">Biggy <span>Diggy</span></div>
+        <div class="home-logo"><span class="logo-biggy">Biggy</span> <span class="logo-diggy">Diggy</span><i class="logo-crown" aria-hidden="true">♛</i></div>
         <p class="home-subtitle" id="homeSubtitle">Sechs Welten. Eine Mission. Möglichst elegant abstürzen.</p>
         <div class="home-scene" aria-hidden="true">
           <div class="home-orbit orbit-one"></div>
@@ -65,7 +65,11 @@
           <div class="home-planet planet-one"></div>
           <div class="home-planet planet-two"></div>
           <div class="home-star star-one">✦</div><div class="home-star star-two">✧</div><div class="home-star star-three">✦</div>
+          <div class="home-space-streak streak-one"></div>
+          <div class="home-space-streak streak-two"></div>
           <div class="home-character-platform"></div>
+          <img class="home-mascot home-mascot-pierogi" src="pierogi-token.png" alt="">
+          <img class="home-mascot home-mascot-bober" src="bober-token.png" alt="">
           <img class="home-hero" src="pimmldigg-full-body.png" alt="">
         </div>
         <button id="mainStartBtn" class="primary home-primary" type="button">SPIEL STARTEN <span>↗</span></button>
@@ -75,22 +79,22 @@
           <button id="homeHelpBtn" class="secondary home-secondary" type="button">? SPIELREGELN</button>
         </div>
         <p class="tagline" id="homeTagline">„Springen ist Pflicht. Würde ist optional.“</p>
-        <p class="home-version">Version 1.8.0 · © 2026 Biggy Diggy</p>
+        <p class="home-version">Version 1.9.0 · © 2026 Biggy Diggy</p>
       </div>
     </div>
 
     <div id="startLayer" class="layer hidden">
       <div class="panel menu-panel">
         <p class="kicker" id="menuKicker">WÄHLE DEINEN SPIELPLATZ</p>
-        <h2>Biggy <span>Diggy</span></h2>
+        <h2 class="world-logo"><span class="logo-biggy">Biggy</span> <span class="logo-diggy">Diggy</span></h2>
         <p class="menu-subtitle" id="menuSubtitle">Sechs Welten. Wo geht dein nächster Sprung hin?</p>
         <div class="world-grid" role="group" aria-label="Weltenauswahl">
           <button class="world-card selected" data-world="0" type="button" aria-pressed="true"><span class="world-art night-art">🌙</span><strong>Welt 1</strong><small>Neon-Nacht</small></button>
           <button class="world-card" data-world="1" type="button" aria-pressed="false"><span class="world-art galaxy-art">🌌</span><strong>Welt 2</strong><small>Nyan-Galaxie</small></button>
           <button class="world-card" data-world="2" type="button" aria-pressed="false"><span class="world-art city-art">🍫</span><strong>Welt 3</strong><small>Schoko-Stadt</small></button>
           <button class="world-card" data-world="3" type="button" aria-pressed="false"><span class="world-art beach-art">🍹</span><strong>Welt 4</strong><small>Palmenstrand</small></button>
-          <button class="world-card" data-world="4" type="button" aria-pressed="false"><span class="world-art poland-art"><img src="pierogi-token.png" alt=""></span><strong>Welt 5</strong><small>Pierogi-Paradies</small></button>
-          <button class="world-card" data-world="5" type="button" aria-pressed="false"><span class="world-art beaver-art"><img src="bober-token.png" alt=""></span><strong>Welt 6</strong><small>Bober-Land</small></button>
+          <button class="world-card" data-world="4" type="button" aria-pressed="false"><span class="world-art poland-art"><img src="pierogi-token.png" alt=""><i>🥟</i></span><strong>Welt 5</strong><small>Pierogi-Paradies</small></button>
+          <button class="world-card" data-world="5" type="button" aria-pressed="false"><span class="world-art beaver-art"><img src="bober-token.png" alt=""><i>🌲</i></span><strong>Welt 6</strong><small>Bober-Land</small></button>
         </div>
         <button id="startBtn" class="primary" type="button">WELT STARTEN <span>↗</span></button>
         <button id="worldBackBtn" class="secondary world-back" type="button">ZURÜCK ZUM STARTBILDSCHIRM</button>
