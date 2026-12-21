@@ -9,6 +9,8 @@
   const message = document.getElementById("updateBannerText");
   const updateButton = document.getElementById("updateNowBtn");
   const laterButton = document.getElementById("updateLaterBtn");
+  const kicker = document.getElementById("updateBannerKicker");
+  const benefits = [1,2,3].map(i => document.getElementById(`updateBenefit${i}`));
 
   let registration = null;
   let waitingWorker = null;
@@ -23,13 +25,19 @@
     if (!banner) return;
     const en = isEnglish();
     laterButton?.setAttribute("aria-label", en ? "Later" : "Später erinnern");
+    if (laterButton) laterButton.textContent = en ? "LATER" : "SPÄTER";
+    if (kicker) kicker.textContent = en ? "BIGGY DIGGY SYSTEM UPDATE" : "BIGGY DIGGY SYSTEM-UPDATE";
+    const benefitText = en
+      ? ["New content and improvements","Bug fixes","Even smoother gameplay"]
+      : ["Neue Inhalte und Verbesserungen","Fehlerbehebungen","Noch flüssigeres Spielerlebnis"];
+    benefits.forEach((item,i)=>{ if(item)item.textContent=benefitText[i]; });
     if (updateButton.disabled) {
       updateButton.textContent = en ? "INSTALLING …" : "WIRD INSTALLIERT …";
       title.textContent = en ? "Activating update" : "Update wird aktiviert";
       message.textContent = en ? "Biggy Diggy will restart with the new version." : "Biggy Diggy startet gleich mit der neuen Version neu.";
     } else {
-      updateButton.textContent = en ? "UPDATE NOW" : "JETZT AKTUALISIEREN";
-      title.textContent = en ? "Update available!" : "Update verfügbar!";
+      updateButton.textContent = en ? "DOWNLOAD UPDATE NOW" : "JETZT UPDATE HERUNTERLADEN";
+      title.textContent = en ? "UPDATE AVAILABLE!" : "UPDATE VERFÜGBAR!";
       message.textContent = en ? "A new version of Biggy Diggy is ready." : "Eine neue Version von Biggy Diggy ist bereit.";
     }
   }

@@ -8,10 +8,15 @@ const nyanSprite=new Image();nyanSprite.src="nyan-cat-sprite.png";
 const chocolateSprite=new Image();chocolateSprite.src="chocolate-bar-sprite.png";
 const pierogiSprite=new Image();pierogiSprite.src="pierogi-token.png";
 const boberSprite=new Image();boberSprite.src="bober-token.png";
+const worldBackdropFiles=[
+ "world-1-neon.webp","world-2-space.webp","world-3-choco-jungle.webp",
+ "world-4-palm-beach.webp","world-5-pierogi.webp","world-6-bober.webp"
+];
+const worldBackdrops=worldBackdropFiles.map(src=>{const img=new Image();img.src=src;return img});
 const worlds=[
  {name:"Neon-Nacht",short:"NEON-NACHT",bg:["#09051f","#191044","#351045"],platform:["#eec1ff","#7036b5"],object:"pimmel",sky:"night"},
  {name:"Nyan-Galaxie",short:"NYAN-GALAXIE",bg:["#080b28","#18144d","#35135c"],platform:["#b8c5ff","#564bc6"],object:"star",sky:"galaxy"},
- {name:"Schoko-Stadt",short:"SCHOKO-STADT",bg:["#6bc7fa","#b5e8ff","#ffe3ae"],platform:["#fff0c1","#b97938"],object:"chocolate",sky:"city"},
+ {name:"Schoko-Dschungel",short:"SCHOKO-DSCHUNGEL",bg:["#173f35","#267f54","#65301e"],platform:["#ffe1aa","#8e4a28"],object:"chocolate",sky:"chocolate"},
  {name:"Palmenstrand",short:"PALMENSTRAND",bg:["#35c7df","#8be2d2","#ffd08b"],platform:["#fff0bd","#c27b45"],object:"cocktail",sky:"beach"},
  {name:"Pierogi-Paradies",short:"PIEROGI-PARADIES",bg:["#30204f","#b45b78","#f4a65e"],platform:["#ffe8b1","#a84c70"],object:"pierogi",sky:"poland"},
  {name:"Bober-Land",short:"BOBER-LAND",bg:["#122d3b","#286b72","#a6bd89"],platform:["#c4f1b1","#70472f"],object:"bober",sky:"beaver"}
@@ -19,8 +24,8 @@ const worlds=[
 
 const TEXT={
 de:{
- worlds:["Neon-Nacht","Nyan-Galaxie","Schoko-Stadt","Palmenstrand","Pierogi-Paradies","Bober-Land"],score:"Punkte",collections:"Sammlungen",best:"Bestwert",
- homeKicker:"NEON NIGHT ARCADE PRÄSENTIERT",homeSubtitle:"Sechs Welten. Eine Mission. Möglichst elegant abstürzen.",menuSubtitle:"Sechs Welten. Wo geht dein nächster Sprung hin?",mainStart:"SPIEL STARTEN",mainSettings:"EINSTELLUNGEN",mainHelp:"SPIELREGELN",mainMulti:"⚡ ONLINE MIT JEMANDEM SPIELEN",multiKicker:"ZWEI FIGUREN, EIN CHAOS",multiTitle:"Online-Multiplayer",multiLead:"Erstellt einen Raum oder tretet mit einem Code bei.",multiNameLabel:"Dein Spielername",multiAvatarLabel:"Deine Figur (nur im Online-Spiel)",avatarHero:"Biggy",avatarGuest:"Sandy",multiWorldLabel:"Spielwelt (Host entscheidet)",multiHost:"RAUM ERSTELLEN",multiJoin:"BEITRETEN",multiCodePlaceholder:"BEITRITTS-CODE",multiCodeLabel:"DEIN BEITRITTS-CODE",multiCopy:"KOPIEREN",multiStart:"SPIEL STARTEN",multiLeave:"RAUM VERLASSEN",multiFineprint:"2 Spieler · direkte Verbindung · keine Kamera oder Mikrofon nötig",multiStatusDefault:"Für Online-Spiel ist eine Internetverbindung nötig.",multiLoading:"Verbindung wird aufgebaut …",multiWaiting:"Raum erstellt. Warte auf deinen Mitspieler …",multiConnected:"Mitspieler verbunden. Ihr könnt starten!",multiGuestWaiting:"Verbunden! Der Host startet gleich …",multiHostConnected:"Du bist mit dem Host verbunden.",multiCopied:"Code kopiert!",multiNoPeer:"Online-Verbindung konnte nicht geladen werden. Internet prüfen.",multiBadCode:"Bitte den vollständigen Beitrittscode eingeben.",multiPeerMissing:"Raum nicht gefunden oder bereits geschlossen.",multiPeerError:"Verbindung fehlgeschlagen. Prüft eure Internetverbindung und den Code.",multiOnlyTwo:"Dieser Raum ist bereits voll.",multiLeft:"Du hast den Raum verlassen.",multiOpponent:"Mitspieler",multiHostOnly:"Nur der Host kann das Spiel starten.",multiNetworkLost:"Verbindung zum Mitspieler verloren.",multiCodeCollision:"Der Code ist bereits vergeben. Erstelle bitte einen neuen Raum.",multiHostHeading:"Raum erstellen",multiHostHint:"Du bist der Host und teilst deinen Code.",multiJoinHeading:"Mit Code beitreten",multiJoinHint:"Gib den Code ein, den du bekommen hast.",multiGuestCaption:"MIT DEM HOST VERBUNDEN",multiGuestLeave:"RAUM VERLASSEN",multiRoomValid:"Dein Raum ist jetzt 2 Minuten lang zum Beitreten offen.",multiRoomExpired:"Die 2 Minuten sind abgelaufen. Erstelle einen neuen Raum.",multiJoinExpired:"Der Beitrittsversuch ist nach 2 Minuten abgelaufen. Prüfe den Code und versuche es erneut.",multiWaitOther:"Du bist ausgeschieden. Warte, bis dein Mitspieler die Runde beendet.",multiBothDone:"Beide Spieler sind fertig. Der Host kann jetzt eine neue Runde starten.",multiOpponentFinished:"Dein Mitspieler ist ausgeschieden. Beende deine Runde, dann könnt ihr neu starten.",multiGuestReady:"Du bist in der Lobby. Warte auf die nächste Runde vom Host.",multiStartNeedBoth:"Eine neue Runde startet, sobald beide Spieler fertig sind.",multiRoundFinished:"Deine Runde ist beendet. Endstand: ",onlineFinishKicker:"RUNDE BEENDET",onlineFinishTitle:"Du bist ausgeschieden!",onlineFinishHint:"Du kommst jetzt zurück in eure gemeinsame Online-Lobby.",onlineFinishScoreLabel:"Deine Punkte:",multiWaitOther:"Du bist ausgeschieden. Warte auf deinen Mitspieler …",homeTagline:"„Springen ist Pflicht. Würde ist optional.“",worldBack:"ZURÜCK ZUM STARTBILDSCHIRM",menuKicker:"WÄHLE DEINEN SPIELPLATZ",start:"WELT STARTEN",menuTip:"Links/rechts unten · Neigung optional · Ton oben ♪",tagline:"„Springen ist Pflicht. Würde ist optional.“",
+ worlds:["Neon-Nacht","Nyan-Galaxie","Schoko-Dschungel","Palmenstrand","Pierogi-Paradies","Bober-Land"],score:"Punkte",collections:"Sammlungen",best:"Bestwert",
+ homeKicker:"NEON NIGHT ARCADE PRÄSENTIERT",homeSubtitle:"Sechs Welten. Eine Mission. Möglichst elegant abstürzen.",menuSubtitle:"Sechs Welten. Wo geht dein nächster Sprung hin?",mainStart:"SPIEL STARTEN",mainSettings:"EINSTELLUNGEN",mainHelp:"SPIELREGELN",mainMulti:"⚡ ONLINE MIT JEMANDEM SPIELEN",multiKicker:"ZWEI FIGUREN, EIN CHAOS",multiTitle:"Online-Multiplayer",multiLead:"Erstellt einen Raum oder tretet mit einem Code bei.",multiNameLabel:"Dein Spielername",multiAvatarLabel:"Deine Figur (nur im Online-Spiel)",avatarHero:"Biggy",avatarGuest:"Sandy",multiWorldLabel:"Spielwelt (Host entscheidet)",multiHost:"RAUM ERSTELLEN",multiJoin:"BEITRETEN",multiCodePlaceholder:"BEITRITTS-CODE",multiCodeLabel:"DEIN BEITRITTS-CODE",multiCopy:"KOPIEREN",multiStart:"SPIEL STARTEN",multiLeave:"RAUM VERLASSEN",multiFineprint:"2 Spieler · direkte Verbindung · keine Kamera oder Mikrofon nötig",multiStatusDefault:"Für Online-Spiel ist eine Internetverbindung nötig.",multiLoading:"Verbindung wird aufgebaut …",multiWaiting:"Raum erstellt. Warte auf deinen Mitspieler …",multiConnected:"Mitspieler verbunden. Ihr könnt starten!",multiGuestWaiting:"Verbunden! Der Host startet gleich …",multiHostConnected:"Du bist mit dem Host verbunden.",multiCopied:"Code kopiert!",multiNoPeer:"Online-Verbindung konnte nicht geladen werden. Internet prüfen.",multiBadCode:"Bitte den vollständigen Beitrittscode eingeben.",multiPeerMissing:"Raum nicht gefunden oder bereits geschlossen.",multiPeerError:"Verbindung fehlgeschlagen. Prüft eure Internetverbindung und den Code.",multiOnlyTwo:"Dieser Raum ist bereits voll.",multiLeft:"Du hast den Raum verlassen.",multiOpponent:"Mitspieler",multiHostOnly:"Nur der Host kann das Spiel starten.",multiNetworkLost:"Verbindung zum Mitspieler verloren.",multiCodeCollision:"Der Code ist bereits vergeben. Erstelle bitte einen neuen Raum.",multiHostHeading:"Raum erstellen",multiHostHint:"Du bist der Host und teilst deinen Code.",multiJoinHeading:"Mit Code beitreten",multiJoinHint:"Gib den Code ein, den du bekommen hast.",multiGuestCaption:"MIT DEM HOST VERBUNDEN",multiGuestLeave:"RAUM VERLASSEN",multiRoomValid:"Dein Raum ist jetzt 2 Minuten lang zum Beitreten offen.",multiRoomExpired:"Die 2 Minuten sind abgelaufen. Erstelle einen neuen Raum.",multiJoinExpired:"Der Beitrittsversuch ist nach 2 Minuten abgelaufen. Prüfe den Code und versuche es erneut.",multiWaitOther:"Du bist ausgeschieden. Warte, bis dein Mitspieler die Runde beendet.",multiBothDone:"Beide Spieler sind fertig. Der Host kann jetzt eine neue Runde starten.",multiOpponentFinished:"Dein Mitspieler ist ausgeschieden. Beende deine Runde, dann könnt ihr neu starten.",multiGuestReady:"Du bist in der Lobby. Warte auf die nächste Runde vom Host.",multiStartNeedBoth:"Eine neue Runde startet, sobald beide Spieler fertig sind.",multiRoundFinished:"Deine Runde ist beendet. Endstand: ",onlineFinishKicker:"RUNDE BEENDET",onlineFinishTitle:"Du bist ausgeschieden!",onlineFinishHint:"Du kommst jetzt zurück in eure gemeinsame Online-Lobby.",onlineFinishScoreLabel:"Deine Punkte:",multiWaitOther:"Du bist ausgeschieden. Warte auf deinen Mitspieler …",homeTagline:"„Springen ist Pflicht. Würde ist optional.“",worldBack:"ZURÜCK ZUM STARTBILDSCHIRM",menuKicker:"WELT AUSWÄHLEN",start:"WELT STARTEN",menuTip:"Links/rechts unten · Neigung optional · Ton oben ♪",tagline:"„Springen ist Pflicht. Würde ist optional.“",
  pauseKicker:"KURZE VERSCHNAUFPAUSE",paused:"Pausiert",resume:"WEITERHÜPFEN",worldMenu:"ZUR WELTAUSWAHL",
  overKicker:"DER ABSTIEG WAR UNGEPLANT",gameOver:"Game Over",points:"Punkte",collected:"Gesammelt",retry:"NOCHMAL SPIELEN",otherWorld:"ANDERE WELT WÄHLEN",
  settingsKicker:"FEINTUNING FÜR PROFIS",settings:"Einstellungen",close:"Schließen",language:"Sprache",languageHint:"Menü und Spieltexte",sound:"Spiel-Sound",soundHint:"Musik und Effekte getrennt einstellen",musicVolumeLabel:"Musiklautstärke",musicVolumeHint:"Lautstärke der Hintergrundmusik",effectsVolumeLabel:"Effektlautstärke",effectsVolumeHint:"Sprünge, Sammelobjekte und Spielgeräusche",tiltSetting:"Neigungssteuerung",tiltSettingHint:"Bewegungssteuerung ein- oder ausschalten",tiltCalibrateLabel:"Neigung kalibrieren",tiltCalibrateHint:"Handy gerade halten und die Mitte neu setzen",tiltCalibrate:"MITTE SETZEN",tiltCalibrated:"Neigung neu zentriert",tiltCalibratePrompt:"Mitte wird gesetzt · Handy kurz ruhig halten",tiltCalibrateNeed:"Neigung erst aktivieren",
@@ -37,7 +42,7 @@ de:{
  gentle:"Sanft",medium:"Mittel",direct:"Direkt",footerSlogan:"✦ Sechs Welten, null Langeweile",footerScore:"Highscore lokal",tiltPending:"SENSORFREIGABE …",tiltCancel:"ABBRECHEN"
 },
 en:{
- worlds:["Neon Night","Nyan Galaxy","Choco City","Palm Beach","Pierogi Paradise","Bober-Land"],score:"Score",collections:"Collected",best:"Best",
+ worlds:["Neon Night","Nyan Galaxy","Choco Jungle","Palm Beach","Pierogi Paradise","Bober-Land"],score:"Score",collections:"Collected",best:"Best",
  homeKicker:"NEON NIGHT ARCADE PRESENTS",homeSubtitle:"Six worlds. One mission. Make the most stylish crash possible.",menuSubtitle:"Six worlds. Where will your next jump take you?",mainStart:"START GAME",mainSettings:"SETTINGS",mainHelp:"HOW TO PLAY",mainMulti:"⚡ PLAY ONLINE WITH SOMEONE",multiKicker:"TWO CHARACTERS, ONE CHAOS",multiTitle:"Online Multiplayer",multiLead:"Create a room or join with a code.",multiNameLabel:"Your player name",multiAvatarLabel:"Your character (online only)",avatarHero:"Biggy",avatarGuest:"Sandy",multiWorldLabel:"Game world (host decides)",multiHost:"CREATE ROOM",multiJoin:"JOIN",multiCodePlaceholder:"JOIN CODE",multiCodeLabel:"YOUR JOIN CODE",multiCopy:"COPY",multiStart:"START GAME",multiLeave:"LEAVE ROOM",multiFineprint:"2 players · direct connection · no camera or microphone needed",multiStatusDefault:"An internet connection is required for online play.",multiLoading:"Connecting …",multiWaiting:"Room created. Waiting for your player …",multiConnected:"Player connected. Ready to start!",multiGuestWaiting:"Connected! Waiting for the host to start …",multiHostConnected:"Connected to the host.",multiCopied:"Code copied!",multiNoPeer:"Could not load online connection. Check your internet.",multiBadCode:"Please enter the complete join code.",multiPeerMissing:"Room not found or already closed.",multiPeerError:"Connection failed. Check your internet and the code.",multiOnlyTwo:"This room is already full.",multiLeft:"You left the room.",multiOpponent:"Opponent",multiHostOnly:"Only the host can start the game.",multiNetworkLost:"Connection to the other player was lost.",multiCodeCollision:"That code is already taken. Please create a new room.",multiHostHeading:"Create a room",multiHostHint:"You are the host. Share your code with the other player.",multiJoinHeading:"Join with a code",multiJoinHint:"Enter the code the host sent you.",multiGuestCaption:"CONNECTED TO HOST",multiGuestLeave:"LEAVE ROOM",multiRoomValid:"Your room is open for joining for 2 minutes.",multiRoomExpired:"The 2-minute window expired. Create a new room.",multiJoinExpired:"The join attempt timed out after 2 minutes. Check the code and try again.",multiWaitOther:"You are out. Wait for the other player to finish the round.",multiBothDone:"Both players are finished. The host can start a new round now.",multiOpponentFinished:"Your opponent is out. Finish your round and then you can play again.",multiGuestReady:"You are in the lobby. Wait for the host to start the next round.",multiStartNeedBoth:"A new round can start once both players have finished.",multiRoundFinished:"Your round is over. Final score: ",onlineFinishKicker:"ROUND FINISHED",onlineFinishTitle:"You are out!",onlineFinishHint:"Taking you back to your shared online lobby now.",onlineFinishScoreLabel:"Your score:",multiWaitOther:"You are out. Waiting for the other player …",homeTagline:"“Jumping is mandatory. Dignity is optional.”",worldBack:"BACK TO TITLE SCREEN",menuKicker:"PICK YOUR PLAYGROUND",start:"START WORLD",menuTip:"Left/right below · Tilt optional · Sound above ♪",tagline:"“Jumping is mandatory. Dignity is optional.”",
  pauseKicker:"QUICK BREATHER",paused:"Paused",resume:"KEEP BOUNCING",worldMenu:"BACK TO WORLDS",
  overKicker:"THAT LANDING WAS... UNPLANNED",gameOver:"Game Over",points:"Score",collected:"Collected",retry:"PLAY AGAIN",otherWorld:"CHOOSE ANOTHER WORLD",
@@ -76,14 +81,15 @@ function applyLanguage(){
  const hud=document.querySelectorAll(".hud small");
  if(hud[0])hud[0].textContent=tr("score");if(hud[1])hud[1].textContent=tr("collections");if(hud[2])hud[2].textContent=tr("best");
  document.querySelectorAll(".world-card").forEach((card,i)=>{
-   const strong=card.querySelector("strong"),small=card.querySelector("small");
+   const strong=card.querySelector("[data-world-title]"),small=card.querySelector("[data-world-name]");
    if(strong)strong.textContent=`${language==="de"?"Welt":"World"} ${i+1}`;
    if(small)small.textContent=tr("worlds")[i];
  });
+ updateWorldBestCards();
  $("languageSelect").value=language;
  $("multiCodeInput").placeholder=tr("multiCodePlaceholder");
  if(!$("multiName").dataset.userEdited)$("multiName").value=language==="de"?"Spieler 1":"Player 1";
- const worldNames=language==="de"?["Welt 1 · Neon-Nacht","Welt 2 · Nyan-Galaxie","Welt 3 · Schoko-Stadt","Welt 4 · Palmenstrand","Welt 5 · Pierogi-Paradies","Welt 6 · Bober-Land"]:["World 1 · Neon Night","World 2 · Nyan Galaxy","World 3 · Choco City","World 4 · Palm Beach","World 5 · Pierogi Paradise","World 6 · Bober-Land"];
+ const worldNames=language==="de"?["Welt 1 · Neon-Nacht","Welt 2 · Nyan-Galaxie","Welt 3 · Schoko-Dschungel","Welt 4 · Palmenstrand","Welt 5 · Pierogi-Paradies","Welt 6 · Bober-Land"]:["World 1 · Neon Night","World 2 · Nyan Galaxy","World 3 · Choco Jungle","World 4 · Palm Beach","World 5 · Pierogi Paradise","World 6 · Bober-Land"];
  [...$("multiWorldSelect").options].forEach((option,i)=>option.textContent=worldNames[i]);
  updateWorldLabel();updateSoundButton();updateTiltButton();syncSettings();
  window.dispatchEvent(new Event("biggy-language-change"));
@@ -94,7 +100,7 @@ const ui={
  pauseBtn:$("pauseBtn"),soundBtn:$("soundBtn"),tiltBtn:$("tiltBtn"),tiltStatus:$("tiltStatus"),
  worldLabel:$("worldLabel"),settings:$("settingsLayer"),help:$("helpLayer")
 };
-const BEST_KEY="pimmldiggCatcherBestV2",SOUND_KEY="pimmldiggCatcherSound",MUSIC_VOL_KEY="pimmldiggMusicVolume",EFFECTS_VOL_KEY="pimmldiggEffectsVolume";
+const BEST_KEY="pimmldiggCatcherBestV2",WORLD_BEST_KEY="biggyDiggyWorldBestsV1",SOUND_KEY="pimmldiggCatcherSound",MUSIC_VOL_KEY="pimmldiggMusicVolume",EFFECTS_VOL_KEY="pimmldiggEffectsVolume";
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rand=(a,b)=>a+Math.random()*(b-a);
 function mapRandom(){
  if(!mapRng)return Math.random();
@@ -102,7 +108,7 @@ function mapRandom(){
  return mapRng/4294967296;
 }
 const mapRand=(a,b)=>a+mapRandom()*(b-a);
-let state="title",worldIndex=0,raf=0,last=0,elapsed=0,score=0,heightScore=0,peakAltitude=0,tokens=0,travel=0,lastPickupY=NaN,best=readBest();
+let state="title",worldIndex=0,raf=0,last=0,elapsed=0,score=0,heightScore=0,peakAltitude=0,tokens=0,travel=0,lastPickupY=NaN,best=readBest(),worldBests=readWorldBests();
 let player,platforms=[],pickups=[],particles=[],stars=[];
 let left=false,right=false,keyboardLeft=false,keyboardRight=false,tiltEnabled=false,tiltPending=false,tiltX=0,neutralGamma=null,lastSensor=0,tiltRequestToken=0,centerSince=0,lastCenterSync=0,calibrationRequested=false;
 let soundOn=readSound(),audio=null,musicVolume=readVolume(MUSIC_VOL_KEY,20),effectsVolume=readVolume(EFFECTS_VOL_KEY,45);
@@ -112,6 +118,26 @@ let mapRng=0;
 ui.best.textContent=best;
 function readBest(){try{return +(localStorage.getItem(BEST_KEY)||0)}catch(_){return 0}}
 function saveBest(){try{localStorage.setItem(BEST_KEY,String(best))}catch(_){}}
+function readWorldBests(){
+ try{const data=JSON.parse(localStorage.getItem(WORLD_BEST_KEY)||"{}");return data&&typeof data==="object"&&!Array.isArray(data)?data:{}}
+ catch(_){return {}}
+}
+function saveWorldBest(index,value){
+ const previous=Number(worldBests[index])||0;
+ if(value<=previous)return;
+ worldBests[index]=Math.max(0,Math.floor(value));
+ try{localStorage.setItem(WORLD_BEST_KEY,JSON.stringify(worldBests))}catch(_){}
+ updateWorldBestCards();
+}
+function updateWorldBestCards(){
+ document.querySelectorAll(".world-card").forEach(card=>{
+   const index=Number(card.dataset.world),value=Number(worldBests[index])||0;
+   const bestLabel=card.querySelector("[data-best-label]");
+   const bestValue=card.querySelector("[data-best-value]");
+   if(bestLabel)bestLabel.textContent=language==="de"?"BESTWERT":"BEST";
+   if(bestValue)bestValue.textContent=value>0?value.toLocaleString(language==="de"?"de-DE":"en-US"):"–";
+ });
+}
 function readSound(){try{return localStorage.getItem(SOUND_KEY)!=="off"}catch(_){return true}}
 function readSensitivity(){try{return clamp(+(localStorage.getItem("pimmldiggTiltSensitivity")||24),12,42)}catch(_){return 24}}
 function readVolume(key,fallback){try{const stored=localStorage.getItem(key);return stored===null?fallback:clamp(+stored,0,100)}catch(_){return fallback}}
@@ -131,7 +157,7 @@ function screen(which){
 }
 function updateHud(){ui.score.textContent=score;ui.tokens.textContent=tokens;ui.best.textContent=best}
 function updateWorldLabel(){ui.worldLabel.textContent=`${language==="de"?"Welt":"World"} ${worldIndex+1} · ${tr("worlds")[worldIndex]}` }
-function selectWorld(index){worldIndex=clamp(index,0,worlds.length-1);document.querySelectorAll(".world-card").forEach(card=>{let chosen=+card.dataset.world===worldIndex;card.classList.toggle("selected",chosen);card.setAttribute("aria-pressed",String(chosen))});updateWorldLabel();render(0)}
+function selectWorld(index){worldIndex=clamp(index,0,worlds.length-1);document.querySelectorAll(".world-card").forEach(card=>{let chosen=+card.dataset.world===worldIndex;card.classList.toggle("selected",chosen);card.setAttribute("aria-pressed",String(chosen))});updateWorldLabel();updateWorldBestCards();render(0)}
 function prepareAudioSession(){
  // iOS Safari treats Web Audio as ambient audio by default, which may be
  // silenced by the hardware ring/silent switch. Playback mode is the
@@ -296,7 +322,7 @@ function finish(){
    sendMultiControl({type:"finish",score,roundId:multiplayer.roundId});
  }
  cancelAnimationFrame(raf);pauseMusic();releaseAllDirectionPointers();
- best=Math.max(best,score);saveBest();updateHud();
+ best=Math.max(best,score);saveBest();saveWorldBest(worldIndex,score);updateHud();
  $("finalScore").textContent=score;$("finalTokens").textContent=tokens;
  ui.pauseBtn.disabled=true;soundEffect("crash");
  if(onlineRound){
@@ -339,15 +365,64 @@ function update(dt){
  platforms=platforms.filter(p=>p.y<H+45);pickups=pickups.filter(c=>c.alive&&c.y<H+35);particles=particles.filter(q=>q.life>0);spawn();updateHud();
  if(player.y-player.h/2>H+80)finish();
 }
+function drawChocolateJungleFX(t){
+ for(let i=0;i<18;i++){
+   const x=88+(i*47)%245,y=500+((i*73+t*.026)%430);
+   ctx.globalAlpha=.22+.4*Math.sin(t*.002+i);
+   ctx.fillStyle=i%2?"#ffd58c":"#9dffd1";ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=9;
+   ctx.beginPath();ctx.arc(x,y,1.8+(i%3)*.6,0,6.28);ctx.fill();
+ }
+ ctx.globalAlpha=1;ctx.shadowBlur=0;
+}
+function drawBeachFX(t){
+ for(let row=0;row<8;row++){
+   const y=610+row*48;
+   ctx.strokeStyle=row%2?"rgba(199,255,247,.22)":"rgba(255,235,195,.24)";
+   ctx.lineWidth=row%3===0?2.3:1.2;ctx.beginPath();
+   for(let x=0;x<=W;x+=12){
+     const yy=y+Math.sin(x*.025+t*.0015+row)*4+Math.sin(x*.06-t*.001)*2;
+     if(x===0)ctx.moveTo(x,yy);else ctx.lineTo(x,yy);
+   }
+   ctx.stroke();
+ }
+}
+function drawPolandFX(t){
+ for(let i=0;i<18;i++){
+   const x=(i*67+16)%W,y=520+(i*43)%200;
+   ctx.globalAlpha=.18+.25*Math.sin(t*.002+i);
+   ctx.fillStyle="#fff0b3";ctx.shadowColor="#ffc96b";ctx.shadowBlur=10;
+   ctx.beginPath();ctx.arc(x,y,1.5+(i%2),0,6.28);ctx.fill();
+ }
+ ctx.globalAlpha=1;ctx.shadowBlur=0;
+}
+function drawBoberFX(t){
+ for(let i=0;i<12;i++){
+   const y=690+i*28,x=155+((i*37+t*.025)%125);
+   ctx.strokeStyle="rgba(225,255,246,.35)";ctx.lineWidth=1.6;
+   ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+10,y-2+Math.sin(t*.002+i)*2,x+27,y);ctx.stroke();
+ }
+ for(let i=0;i<10;i++){
+   const x=180+(i*21)%70,y=530+((t*.075+i*22)%150);
+   ctx.globalAlpha=.35+.35*Math.sin(t*.004+i);
+   ctx.fillStyle="#e8fff5";ctx.beginPath();ctx.ellipse(x,y,3.8,2,0,0,6.28);ctx.fill();
+ }
+ ctx.globalAlpha=1;
+}
 function drawSky(t){
- const theme=worlds[worldIndex],g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,theme.bg[0]);g.addColorStop(.52,theme.bg[1]);g.addColorStop(1,theme.bg[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- for(let s of stars){ctx.globalAlpha=s.a*(.55+.45*Math.sin(t*.001+s.phase));ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.28);ctx.fill()}ctx.globalAlpha=1;
+ const image=worldBackdrops[worldIndex];
+ if(image&&image.complete&&image.naturalWidth){ctx.drawImage(image,0,0,W,H)}
+ else{
+   const theme=worlds[worldIndex],g=ctx.createLinearGradient(0,0,0,H);
+   g.addColorStop(0,theme.bg[0]);g.addColorStop(.52,theme.bg[1]);g.addColorStop(1,theme.bg[2]);
+   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ }
+ ctx.fillStyle="rgba(8,7,24,.10)";ctx.fillRect(0,0,W,H);
  if(worldIndex===0)drawNightSky(t);
  if(worldIndex===1)drawGalaxySky(t);
- if(worldIndex===2)drawCitySky(t);
- if(worldIndex===3)drawBeachSky(t);
- if(worldIndex===4)drawPolandSky(t);
- if(worldIndex===5)drawBoberSky(t);
+ if(worldIndex===2)drawChocolateJungleFX(t);
+ if(worldIndex===3)drawBeachFX(t);
+ if(worldIndex===4)drawPolandFX(t);
+ if(worldIndex===5)drawBoberFX(t);
 }
 function drawNightSky(t){
  ctx.save();
@@ -757,18 +832,22 @@ function drawChocolate(){
    ctx.fillStyle="#b97849";round(-10,-15,20,30,3);ctx.fill();
  }
 }
-function drawSVGPickup(img,w,h,glow){
- if(img.complete&&img.naturalWidth){ctx.save();ctx.shadowColor=glow;ctx.shadowBlur=20;ctx.drawImage(img,-w/2,-h/2,w,h);ctx.restore()}
- else{ctx.fillStyle=glow;ctx.beginPath();ctx.arc(0,0,16,0,6.28);ctx.fill()}
+function drawSVGPickup(img,maxW,maxH,glow){
+ if(img.complete&&img.naturalWidth){
+   const ratio=img.naturalWidth/img.naturalHeight;
+   const scale=Math.min(maxW/img.naturalWidth,maxH/img.naturalHeight);
+   const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
+   ctx.save();ctx.shadowColor=glow;ctx.shadowBlur=17;ctx.drawImage(img,-w/2,-h/2,w,h);ctx.restore();
+ }else{ctx.fillStyle=glow;ctx.beginPath();ctx.arc(0,0,16,0,6.28);ctx.fill()}
 }
-function drawPierogiToken(){drawSVGPickup(pierogiSprite,74,50,"#ffc86a")}
-function drawBoberToken(){drawSVGPickup(boberSprite,58,60,"#b7794d")}
+function drawPierogiToken(){drawSVGPickup(pierogiSprite,82,60,"#ffc86a")}
+function drawBoberToken(){drawSVGPickup(boberSprite,82,62,"#b7794d")}
 function drawCocktail(){ctx.shadowColor="#ff9fe7";ctx.shadowBlur=17;ctx.fillStyle="#fff2fb";ctx.beginPath();ctx.moveTo(-15,-15);ctx.lineTo(15,-15);ctx.lineTo(3,2);ctx.lineTo(2,15);ctx.lineTo(9,17);ctx.lineTo(-9,17);ctx.lineTo(-2,15);ctx.lineTo(-3,2);ctx.closePath();ctx.fill();ctx.fillStyle="#ff65c5";ctx.beginPath();ctx.moveTo(-12,-11);ctx.lineTo(12,-11);ctx.lineTo(3,1);ctx.lineTo(-3,1);ctx.closePath();ctx.fill();ctx.strokeStyle="#72f5ee";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(2,-12);ctx.lineTo(10,-27);ctx.stroke();ctx.fillStyle="#ffe57c";ctx.beginPath();ctx.arc(-9,-16,6,Math.PI,0);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-9,-22);ctx.lineTo(-9,-10);ctx.stroke()}
 function drawPickup(c,t){let bob=Math.sin(t*.004+c.phase)*4;ctx.save();ctx.translate(c.x,c.y+bob);ctx.rotate(Math.sin(t*.002+c.phase)*.045);switch(worlds[worldIndex].object){case"pimmel":drawPimmelToken();break;case"star":drawStarToken();break;case"chocolate":drawChocolate();break;case"cocktail":drawCocktail();break;case"pierogi":drawPierogiToken();break;case"bober":drawBoberToken();break}ctx.restore()}
 function drawAvatarAt(x,y,img,alpha=1,label=""){
  if(img&&img.complete&&img.naturalWidth){
    // Bigger than a collectible: the player is the main character, not another pickup.
-   const h=132,w=h*img.naturalWidth/img.naturalHeight;
+   const h=158,w=h*img.naturalWidth/img.naturalHeight;
    ctx.save();ctx.globalAlpha=alpha;ctx.shadowColor="#61efff";ctx.shadowBlur=23;
    ctx.drawImage(img,x-w/2,y-h/2-4,w,h);ctx.restore();
  }else{
@@ -777,8 +856,8 @@ function drawAvatarAt(x,y,img,alpha=1,label=""){
  if(label){
    ctx.save();ctx.font="bold 10px system-ui";const width=ctx.measureText(label).width+14;
    ctx.fillStyle="rgba(13,8,35,.88)";ctx.strokeStyle="rgba(104,239,255,.95)";ctx.lineWidth=1;
-   round(x-width/2,y-82,width,18,8);ctx.fill();ctx.stroke();
-   ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(label,x,y-73);ctx.restore();
+   round(x-width/2,y-96,width,18,8);ctx.fill();ctx.stroke();
+   ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(label,x,y-87);ctx.restore();
  }
 }
 function drawPlayer(){

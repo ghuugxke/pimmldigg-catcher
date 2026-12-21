@@ -248,3 +248,25 @@ Upload the updated project files to the existing GitHub Pages repository. Keep t
 - Bober-Land is now a narrow winding creek with a bank-side cabin, woven branch dam, single spillway and animated river details.
 - Biggy is rendered at 132 canvas pixels high, visibly larger than the new collectible sprites.
 - Mobile browser automation was blocked by the execution environment; only static syntax, DOM-reference, cache-asset and CSS parsing checks could be completed here.
+
+
+## Patch 20 – visual overhaul from the latest reference images
+- The title page no longer shows Pierogi or Beaver as decorative sidekicks. The main character remains Biggy, built around the original face cutout; only the body artwork is stylized.
+- The six worlds now have individual 2x portrait background artworks plus matching selector thumbnails:
+  1. Neon-Nacht: neon skyline, aurora, moon, cyan/pink city lights.
+  2. Nyan-Galaxie: deep space, nebulae, multiple planets, glowing rings and stars.
+  3. Schoko-Dschungel: lush jungle, cacao pods, central chocolate waterfall and cocoa pool.
+  4. Palmenstrand: tropical sunset, palms, turquoise surf and beach huts.
+  5. Pierogi-Paradies: warm Polish old-town square, church tower, flags, street lamps, flowers and reflective cobbles.
+  6. Bober-Land: green forest creek, narrow stream, bank-side cabin, woven branch dam and waterfall.
+- The game draws each high-resolution portrait background behind its real, dynamic platforms, player and collectible. The Nyan cats and water/glint effects remain animated overlays.
+- World 3 is now explicitly titled “Schoko-Dschungel” / “Choco Jungle”.
+- The world picker is now six horizontal art cards with a per-world “Bestwert” column. Each world record is stored separately in localStorage and updates when a new high score is achieved in that world.
+- Pierogi and Bober sprites are cut from the user's supplied fourth reference image, upscaled without distortion, and displayed with `contain` sizing that preserves their native aspect ratios.
+- Biggy’s full-body sprite remains composed around the original, unchanged face and is now displayed larger in gameplay to match the supplied chibi character reference.
+- The update notice is now a modal-style neon arcade card with feature highlights, a clear Download Update button and Later button; the established wait-for-tap / activate / reload service-worker flow is preserved.
+- App version: `2.0.0`; service-worker cache: `pimmldigg-runtime-v20`.
+
+- The final Bober-Land background uses a newly generated high-resolution woodland river scene with a wide natural beaver dam, spillway waterfall, mossy banks, cabin, and forest canopy; the in-game water highlights remain animated.
+
+- World 6 now uses a cinematic 1000×1760 forest-stream scene with a natural interwoven beaver dam and waterfall, plus live water-glint overlays.
