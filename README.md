@@ -202,3 +202,17 @@ Upload the updated project files to the existing GitHub Pages repository. Keep t
 - Version: 1.6.0; service-worker cache: `pimmldigg-runtime-v16`.
 
 - Release 1.6.0 adds a short elimination transition before the persistent online lobby and hides the invitation code after the first successful connection.
+
+
+## Patch 17 – Pierogi-Paradies, Bober-Land and seamless music
+- Added World 5 **Pierogi-Paradies**, a warm late-afternoon Polish old-town setting with pastel facades, tiled roofs, generic church spires, Polish bunting, street lamps and a golden sunset.
+- Added World 6 **Bober-Land** (the exact requested spelling), a forest river with a timber beaver dam, lodge, reeds, ripples and fireflies.
+- Added two original, watermark-free vector collectibles: a friendly pierogi mascot with a Polish flag and a cute beaver with a broad flat tail and buck teeth. Each still awards exactly 50 bonus points.
+- Added world-specific platform palettes and visual details for both new worlds. Spring platforms remain clearly bright green/mint.
+- Replaced the previous track with an original warm, playful 126 BPM game melody using rounded plucked-string/kalimba tones, gentle bass, light woodblock and restrained percussion. The track is approximately 61 seconds and is designed to loop seamlessly.
+- Background music now uses a looping Web Audio buffer instead of depending on HTMLAudio's repeat boundary, avoiding the short media-loop cut on supported browsers. The HTML audio player remains as a compatibility fallback.
+- Added a dedicated cartoon falling/crash sound effect and softened jump/collect sounds. Music/effect sliders remain separate.
+- Service-worker cache generation is now `pimmldigg-runtime-v17`; visible app version is `1.7.0`.
+- The user-provided 123RF beaver photo was not altered to remove its watermark; an original vector beaver sprite is used instead. The signed pierogi reference is also replaced by original artwork.
+
+- App version 1.7.0 adds two new stages and original vector collectibles. Both new SVGs are included in the offline app shell.

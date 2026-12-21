@@ -249,3 +249,9 @@ canvas{width:100%;height:100%;max-width:100%;max-height:100%}
 .multi-invite-block.hidden{display:none}
 .online-opponent-notice{position:absolute;z-index:5;top:10px;left:50%;transform:translateX(-50%);width:min(90%,420px);padding:10px 13px;border:1px solid #6bf3ff;border-radius:12px;background:linear-gradient(110deg,#13384fef,#302052ef);color:#eaffff;text-align:center;font-size:11px;font-weight:800;box-shadow:0 0 18px #65eaff36;pointer-events:none}
 .online-opponent-notice.hidden{display:none}
+
+/* Welt 5: warmer polnischer Abendhimmel. Welt 6: kühler Biberfluss mit Moosgrün. */
+.poland-art{background:radial-gradient(circle at 72% 25%,#ffe8ae 0 4px,transparent 5px),linear-gradient(145deg,#4a345f,#c56e7c 53%,#f2ae72);box-shadow:inset 0 0 14px #ffcf9c44}
+.beaver-art{background:radial-gradient(circle at 72% 23%,#e0f6c1 0 2px,transparent 3px),linear-gradient(145deg,#173b3b,#36786e 58%,#b1c58e);box-shadow:inset 0 0 14px #7fffba30}
+.world-card[data-world="4"] .world-art{color:#fff3cb;text-shadow:0 0 10px #ff9a76}
+.world-card[data-world="5"] .world-art{color:#d9ffc9;text-shadow:0 0 10px #84e2a8}

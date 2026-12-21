@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+ <defs>
+  <linearGradient id="dough" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#fff5c8"/><stop offset=".48" stop-color="#ffd982"/><stop offset="1" stop-color="#eaa94c"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffeeb0"/><stop offset="1" stop-color="#bf762e"/></linearGradient>
+  <linearGradient id="flagPole" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#6c3821"/><stop offset=".45" stop-color="#c27a37"/><stop offset="1" stop-color="#572b1c"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="5"/></filter>
+ </defs>
+ <ellipse cx="121" cy="229" rx="77" ry="10" fill="#130b20" opacity=".17" filter="url(#shadow)"/>
+ <path d="M40 190 Q18 211 26 224 Q42 238 58 211 L73 190" fill="#6c351d" stroke="#482117" stroke-width="6" stroke-linecap="round"/>
+ <path d="M148 195 Q146 216 160 228 Q177 237 183 222 L174 188" fill="#6c351d" stroke="#482117" stroke-width="6" stroke-linecap="round"/>
+ <path d="M32 153 C25 95 69 48 126 43 C176 38 216 77 221 129 C226 176 188 204 129 208 C75 211 39 190 32 153Z" fill="url(#edge)" stroke="#51291a" stroke-width="9" stroke-linejoin="round"/>
+ <path d="M42 146 C39 100 74 61 125 56 C173 50 205 82 211 128 C217 166 185 190 129 195 C79 199 47 181 42 146Z" fill="url(#dough)" stroke="#d58b39" stroke-width="4"/>
+ <!-- Crimped dumpling edge -->
+ <g fill="none" stroke="#b86f2a" stroke-width="5" stroke-linecap="round" opacity=".78">
+  <path d="M43 126 Q30 116 38 103 Q48 96 59 105"/><path d="M54 91 Q49 74 66 66 Q79 64 84 78"/>
+  <path d="M91 62 Q92 43 109 40 Q123 42 124 59"/><path d="M136 57 Q146 39 163 47 Q175 55 167 72"/>
+  <path d="M183 78 Q199 67 210 83 Q215 96 197 103"/>
+ </g>
+ <path d="M67 91 Q91 69 111 71" fill="none" stroke="#fff8d8" stroke-width="9" stroke-linecap="round" opacity=".9"/>
+ <ellipse cx="83" cy="113" rx="5" ry="7" fill="#65301d"/><ellipse cx="151" cy="108" rx="5" ry="7" fill="#65301d"/>
+ <circle cx="84" cy="111" r="1.7" fill="#fff"/><circle cx="152" cy="106" r="1.7" fill="#fff"/>
+ <path d="M107 132 Q121 148 137 130" fill="none" stroke="#71321f" stroke-width="5" stroke-linecap="round"/>
+ <ellipse cx="70" cy="139" rx="10" ry="5" fill="#f58d88" opacity=".72"/><ellipse cx="167" cy="136" rx="10" ry="5" fill="#f58d88" opacity=".72"/>
+ <path d="M194 104 Q211 101 225 99 Q232 98 238 104" fill="none" stroke="#63301d" stroke-width="8" stroke-linecap="round"/>
+ <circle cx="232" cy="100" r="10" fill="#754020" stroke="#51291a" stroke-width="3"/>
+ <!-- Polish flag -->
+ <path d="M232 24 L232 111" stroke="#5d321f" stroke-width="9" stroke-linecap="round"/>
+ <path d="M230 29 L230 105" stroke="#d49a5e" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M234 27 Q244 18 252 26 Q257 31 251 43 Q242 50 234 42Z" fill="#fff" stroke="#63301d" stroke-width="3"/>
+ <path d="M234 42 Q244 50 252 43 Q257 53 251 63 Q242 70 234 60Z" fill="#e5324b" stroke="#63301d" stroke-width="3"/>
+ <circle cx="232" cy="22" r="5" fill="#ffd66f" stroke="#63301d" stroke-width="2"/>
+</svg>

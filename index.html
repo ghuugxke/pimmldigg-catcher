@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-  <meta name="description" content="Biggy Diggy: vier verrückte Welten, Arcade-Sprünge und Neon-Action.">
+  <meta name="description" content="Biggy Diggy: sechs verrückte Welten, Arcade-Sprünge und Neon-Action.">
   <title>Biggy Diggy</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
@@ -17,7 +17,7 @@
   <script src="pwa.js" defer></script>
 </head>
 <body>
-  <audio id="backgroundMusic" preload="auto" loop playsinline src="game-music.mp3"></audio>
+  <audio id="backgroundMusic" preload="none" loop playsinline src="game-music.mp3"></audio>
 <main class="app">
   <header class="topbar">
     <div class="brand">
@@ -49,7 +49,7 @@
       <div class="panel home-panel">
         <p class="kicker" id="homeKicker">NEON NIGHT ARCADE PRESENTS</p>
         <div class="home-logo">Biggy <span>Diggy</span></div>
-        <p class="home-subtitle" id="homeSubtitle">Vier Welten. Eine Mission. Möglichst elegant abstürzen.</p>
+        <p class="home-subtitle" id="homeSubtitle">Sechs Welten. Eine Mission. Möglichst elegant abstürzen.</p>
         <div class="home-scene" aria-hidden="true">
           <div class="home-orbit orbit-one"></div>
           <div class="home-orbit orbit-two"></div>
@@ -65,7 +65,7 @@
           <button id="homeHelpBtn" class="secondary home-secondary" type="button">? SPIELREGELN</button>
         </div>
         <p class="tagline" id="homeTagline">„Springen ist Pflicht. Würde ist optional.“</p>
-        <p class="home-version">Version 1.6.0 · © 2026 Biggy Diggy</p>
+        <p class="home-version">Version 1.7.0 · © 2026 Biggy Diggy</p>
       </div>
     </div>
 
@@ -78,6 +78,8 @@
           <button class="world-card" data-world="1" type="button" aria-pressed="false"><span class="world-art galaxy-art">🌌</span><strong>Welt 2</strong><small>Nyan-Galaxie</small></button>
           <button class="world-card" data-world="2" type="button" aria-pressed="false"><span class="world-art city-art">🍫</span><strong>Welt 3</strong><small>Schoko-Stadt</small></button>
           <button class="world-card" data-world="3" type="button" aria-pressed="false"><span class="world-art beach-art">🍹</span><strong>Welt 4</strong><small>Palmenstrand</small></button>
+          <button class="world-card" data-world="4" type="button" aria-pressed="false"><span class="world-art poland-art">🥟</span><strong>Welt 5</strong><small>Pierogi-Paradies</small></button>
+          <button class="world-card" data-world="5" type="button" aria-pressed="false"><span class="world-art beaver-art">🦫</span><strong>Welt 6</strong><small>Bober-Land</small></button>
         </div>
         <button id="startBtn" class="primary" type="button">WELT STARTEN <span>↗</span></button>
         <button id="worldBackBtn" class="secondary world-back" type="button">ZURÜCK ZUM STARTBILDSCHIRM</button>
@@ -110,6 +112,8 @@
           <option value="1">Welt 2 · Nyan-Galaxie</option>
           <option value="2">Welt 3 · Schoko-Stadt</option>
           <option value="3">Welt 4 · Palmenstrand</option>
+          <option value="4">Welt 5 · Pierogi-Paradies</option>
+          <option value="5">Welt 6 · Bober-Land</option>
         </select>
         <div id="multiEntryPanel" class="multi-entry-panel multi-choice-grid">
           <section id="multiHostSection" class="multi-choice-card multi-host-card">
@@ -189,7 +193,7 @@
           <details open><summary id="faqQ1">Wie spiele ich?</summary><p id="faqA1">Auf Plattformen landen, automatisch hochhüpfen und nicht nach unten rausfallen. Das klingt leicht. Ist es nicht. 😏</p></details>
           <details><summary id="faqQ2">Wie steuere ich?</summary><p id="faqA2">Die Pfeile unter dem Spielfeld gedrückt halten oder oben die Neigungsfunktion aktivieren. Am Rechner gehen ←, →, A und D.</p></details>
           <details><summary id="faqQ3">Was bringen die Sammelobjekte?</summary><p id="faqA3">Jedes Objekt bringt 50 Bonuspunkte. In jeder Welt gibt es ein eigenes Sammelmotiv.</p></details>
-          <details><summary id="faqQ4">Warum ist das Spiel so geil?</summary><p id="faqA4">Vier Welten, eine ziemlich wilde Hauptfigur, Nyan Cat, Schokolade, Cocktails und ein Soundtrack, der sich für größer hält als er ist. Reicht als wissenschaftliche Begründung.</p></details>
+          <details><summary id="faqQ4">Warum ist das Spiel so geil?</summary><p id="faqA4">Sechs Welten, Nyan Cats, Schokolade, Cocktails, Pierogi und ein Biber mit eigenem Staudamm. Was will man mehr?</p></details>
           <details><summary id="faqQ5">Wird mein Rekord gespeichert?</summary><p id="faqA5">Ja, lokal in diesem Browser auf deinem Gerät. Beim Löschen der Website-Daten kann er verschwinden.</p></details>
         </div>
         <button id="helpDone" class="primary" type="button">ALLES KLAR!</button>
@@ -203,7 +207,7 @@
     <button id="rightBtn" class="direction" type="button" aria-label="Nach rechts bewegen"><b>→</b><small id="rightLabel">RECHTS</small></button>
   </section>
 
-  <footer><span id="footerSlogan">✦ Vier Welten, null Langeweile</span><span id="footerTech">v1.0.0 · © 2026 Biggy Diggy</span><span id="footerScore">Highscore lokal</span></footer>
+  <footer><span id="footerSlogan">✦ Sechs Welten, null Langeweile</span><span id="footerTech">v1.7.0 · © 2026 Biggy Diggy</span><span id="footerScore">Highscore lokal</span></footer>
 </main>
 </body>
 </html>

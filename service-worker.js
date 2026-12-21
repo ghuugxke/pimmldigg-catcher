@@ -9,7 +9,7 @@
 
 "use strict";
 
-const CACHE_NAME = "pimmldigg-runtime-v16";
+const CACHE_NAME = "pimmldigg-runtime-v17";
 
 const APP_SHELL = [
   "./",
@@ -21,6 +21,8 @@ const APP_SHELL = [
   "./guest-character.png",
   "./nyan-cat-sprite.png",
   "./chocolate-bar-sprite.png",
+  "./pierogi-token.svg",
+  "./bober-token.svg",
   "./game-music.mp3",
   "./manifest.webmanifest",
   "./favicon.svg"
