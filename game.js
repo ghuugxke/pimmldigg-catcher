@@ -848,7 +848,7 @@ function drawPickup(c,t){let bob=Math.sin(t*.004+c.phase)*4;ctx.save();ctx.trans
 function drawAvatarAt(x,y,img,alpha=1,label=""){
  if(img&&img.complete&&img.naturalWidth){
    // Bigger than a collectible: the player is the main character, not another pickup.
-   const h=158,w=h*img.naturalWidth/img.naturalHeight;
+   const h=180,w=h*img.naturalWidth/img.naturalHeight;
    ctx.save();ctx.globalAlpha=alpha;ctx.shadowColor="#61efff";ctx.shadowBlur=23;
    ctx.drawImage(img,x-w/2,y-h/2-4,w,h);ctx.restore();
  }else{
@@ -857,8 +857,8 @@ function drawAvatarAt(x,y,img,alpha=1,label=""){
  if(label){
    ctx.save();ctx.font="bold 10px system-ui";const width=ctx.measureText(label).width+14;
    ctx.fillStyle="rgba(13,8,35,.88)";ctx.strokeStyle="rgba(104,239,255,.95)";ctx.lineWidth=1;
-   round(x-width/2,y-96,width,18,8);ctx.fill();ctx.stroke();
-   ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(label,x,y-87);ctx.restore();
+   round(x-width/2,y-108,width,18,8);ctx.fill();ctx.stroke();
+   ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(label,x,y-99);ctx.restore();
  }
 }
 function drawPlayer(){

@@ -1347,3 +1347,139 @@ body{
 .app.is-menu .home-version{margin:0!important;font-size:clamp(7px,1.9vw,9px)!important;color:#d5c9f3!important;letter-spacing:.1em}
 @media(max-height:740px){.app.is-menu .home-panel{gap:4px!important;padding:4px 0!important}.app.is-menu .home-scene{height:clamp(180px,27dvh,220px)!important;margin:2px 0 5px!important}.app.is-menu .home-hero{height:clamp(175px,24dvh,205px)!important;max-width:66%!important}.app.is-menu .home-logo{font-size:clamp(34px,8.5vw,46px)!important}.app.is-menu .home-subtitle{font-size:10px!important}}
 @media(max-width:360px){.app.is-menu .home-logo{font-size:clamp(32px,8.9vw,40px)!important;gap:.18em!important}.app.is-menu .home-scene{height:clamp(190px,29dvh,235px)!important}.app.is-menu .home-hero{height:clamp(188px,25dvh,220px)!important;max-width:68%!important}}
+
+
+/* BIGGY DIGGY 2.3 — final title-screen cleanup: no frames, no empty hero box. */
+.app.is-menu.is-title .game{
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:
+    linear-gradient(180deg,rgba(5,3,22,.12),rgba(7,4,25,.22)),
+    url("biggy-space-scene.webp") center center/cover no-repeat!important;
+  animation:titleGalaxyDrift 34s ease-in-out infinite alternate!important;
+}
+.app.is-menu.is-title .game:before,
+.app.is-menu.is-title .game:after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+.app.is-menu.is-title #homeLayer{
+  inset:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.app.is-menu.is-title #homeLayer .home-panel{
+  width:100%!important;
+  max-width:none!important;
+  height:100%!important;
+  min-height:100%!important;
+  max-height:none!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+  gap:clamp(4px,1vh,8px)!important;
+  margin:0!important;
+  padding:clamp(8px,2vh,15px) clamp(12px,3vw,18px)!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+.app.is-menu.is-title #homeLayer .home-panel:before,
+.app.is-menu.is-title #homeLayer .home-panel:after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.app.is-menu.is-title #homeLayer .home-scene{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:clamp(165px,27dvh,225px)!important;
+  min-height:0!important;
+  flex:0 0 auto!important;
+  margin:clamp(2px,.7vh,7px) 0!important;
+  padding:0!important;
+  overflow:visible!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+.app.is-menu.is-title #homeLayer .home-scene:before,
+.app.is-menu.is-title #homeLayer .home-scene:after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.app.is-menu.is-title #homeLayer .home-hero{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:absolute!important;
+  z-index:20!important;
+  left:50%!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:0!important;
+  width:auto!important;
+  height:clamp(180px,26dvh,220px)!important;
+  max-width:70%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  transform:translateX(-50%)!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 0 8px rgba(255,255,255,.62)) drop-shadow(0 0 18px rgba(73,228,255,.82)) drop-shadow(0 0 27px rgba(232,78,220,.5))!important;
+  animation:biggyFloat 3.2s ease-in-out infinite!important;
+}
+.app.is-menu.is-title #homeLayer .home-orbit{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  filter:drop-shadow(0 0 6px rgba(73,228,255,.6))!important;
+}
+.app.is-menu.is-title #homeLayer .home-character-platform{
+  bottom:2%!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:0 0 13px #60f1ff,0 0 25px #ef4edb!important;
+}
+.app.is-menu.is-title .home-logo{
+  gap:.25em!important;
+  letter-spacing:-.02em!important;
+}
+.app.is-menu.is-title .home-primary,
+.app.is-menu.is-title .home-multi,
+.app.is-menu.is-title .home-secondary{
+  flex:0 0 auto!important;
+}
+@media(max-height:700px){
+ .app.is-menu.is-title #homeLayer .home-panel{gap:3px!important;padding-top:5px!important;padding-bottom:5px!important}
+ .app.is-menu.is-title #homeLayer .home-scene{height:clamp(150px,23dvh,180px)!important;margin:1px 0!important}
+ .app.is-menu.is-title #homeLayer .home-hero{height:clamp(160px,21dvh,185px)!important}
+}
