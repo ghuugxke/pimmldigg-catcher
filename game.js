@@ -2,7 +2,7 @@
 "use strict";
 const W=420,H=740,canvas=document.getElementById("screen"),ctx=canvas.getContext("2d");
 const $=id=>document.getElementById(id);
-const head=new Image();head.src="pimmldigg-full-body.png";
+const head=new Image();head.src="biggy-hero.svg";
 const guestHead=new Image();guestHead.src="guest-character.png";
 const nyanSprite=new Image();nyanSprite.src="nyan-cat-sprite.png";
 const chocolateSprite=new Image();chocolateSprite.src="chocolate-bar-sprite.png";
