@@ -1163,3 +1163,148 @@ body{
   .home-platform-left{left:4%;width:61px}
   .home-platform-right{right:3%;width:75px}
 }
+
+
+/* BIGGY DIGGY 2.2 — remove the three nested frames and let the galaxy fill the title screen. */
+.app.is-title .game{
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(81,35,162,.15),transparent 58%),
+    linear-gradient(180deg,rgba(5,4,22,.20),rgba(7,4,25,.34)),
+    url("biggy-space-scene.webp") center 48%/cover no-repeat!important;
+  animation:titleGalaxyDrift 38s ease-in-out infinite alternate;
+}
+@keyframes titleGalaxyDrift{
+  0%{background-position:center,center,46% 44%;filter:saturate(1.02) brightness(.92)}
+  100%{background-position:center,center,54% 56%;filter:saturate(1.14) brightness(1.08)}
+}
+.app.is-title #homeLayer{
+  padding:0!important;
+  background:transparent!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.app.is-title #homeLayer .home-panel{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+  gap:clamp(4px,1.2vh,9px)!important;
+  width:100%!important;
+  max-width:none!important;
+  height:100%!important;
+  min-height:100%!important;
+  max-height:none!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  padding:clamp(10px,3vw,19px) clamp(13px,4vw,21px)!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.app.is-title #homeLayer .home-panel:before{display:none!important}
+.app.is-title #homeKicker{
+  font-size:clamp(8px,2vw,10px)!important;
+  letter-spacing:.16em!important;
+  margin:0 0 2px!important;
+  color:#c8f7ff!important;
+  text-shadow:0 0 10px rgba(89,229,255,.72),0 0 22px rgba(109,131,255,.4)!important;
+}
+.app.is-title .home-logo{
+  width:100%!important;
+  justify-content:center!important;
+  align-items:baseline!important;
+  gap:.24em!important;
+  margin:0 auto 2px!important;
+  padding:0 .04em!important;
+  white-space:nowrap!important;
+  font-size:clamp(35px,8.8vw,49px)!important;
+  letter-spacing:-.028em!important;
+  line-height:1.08!important;
+  filter:drop-shadow(0 4px 0 rgba(9,4,30,.8))!important;
+}
+.app.is-title .home-logo .logo-biggy,
+.app.is-title .home-logo .logo-diggy{
+  -webkit-text-stroke:.45px rgba(255,244,255,.85)!important;
+}
+.app.is-title .logo-crown{right:7%!important;top:-16px!important}
+.app.is-title .home-subtitle{
+  margin:4px auto 0!important;
+  max-width:345px!important;
+  font-size:clamp(11px,2.9vw,13px)!important;
+  line-height:1.42!important;
+  color:#f0eaff!important;
+  text-shadow:0 1px 14px rgba(115,183,255,.5)!important;
+}
+/* The old third frame around the character scene is gone. It is now a transparent stage. */
+.app.is-title .home-scene{
+  position:relative!important;
+  width:100%!important;
+  height:clamp(165px,27dvh,260px)!important;
+  flex:0 0 auto!important;
+  margin:clamp(3px,1.2vh,10px) 0!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.app.is-title .home-scene:before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:
+    radial-gradient(circle at 12% 18%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 31% 35%,#ffe8a6 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 77% 18%,#fff 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 88% 55%,#a7faff 0 1.5px,transparent 2.5px)!important;
+  pointer-events:none!important;
+}
+.app.is-title .home-scene:after{
+  left:50%!important;
+  bottom:2%!important;
+  width:56%!important;
+  height:24%!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:radial-gradient(ellipse,rgba(125,75,255,.38),rgba(73,228,255,.12) 44%,transparent 73%)!important;
+  box-shadow:0 0 30px rgba(89,233,255,.25),0 0 42px rgba(255,71,217,.2)!important;
+  filter:blur(5px)!important;
+}
+.app.is-title .home-hero{
+  height:clamp(160px,25dvh,218px)!important;
+  max-width:65%!important;
+}
+.app.is-title .home-character-platform{
+  bottom:2%!important;
+}
+.app.is-title .home-primary,
+.app.is-title .home-multi{
+  flex:0 0 auto!important;
+}
+.app.is-title .home-actions{margin-top:3px!important}
+.app.is-title .home-panel .tagline{
+  margin:5px 0 0!important;
+  font-size:clamp(9px,2.5vw,11px)!important;
+}
+.app.is-title .home-version{
+  margin:0!important;
+  font-size:8px!important;
+  letter-spacing:.08em!important;
+}
+@media(max-height:700px){
+  .app.is-title #homeLayer .home-panel{gap:3px!important;padding-top:7px!important;padding-bottom:7px!important}
+  .app.is-title .home-scene{height:clamp(145px,23dvh,185px)!important;margin:2px 0!important}
+  .app.is-title .home-hero{height:clamp(140px,21dvh,166px)!important}
+  .app.is-title .home-primary{min-height:43px!important}
+  .app.is-title .home-multi{min-height:37px!important}
+  .app.is-title .home-secondary{min-height:34px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .app.is-title .game{animation:none!important}
+}

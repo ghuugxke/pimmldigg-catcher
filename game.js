@@ -154,6 +154,7 @@ function screen(which){
  ui.multi.classList.toggle("hidden",which!=="multi");
  const utilityFromMenu=(which==="settings"||which==="help"||which==="multi")&&(overlayReturnState==="title"||overlayReturnState==="ready");
  document.querySelector(".app").classList.toggle("is-menu",which==="title"||which==="ready"||utilityFromMenu);
+ document.querySelector(".app").classList.toggle("is-title",which==="title");
 }
 function updateHud(){ui.score.textContent=score;ui.tokens.textContent=tokens;ui.best.textContent=best}
 function updateWorldLabel(){ui.worldLabel.textContent=`${language==="de"?"Welt":"World"} ${worldIndex+1} · ${tr("worlds")[worldIndex]}` }
