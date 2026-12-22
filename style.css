@@ -1483,3 +1483,38 @@ body{
  .app.is-menu.is-title #homeLayer .home-scene{height:clamp(150px,23dvh,180px)!important;margin:1px 0!important}
  .app.is-menu.is-title #homeLayer .home-hero{height:clamp(160px,21dvh,185px)!important}
 }
+
+
+/* BIGGY DIGGY 2.4 — load a clean vector body and original face separately. */
+.app.is-menu.is-title #homeLayer .home-hero{
+ position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+ display:block!important;width:clamp(155px,43vw,205px)!important;height:clamp(180px,26dvh,225px)!important;
+ max-width:72%!important;margin:0 auto!important;transform:none!important;
+ border:0!important;outline:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;overflow:visible!important;
+ filter:drop-shadow(0 0 8px rgba(255,255,255,.62)) drop-shadow(0 0 18px rgba(73,228,255,.82)) drop-shadow(0 0 27px rgba(232,78,220,.5))!important;
+ animation:biggyFloat 3.2s ease-in-out infinite!important;
+}
+.app.is-menu.is-title #homeLayer .home-body-image{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ display:block!important;object-fit:contain!important;max-width:none!important;margin:0!important;
+ border:0!important;outline:0!important;border-radius:0!important;
+}
+.app.is-menu.is-title #homeLayer .home-face-crop{
+ position:absolute!important;left:30.2%!important;top:1.5%!important;width:39%!important;height:50%!important;
+ display:block!important;overflow:hidden!important;
+ clip-path:polygon(50% 0%,66% 3%,81% 12%,93% 29%,100% 48%,96% 67%,86% 83%,72% 95%,55% 100%,43% 99%,27% 94%,13% 82%,4% 67%,0 48%,7% 29%,20% 12%,35% 3%)!important;
+ border:0!important;outline:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+.app.is-menu.is-title #homeLayer .home-face-crop img{
+ position:absolute!important;left:-52%!important;top:-3.4%!important;width:208%!important;height:auto!important;
+ max-width:none!important;display:block!important;margin:0!important;padding:0!important;
+ border:0!important;outline:0!important;border-radius:0!important;object-fit:fill!important;
+}
+/* Transparent character stage: no border, outline or card shadow. */
+.app.is-menu.is-title #homeLayer .home-scene,
+.app.is-menu.is-title #homeLayer .home-hero,
+.app.is-menu.is-title #homeLayer .home-body-image,
+.app.is-menu.is-title #homeLayer .home-face-crop{
+ outline:0!important;border:0!important;box-shadow:none!important;
+}

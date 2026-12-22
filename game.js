@@ -2,7 +2,8 @@
 "use strict";
 const W=420,H=740,canvas=document.getElementById("screen"),ctx=canvas.getContext("2d");
 const $=id=>document.getElementById(id);
-const head=new Image();head.src="biggy-hero.svg";
+const head=new Image();head.src="pimmldigg-full-body.png";
+const biggyBody=new Image();biggyBody.src="biggy-hero.svg";
 const guestHead=new Image();guestHead.src="guest-character.png";
 const nyanSprite=new Image();nyanSprite.src="nyan-cat-sprite.png";
 const chocolateSprite=new Image();chocolateSprite.src="chocolate-bar-sprite.png";
@@ -845,9 +846,34 @@ function drawPierogiToken(){drawSVGPickup(pierogiSprite,82,60,"#ffc86a")}
 function drawBoberToken(){drawSVGPickup(boberSprite,82,62,"#b7794d")}
 function drawCocktail(){ctx.shadowColor="#ff9fe7";ctx.shadowBlur=17;ctx.fillStyle="#fff2fb";ctx.beginPath();ctx.moveTo(-15,-15);ctx.lineTo(15,-15);ctx.lineTo(3,2);ctx.lineTo(2,15);ctx.lineTo(9,17);ctx.lineTo(-9,17);ctx.lineTo(-2,15);ctx.lineTo(-3,2);ctx.closePath();ctx.fill();ctx.fillStyle="#ff65c5";ctx.beginPath();ctx.moveTo(-12,-11);ctx.lineTo(12,-11);ctx.lineTo(3,1);ctx.lineTo(-3,1);ctx.closePath();ctx.fill();ctx.strokeStyle="#72f5ee";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(2,-12);ctx.lineTo(10,-27);ctx.stroke();ctx.fillStyle="#ffe57c";ctx.beginPath();ctx.arc(-9,-16,6,Math.PI,0);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-9,-22);ctx.lineTo(-9,-10);ctx.stroke()}
 function drawPickup(c,t){let bob=Math.sin(t*.004+c.phase)*4;ctx.save();ctx.translate(c.x,c.y+bob);ctx.rotate(Math.sin(t*.002+c.phase)*.045);switch(worlds[worldIndex].object){case"pimmel":drawPimmelToken();break;case"star":drawStarToken();break;case"chocolate":drawChocolate();break;case"cocktail":drawCocktail();break;case"pierogi":drawPierogiToken();break;case"bober":drawBoberToken();break}ctx.restore()}
+function drawBiggyLayered(x,y,alpha=1){
+ const height=190,width=height*900/1030,left=x-width/2,top=y-height/2-4;
+ ctx.save();ctx.globalAlpha=alpha;ctx.shadowColor="#61efff";ctx.shadowBlur=23;
+ if(biggyBody.complete&&biggyBody.naturalWidth){
+   ctx.drawImage(biggyBody,left,top,width,height);
+   if(head.complete&&head.naturalWidth){
+     ctx.save();ctx.translate(left,top);ctx.scale(width/900,height/1030);
+     ctx.translate(90,0);ctx.scale(.95,.95);
+     ctx.beginPath();ctx.moveTo(384,18);
+     ctx.bezierCurveTo(337,17,294,29,265,57);ctx.bezierCurveTo(235,84,219,119,212,158);
+     ctx.bezierCurveTo(205,194,196,224,192,260);ctx.bezierCurveTo(187,303,192,346,206,381);
+     ctx.bezierCurveTo(222,424,254,465,291,500);ctx.bezierCurveTo(319,526,351,552,385,556);
+     ctx.bezierCurveTo(420,557,451,533,482,502);ctx.bezierCurveTo(521,462,548,421,561,380);
+     ctx.bezierCurveTo(573,341,569,298,562,260);ctx.bezierCurveTo(554,216,550,171,531,133);
+     ctx.bezierCurveTo(508,83,462,34,412,22);ctx.bezierCurveTo(402,20,393,18,384,18);
+     ctx.closePath();ctx.clip();ctx.drawImage(head,0,0,768,1140);ctx.restore();
+   }
+   ctx.restore();
+ }else if(head.complete&&head.naturalWidth){
+   const h=190,w=h*head.naturalWidth/head.naturalHeight;
+   ctx.drawImage(head,x-w/2,y-h/2-4,w,h);ctx.restore();
+ }else{
+   ctx.fillStyle="#ff77df";ctx.beginPath();ctx.arc(x,y,30,0,6.28);ctx.fill();ctx.restore();
+ }
+}
 function drawAvatarAt(x,y,img,alpha=1,label=""){
- if(img&&img.complete&&img.naturalWidth){
-   // Bigger than a collectible: the player is the main character, not another pickup.
+ if(img===head)drawBiggyLayered(x,y,alpha);
+ else if(img&&img.complete&&img.naturalWidth){
    const h=180,w=h*img.naturalWidth/img.naturalHeight;
    ctx.save();ctx.globalAlpha=alpha;ctx.shadowColor="#61efff";ctx.shadowBlur=23;
    ctx.drawImage(img,x-w/2,y-h/2-4,w,h);ctx.restore();
@@ -857,8 +883,8 @@ function drawAvatarAt(x,y,img,alpha=1,label=""){
  if(label){
    ctx.save();ctx.font="bold 10px system-ui";const width=ctx.measureText(label).width+14;
    ctx.fillStyle="rgba(13,8,35,.88)";ctx.strokeStyle="rgba(104,239,255,.95)";ctx.lineWidth=1;
-   round(x-width/2,y-108,width,18,8);ctx.fill();ctx.stroke();
-   ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(label,x,y-99);ctx.restore();
+   round(x-width/2,y-112,width,18,8);ctx.fill();ctx.stroke();
+   ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(label,x,y-103);ctx.restore();
  }
 }
 function drawPlayer(){
