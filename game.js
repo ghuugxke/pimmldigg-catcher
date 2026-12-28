@@ -439,10 +439,7 @@ function drawNightSky(t){
    ctx.bezierCurveTo(285+shift,65+band*18,340-shift,210+band*15,445,100+band*15);
    ctx.lineTo(445,330+band*22);ctx.lineTo(-20,390+band*18);ctx.closePath();ctx.fill();
  }
- const m=ctx.createRadialGradient(330,125,3,330,125,82);
- m.addColorStop(0,"rgba(219,232,255,.78)");m.addColorStop(.25,"rgba(120,153,222,.28)");m.addColorStop(1,"rgba(100,110,220,0)");
- ctx.fillStyle=m;ctx.beginPath();ctx.arc(330,125,82,0,6.28);ctx.fill();
- ctx.fillStyle="#eaf0ff";ctx.beginPath();ctx.arc(330,125,21,0,6.28);ctx.fill();
+ // The single moon is part of world-1-neon-remaster.svg; no second moon is drawn here.
  // A few restrained shooting stars add life without cluttering the play field.
  for(let i=0;i<3;i++){
    const phase=(t*.055+i*173)%520;
