@@ -2,6 +2,14 @@
 
 HTML5-Jump'n'Run für iPhone, Android und Desktop. Keine Installation, kein npm und kein Build-Schritt nötig.
 
+## Patch 2.2.0 – Neue Weltbilder und überarbeitete Startseite
+- Welt 1–4 erhalten hochauflösende, thematisch passende Hochformat-Hintergründe statt der bisherigen flachen SVG-Szenen.
+- Welt 1: nächtliche Skyline mit Kirschblüten; Welt 2: NASA-Aufnahme der Bubble-Nebula; Welt 3: Kakaobaum und Kakaoschoten; Welt 4: tropischer Strand mit Palmen.
+- Die Startseite behält ihr Galaxy-Konzept, setzt aber stärker auf Türkis, Cyan, Koralle und Gold statt auf ein fast ausschließlich violettes Farbschema.
+- Die Wortmarke verwendet eine klare, unverzierte Schrift ohne zusätzliche Textkonturen.
+- Externe Bildquellen werden beim Installieren optional vorab gecacht; bei CDN-Ausfall bleiben lokale Hintergrund-Fallbacks erhalten.
+- Service-Worker-Cache: `pimmldigg-runtime-v23`.
+
 ## Was ist neu?
 - Links-/Rechts-Tasten und Neigung sind **unter dem Spielfeld**.
 - Das Layout nutzt die verfügbare Displayhöhe und ist auf Scrollfreiheit ausgelegt.
@@ -10,7 +18,7 @@ HTML5-Jump'n'Run für iPhone, Android und Desktop. Keine Installation, kein npm 
 - Welt 1 hat ein kräftigeres, pinkes Cartoon-Sammelobjekt.
 - Einstellungsmenü mit Sound-Schalter und Neigungs-Empfindlichkeit.
 - FAQ mit Regeln, Tipps und einer sachlich fragwürdigen Erklärung, warum das Spiel so gut ist.
-- Vier Welten, Soundeffekte und Musik bleiben enthalten.
+- Sechs Welten, Soundeffekte und Musik bleiben enthalten.
 
 ## GitHub Pages aktualisieren
 1. Alle Dateien aus diesem Ordner entpacken.

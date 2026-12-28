@@ -9,7 +9,7 @@
 
 "use strict";
 
-const CACHE_NAME = "pimmldigg-runtime-v22";
+const CACHE_NAME = "pimmldigg-runtime-v23";
 
 const APP_SHELL = [
   "./",
@@ -48,6 +48,14 @@ const APP_SHELL = [
   "./favicon.svg"
 ];
 
+// Hochauflösende Weltbilder: werden bei der Installation optional in den Offline-Cache übernommen.
+const REMOTE_ART_ASSETS = [
+  "https://images.unsplash.com/photo-1744051391729-a7781c218363?auto=format&fit=crop&crop=entropy&w=1000&h=1760&q=84&fm=webp",
+  "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&crop=entropy&w=1000&h=1760&q=84&fm=webp",
+  "https://images.unsplash.com/photo-1781453641585-a7c854ce66e9?auto=format&fit=crop&crop=entropy&w=1000&h=1760&q=84&fm=webp",
+  "https://images.unsplash.com/photo-1755928683108-6ef780a17382?auto=format&fit=crop&crop=entropy&w=1000&h=1760&q=84&fm=webp"
+];
+
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
@@ -62,6 +70,17 @@ self.addEventListener("install", (event) => {
       }
 
       await cache.put(url.href, response);
+    }));
+
+    // Externe Kunst-Assets separat laden: ein CDN-Ausfall darf die Installation nicht blockieren.
+    await Promise.all(REMOTE_ART_ASSETS.map(async (assetUrl) => {
+      try {
+        const response = await fetch(assetUrl, { cache: "reload", mode: "cors" });
+        if (!response.ok || response.type === "opaque") throw new Error(`HTTP ${response.status}`);
+        await cache.put(assetUrl, response);
+      } catch (error) {
+        console.warn("Biggy Diggy: Hintergrundbild konnte nicht vorab gecacht werden.", assetUrl, error);
+      }
     }));
 
     // Bei Updates wartet die neue Version auf die bewusste Freigabe im Update-Banner.
@@ -96,11 +115,10 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
-  // Externe Seiten und Requests außerhalb des GitHub-Pages-Projektordners nicht anfassen.
-  if (url.origin !== self.location.origin ||
-      !url.href.startsWith(self.registration.scope)) {
-    return;
-  }
+  // Nur App-Dateien und die explizit freigegebenen Bild-CDN-Assets verwalten.
+  const localAppRequest = url.origin === self.location.origin && url.href.startsWith(self.registration.scope);
+  const approvedRemoteArt = REMOTE_ART_ASSETS.includes(request.url);
+  if (!localAppRequest && !approvedRemoteArt) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);

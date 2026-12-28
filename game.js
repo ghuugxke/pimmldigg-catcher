@@ -9,10 +9,28 @@ const chocolateSprite=new Image();chocolateSprite.src="chocolate-bar-sprite.png"
 const pierogiSprite=new Image();pierogiSprite.src="pierogi-token.png";
 const boberSprite=new Image();boberSprite.src="bober-token.png";
 const worldBackdropFiles=[
- "world-1-neon-remaster.svg","world-2-space-remaster.svg","world-3-choco-jungle-remaster.svg",
- "world-4-palm-beach.webp","world-5-pierogi.webp","world-6-bober.webp"
+ "https://images.unsplash.com/photo-1744051391729-a7781c218363?auto=format&fit=crop&crop=entropy&w=1000&h=1760&q=84&fm=webp","https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&crop=entropy&w=1000&h=1760&q=84&fm=webp","https://images.unsplash.com/photo-1781453641585-a7c854ce66e9?auto=format&fit=crop&crop=entropy&w=1000&h=1760&q=84&fm=webp",
+ "https://images.unsplash.com/photo-1755928683108-6ef780a17382?auto=format&fit=crop&crop=entropy&w=1000&h=1760&q=84&fm=webp","world-5-pierogi.webp","world-6-bober.webp"
 ];
-const worldBackdrops=worldBackdropFiles.map(src=>{const img=new Image();img.src=src;return img});
+const worldBackdropFallbacks=[
+ "world-1-neon-remaster.svg","world-2-space-remaster.svg","world-3-choco-jungle-remaster.svg",
+ "world-4-palm-beach.webp",null,null
+];
+const worldBackdrops=worldBackdropFiles.map((src,index)=>{
+ const img=new Image();
+ if(src.startsWith("https://images.unsplash.com/")){
+   // Cross-origin anonymous loading keeps the canvas export-safe.
+   img.crossOrigin="anonymous";
+   img.addEventListener("error",()=>{
+     const fallback=worldBackdropFallbacks[index];
+     if(!fallback)return;
+     img.crossOrigin=null;
+     img.src=fallback;
+   },{once:true});
+ }
+ img.src=src;
+ return img;
+});
 const worlds=[
  {name:"Neon-Nacht",short:"NEON-NACHT",bg:["#09051f","#191044","#351045"],platform:["#eec1ff","#7036b5"],object:"pimmel",sky:"night"},
  {name:"Nyan-Galaxie",short:"NYAN-GALAXIE",bg:["#080b28","#18144d","#35135c"],platform:["#b8c5ff","#564bc6"],object:"star",sky:"galaxy"},
