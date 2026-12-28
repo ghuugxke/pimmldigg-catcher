@@ -31,6 +31,14 @@ const worldBackdrops=worldBackdropFiles.map((src,index)=>{
  img.src=src;
  return img;
 });
+document.querySelectorAll(".world-art img[data-fallback]").forEach((image)=>{
+ image.addEventListener("error",()=>{
+   const fallback=image.dataset.fallback;
+   if(!fallback)return;
+   image.removeAttribute("data-fallback");
+   image.src=fallback;
+ },{once:true});
+});
 const worlds=[
  {name:"Neon-Nacht",short:"NEON-NACHT",bg:["#09051f","#191044","#351045"],platform:["#eec1ff","#7036b5"],object:"pimmel",sky:"night"},
  {name:"Nyan-Galaxie",short:"NYAN-GALAXIE",bg:["#080b28","#18144d","#35135c"],platform:["#b8c5ff","#564bc6"],object:"star",sky:"galaxy"},
@@ -457,7 +465,7 @@ function drawNightSky(t){
    ctx.bezierCurveTo(285+shift,65+band*18,340-shift,210+band*15,445,100+band*15);
    ctx.lineTo(445,330+band*22);ctx.lineTo(-20,390+band*18);ctx.closePath();ctx.fill();
  }
- // The single moon is part of world-1-neon-remaster.svg; no second moon is drawn here.
+ // Keep this overlay moon-free; the night artwork supplies the main skyline and lighting.
  // A few restrained shooting stars add life without cluttering the play field.
  for(let i=0;i<3;i++){
    const phase=(t*.055+i*173)%520;

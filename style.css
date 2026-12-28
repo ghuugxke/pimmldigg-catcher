@@ -1317,3 +1317,25 @@ body{
 .app.is-menu #homeLayer .home-version{
  color:#b9e8e7!important;
 }
+
+
+/* Die Auswahlseite nutzt dieselbe klare Wortmarke wie der Titelbildschirm. */
+.app.is-menu #startLayer .world-logo{
+ font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+ font-style:normal!important;
+ font-weight:950!important;
+ letter-spacing:-.055em!important;
+ text-shadow:0 2px 6px rgba(0,0,0,.45)!important;
+}
+.app.is-menu #startLayer .world-logo .logo-biggy{
+ background:linear-gradient(180deg,#fff 0%,#d9fbff 48%,#63d7e5 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;-webkit-text-stroke:0 transparent!important;
+ filter:drop-shadow(0 2px 3px rgba(2,20,36,.82))!important;
+}
+.app.is-menu #startLayer .world-logo .logo-diggy{
+ background:linear-gradient(105deg,#ff829e 0%,#ffb75d 52%,#ffe39a 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;-webkit-text-stroke:0 transparent!important;
+ filter:drop-shadow(0 2px 3px rgba(2,20,36,.82))!important;
+}
