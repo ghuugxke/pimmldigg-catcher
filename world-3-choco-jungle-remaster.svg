@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1580" viewBox="0 0 900 1580">
+<defs>
+ <linearGradient id="forest" x2="0" y2="1"><stop stop-color="#092b2a"/><stop offset=".42" stop-color="#145548"/><stop offset="1" stop-color="#082d2a"/></linearGradient>
+ <linearGradient id="sunbeam"><stop stop-color="#ffe8a0" stop-opacity=".0"/><stop offset=".5" stop-color="#ffe9a7" stop-opacity=".52"/><stop offset="1" stop-color="#fff6c2" stop-opacity="0"/></linearGradient>
+ <linearGradient id="choc" x2="0" y2="1"><stop stop-color="#9b5935"/><stop offset=".45" stop-color="#5a291c"/><stop offset="1" stop-color="#241317"/></linearGradient>
+ <linearGradient id="rock" x2="0" y2="1"><stop stop-color="#79503a"/><stop offset=".5" stop-color="#34251f"/><stop offset="1" stop-color="#1b191d"/></linearGradient>
+ <linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#8be56f"/><stop offset=".5" stop-color="#267b47"/><stop offset="1" stop-color="#0b3e31"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+</defs>
+<rect width="900" height="1580" fill="url(#forest)"/>
+<circle cx="650" cy="180" r="100" fill="#ffe5a0" opacity=".35" filter="url(#blur)"/>
+<path d="M470 0L610 0 430 720 300 720Z" fill="url(#sunbeam)" opacity=".5"/>
+<path d="M690 0L800 0 530 780 440 780Z" fill="url(#sunbeam)" opacity=".28"/>
+<g fill="#081f22" opacity=".8">
+ <path d="M0 0H120L210 1050H0Z"/><path d="M790 0H900V1030H715Z"/>
+ <path d="M120 0H185L270 850H210Z"/><path d="M720 0H790L660 820H610Z"/>
+</g>
+<g fill="#1d5e43" stroke="#4b9b58" stroke-width="8">
+ <path d="M0 170Q40 30 180 65Q165 195 0 240Z"/><path d="M0 360Q88 220 230 280Q160 415 0 430Z"/>
+ <path d="M900 110Q800 0 690 75Q740 220 900 240Z"/><path d="M900 340Q790 225 650 290Q735 420 900 430Z"/>
+ <path d="M110 660Q160 500 320 550Q275 720 110 750Z"/><path d="M780 700Q725 535 585 585Q650 760 780 785Z"/>
+</g>
+<g stroke="#9be17c" stroke-width="5" fill="none" opacity=".7">
+ <path d="M0 170Q80 160 170 75M0 360Q110 335 225 290M900 110Q800 125 695 80M900 340Q790 335 660 300"/>
+</g>
+<g fill="#0c382f">
+ <path d="M20 880Q-30 700 105 585Q195 750 150 1000Z"/><path d="M160 900Q90 720 220 600Q315 760 270 1010Z"/>
+ <path d="M780 920Q900 700 770 570Q670 760 720 1010Z"/><path d="M900 890Q860 710 700 620Q660 820 755 1010Z"/>
+</g>
+<path d="M0 910Q185 815 340 915T660 900T900 890V1580H0Z" fill="#0c312b"/>
+<path d="M210 620Q360 570 530 635Q660 700 720 820L760 1040Q600 1120 420 1040Q240 980 120 1030Z" fill="url(#rock)" stroke="#895b3e" stroke-width="18"/>
+<path d="M300 625Q450 580 580 640Q660 705 650 850Q610 900 560 852Q520 920 480 858Q420 910 380 850Q325 915 290 830Z" fill="url(#choc)"/>
+<path d="M365 670Q390 750 375 890Q365 980 420 1070Q455 1140 455 1260" fill="none" stroke="#a46a42" stroke-width="58" stroke-linecap="round"/>
+<path d="M525 670Q545 750 535 880Q525 980 565 1085Q600 1170 600 1290" fill="none" stroke="#75402a" stroke-width="45" stroke-linecap="round"/>
+<path d="M350 680Q400 740 400 850M535 680Q570 760 565 865" fill="none" stroke="#d99a58" stroke-width="9" opacity=".55"/>
+<path d="M0 1240Q145 1160 280 1245T560 1235T900 1205V1580H0Z" fill="#0a332b"/>
+<path d="M0 1320Q140 1260 290 1320T600 1310T900 1285V1580H0Z" fill="#1c4639"/>
+<path d="M0 1405Q200 1335 400 1400T900 1380V1580H0Z" fill="#0a2928"/>
+<path d="M0 1470Q220 1410 420 1475T900 1445" fill="none" stroke="#b9784a" stroke-width="16" opacity=".38"/>
+<g fill="#a45b31" stroke="#5d2d1f" stroke-width="8">
+ <ellipse cx="160" cy="1120" rx="48" ry="78" transform="rotate(-25 160 1120)"/><ellipse cx="735" cy="1180" rx="47" ry="76" transform="rotate(22 735 1180)"/>
+ <ellipse cx="105" cy="520" rx="36" ry="62" transform="rotate(-18 105 520)"/><ellipse cx="810" cy="535" rx="37" ry="64" transform="rotate(19 810 535)"/>
+</g>
+<g fill="#f3c080" opacity=".55"><path d="M160 1060v110M735 1120v110M105 470v90M810 490v95"/></g>
+<g fill="url(#leaf)" stroke="#7bd46d" stroke-width="7">
+ <path d="M0 1260Q40 1070 190 1085Q170 1245 0 1330Z"/><path d="M900 1300Q835 1070 700 1095Q740 1265 900 1360Z"/>
+ <path d="M55 1510Q80 1330 245 1350Q225 1490 55 1565Z"/><path d="M845 1500Q800 1330 650 1340Q680 1500 845 1560Z"/>
+</g>
+<g fill="none" stroke="#c6ec83" stroke-width="5" opacity=".68"><path d="M0 1260Q90 1200 190 1085M900 1300Q810 1200 700 1095M55 1510Q145 1445 245 1350M845 1500Q760 1435 650 1340"/></g>
+<g fill="#f9d27f" opacity=".72"><circle cx="310" cy="285" r="3"/><circle cx="480" cy="430" r="3"/><circle cx="700" cy="520" r="3"/><circle cx="210" cy="780" r="3"/><circle cx="610" cy="1070" r="3"/></g>
+</svg>

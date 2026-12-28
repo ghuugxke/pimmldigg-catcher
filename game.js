@@ -9,7 +9,7 @@ const chocolateSprite=new Image();chocolateSprite.src="chocolate-bar-sprite.png"
 const pierogiSprite=new Image();pierogiSprite.src="pierogi-token.png";
 const boberSprite=new Image();boberSprite.src="bober-token.png";
 const worldBackdropFiles=[
- "world-1-neon.webp","world-2-space.webp","world-3-choco-jungle.webp",
+ "world-1-neon-remaster.svg","world-2-space-remaster.svg","world-3-choco-jungle-remaster.svg",
  "world-4-palm-beach.webp","world-5-pierogi.webp","world-6-bober.webp"
 ];
 const worldBackdrops=worldBackdropFiles.map(src=>{const img=new Image();img.src=src;return img});
@@ -115,7 +115,7 @@ let soundOn=readSound(),audio=null,musicVolume=readVolume(MUSIC_VOL_KEY,20),effe
 let tiltSensitivity=readSensitivity(),overlayReturnState="title";
 const multiplayer={peer:null,conn:null,role:null,code:"",connected:false,inRoom:false,avatar:"hero",name:"",remote:null,remoteSnapshots:[],lastSend:0,sequence:0,lastRemoteSequence:-1,roundSeed:0,roundId:0,roundStarted:false,roundOverLocal:false,roundOverRemote:false,roomExpiryTimer:null,joinExpiryTimer:null,roomCreatedAt:0,finishTransitionTimer:null};
 let mapRng=0;
-ui.best.textContent=best;
+ui.best.textContent=Number(worldBests[worldIndex])||0;
 function readBest(){try{return +(localStorage.getItem(BEST_KEY)||0)}catch(_){return 0}}
 function saveBest(){try{localStorage.setItem(BEST_KEY,String(best))}catch(_){}}
 function readWorldBests(){
@@ -155,7 +155,7 @@ function screen(which){
  const utilityFromMenu=(which==="settings"||which==="help"||which==="multi")&&(overlayReturnState==="title"||overlayReturnState==="ready");
  document.querySelector(".app").classList.toggle("is-menu",which==="title"||which==="ready"||utilityFromMenu);
 }
-function updateHud(){ui.score.textContent=score;ui.tokens.textContent=tokens;ui.best.textContent=best}
+function updateHud(){ui.score.textContent=score;ui.tokens.textContent=tokens;const worldBest=Number(worldBests[worldIndex])||0;ui.best.textContent=worldBest>0?worldBest.toLocaleString(language==="de"?"de-DE":"en-US"):"–";}
 function updateWorldLabel(){ui.worldLabel.textContent=`${language==="de"?"Welt":"World"} ${worldIndex+1} · ${tr("worlds")[worldIndex]}` }
 function selectWorld(index){worldIndex=clamp(index,0,worlds.length-1);document.querySelectorAll(".world-card").forEach(card=>{let chosen=+card.dataset.world===worldIndex;card.classList.toggle("selected",chosen);card.setAttribute("aria-pressed",String(chosen))});updateWorldLabel();updateWorldBestCards();render(0)}
 function prepareAudioSession(){
