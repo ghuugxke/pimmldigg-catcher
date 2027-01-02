@@ -34,6 +34,7 @@
   </section>
 </div>
 <main class="app">
+  <div class="skyline" aria-hidden="true"></div>
   <header class="topbar">
     <div class="brand">
       <p class="eyebrow">NEON NIGHT ARCADE</p>
@@ -44,7 +45,7 @@
       <button id="helpBtn" class="top-button utility" type="button" aria-label="Hilfe und FAQ" title="Hilfe und FAQ">?</button>
       <button id="settingsBtn" class="top-button utility" type="button" aria-label="Einstellungen" title="Einstellungen">⚙</button>
       <button id="soundBtn" class="top-button sound-on" type="button" aria-label="Ton ausschalten" title="Ton ein/aus">♪ <span>Ton an</span></button>
-      <button id="pauseBtn" class="top-button pause" type="button" aria-label="Spiel pausieren" disabled>Ⅱ</button>
+      <button id="pauseBtn" class="top-button pause" type="button" aria-label="Spiel pausieren" disabled>❚❚</button>
     </div>
   </header>
 
@@ -61,73 +62,59 @@
     <div id="onlineOpponentNotice" class="online-opponent-notice hidden" role="status">Dein Mitspieler ist ausgeschieden. Beende deine Runde!</div>
 
     <div id="homeLayer" class="layer">
-      <div class="panel home-panel">
-        <p class="kicker" id="homeKicker">NEON NIGHT ARCADE PRESENTS</p>
-        <div class="home-logo"><span class="logo-biggy">Biggy</span> <span class="logo-diggy">Diggy</span><i class="logo-crown" aria-hidden="true">♛</i></div>
-        <p class="home-subtitle" id="homeSubtitle">Sechs Welten. Eine Mission. Möglichst elegant abstürzen.</p>
-        <div class="home-scene" aria-hidden="true">
-          <div class="home-orbit orbit-one"></div>
-          <div class="home-orbit orbit-two"></div>
-          <div class="home-planet planet-one"></div>
-          <div class="home-planet planet-two"></div>
-          <div class="home-star star-one">✦</div><div class="home-star star-two">✧</div><div class="home-star star-three">✦</div>
-          <div class="home-space-streak streak-one"></div>
-          <div class="home-space-streak streak-two"></div>
-          <div class="home-character-platform"></div>
-<img class="home-hero" src="pimmldigg-full-body.png" alt="">
+      <div class="launch">
+        <img class="arcade-logo" src="arcade.svg" alt="Biggy Diggy">
+        <div class="stage" aria-hidden="true">
+          <div class="halo"></div>
+          <img src="pimmldigg-full-body.png" alt="">
         </div>
-        <button id="mainStartBtn" class="primary home-primary" type="button">SPIEL STARTEN <span>↗</span></button>
-        <button id="homeMultiBtn" class="secondary home-multi" type="button">⚡ ONLINE MIT JEMANDEM SPIELEN</button>
-        <div class="home-actions">
-          <button id="homeSettingsBtn" class="secondary home-secondary" type="button">⚙ EINSTELLUNGEN</button>
-          <button id="homeHelpBtn" class="secondary home-secondary" type="button">? SPIELREGELN</button>
+        <button id="mainStartBtn" class="launch-btn">SPIEL STARTEN</button>
+        <button id="homeMultiBtn" class="duo-btn">ONLINE-DUELL</button>
+        <div class="shortcuts">
+          <button id="homeSettingsBtn">EINSTELLUNGEN</button>
+          <button id="homeHelpBtn">SPIELREGELN</button>
         </div>
-        <p class="tagline" id="homeTagline">„Springen ist Pflicht. Würde ist optional.“</p>
-        <p class="home-version">Version 2.2.0 · © 2026 Biggy Diggy</p>
+        <small>V2.3.0 · © 2027 BIGGY DIGGY</small>
       </div>
     </div>
 
     <div id="startLayer" class="layer hidden">
-      <div class="panel menu-panel">
-        <p class="kicker" id="menuKicker">WÄHLE DEINEN SPIELPLATZ</p>
-        <h2 class="world-logo"><span class="logo-biggy">Biggy</span> <span class="logo-diggy">Diggy</span></h2>
-        <p class="menu-subtitle" id="menuSubtitle">Sechs Welten. Wo geht dein nächster Sprung hin?</p>
-        <div class="world-grid" role="group" aria-label="Weltenauswahl">
-          <button class="world-card selected" data-world="0" type="button" aria-pressed="true">
-            <span class="world-art"><img src="https://images.unsplash.com/photo-1744051391729-a7781c218363?auto=format&fit=crop&crop=entropy&w=1000&h=1760&q=84&fm=webp" data-fallback="world-1-neon-thumb.webp" alt=""></span>
-            <span class="world-copy"><strong data-world-title>Welt 1</strong><small data-world-name>Neon-Nacht</small></span>
-            <span class="world-best"><small data-best-label>Bestwert</small><strong data-best-value>–</strong><i>✓</i></span>
+      <div class="picker">
+        <h2 id="menuKicker">WELT AUSWÄHLEN</h2>
+        <div class="destinations">
+          <button class="destination" data-world="0" aria-pressed="false">
+            <img src="scene-0.webp" alt="">
+            <strong data-world-title></strong><b data-world-name></b>
+            <span><small data-best-label></small> <em data-best-value></em></span>
           </button>
-          <button class="world-card" data-world="1" type="button" aria-pressed="false">
-            <span class="world-art"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&crop=entropy&w=1000&h=1760&q=84&fm=webp" data-fallback="world-2-space-thumb.webp" alt=""></span>
-            <span class="world-copy"><strong data-world-title>Welt 2</strong><small data-world-name>Nyan-Galaxie</small></span>
-            <span class="world-best"><small data-best-label>Bestwert</small><strong data-best-value>–</strong><i>✓</i></span>
+          <button class="destination" data-world="1" aria-pressed="false">
+            <img src="scene-1.webp" alt="">
+            <strong data-world-title></strong><b data-world-name></b>
+            <span><small data-best-label></small> <em data-best-value></em></span>
           </button>
-          <button class="world-card" data-world="2" type="button" aria-pressed="false">
-            <span class="world-art"><img src="https://images.unsplash.com/photo-1781453641585-a7c854ce66e9?auto=format&fit=crop&crop=entropy&w=1000&h=1760&q=84&fm=webp" data-fallback="world-3-choco-jungle-thumb.webp" alt=""></span>
-            <span class="world-copy"><strong data-world-title>Welt 3</strong><small data-world-name>Schoko-Dschungel</small></span>
-            <span class="world-best"><small data-best-label>Bestwert</small><strong data-best-value>–</strong><i>✓</i></span>
+          <button class="destination" data-world="2" aria-pressed="false">
+            <img src="scene-2.webp" alt="">
+            <strong data-world-title></strong><b data-world-name></b>
+            <span><small data-best-label></small> <em data-best-value></em></span>
           </button>
-          <button class="world-card" data-world="3" type="button" aria-pressed="false">
-            <span class="world-art"><img src="https://images.unsplash.com/photo-1755928683108-6ef780a17382?auto=format&fit=crop&crop=entropy&w=1000&h=1760&q=84&fm=webp" data-fallback="world-4-palm-beach-thumb.webp" alt=""></span>
-            <span class="world-copy"><strong data-world-title>Welt 4</strong><small data-world-name>Palmenstrand</small></span>
-            <span class="world-best"><small data-best-label>Bestwert</small><strong data-best-value>–</strong><i>✓</i></span>
+          <button class="destination" data-world="3" aria-pressed="false">
+            <img src="scene-3.webp" alt="">
+            <strong data-world-title></strong><b data-world-name></b>
+            <span><small data-best-label></small> <em data-best-value></em></span>
           </button>
-          <button class="world-card" data-world="4" type="button" aria-pressed="false">
-            <span class="world-art"><img src="world-5-pierogi-thumb.webp" alt=""></span>
-            <span class="world-copy"><strong data-world-title>Welt 5</strong><small data-world-name>Pierogi-Paradies</small></span>
-            <span class="world-best"><small data-best-label>Bestwert</small><strong data-best-value>–</strong><i>✓</i></span>
+          <button class="destination" data-world="4" aria-pressed="false">
+            <img src="scene-4.webp" alt="">
+            <strong data-world-title></strong><b data-world-name></b>
+            <span><small data-best-label></small> <em data-best-value></em></span>
           </button>
-          <button class="world-card" data-world="5" type="button" aria-pressed="false">
-            <span class="world-art"><img src="world-6-bober-thumb.webp" alt=""></span>
-            <span class="world-copy"><strong data-world-title>Welt 6</strong><small data-world-name>Bober-Land</small></span>
-            <span class="world-best"><small data-best-label>Bestwert</small><strong data-best-value>–</strong><i>✓</i></span>
+          <button class="destination" data-world="5" aria-pressed="false">
+            <img src="scene-5.webp" alt="">
+            <strong data-world-title></strong><b data-world-name></b>
+            <span><small data-best-label></small> <em data-best-value></em></span>
           </button>
         </div>
-        <button id="startBtn" class="primary" type="button">WELT STARTEN <span>↗</span></button>
-        <button id="worldBackBtn" class="secondary world-back" type="button">ZURÜCK ZUM STARTBILDSCHIRM</button>
-        <p class="menu-tip" id="menuTip">Links/rechts unten · Neigung optional · Ton oben ♪</p>
-        <p class="tagline" id="tagline">„Springen ist Pflicht. Würde ist optional.“</p>
+        <button id="startBtn" class="launch-btn">WELT STARTEN</button>
+        <button id="worldBackBtn">ZURÜCK</button>
       </div>
     </div>
 

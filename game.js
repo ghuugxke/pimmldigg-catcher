@@ -8,37 +8,17 @@ const nyanSprite=new Image();nyanSprite.src="nyan-cat-sprite.png";
 const chocolateSprite=new Image();chocolateSprite.src="chocolate-bar-sprite.png";
 const pierogiSprite=new Image();pierogiSprite.src="pierogi-token.png";
 const boberSprite=new Image();boberSprite.src="bober-token.png";
-const worldBackdropFiles=[
- "https://images.unsplash.com/photo-1744051391729-a7781c218363?auto=format&fit=crop&crop=entropy&w=1000&h=1760&q=84&fm=webp","https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&crop=entropy&w=1000&h=1760&q=84&fm=webp","https://images.unsplash.com/photo-1781453641585-a7c854ce66e9?auto=format&fit=crop&crop=entropy&w=1000&h=1760&q=84&fm=webp",
- "https://images.unsplash.com/photo-1755928683108-6ef780a17382?auto=format&fit=crop&crop=entropy&w=1000&h=1760&q=84&fm=webp","world-5-pierogi.webp","world-6-bober.webp"
-];
-const worldBackdropFallbacks=[
- "world-1-neon-remaster.svg","world-2-space-remaster.svg","world-3-choco-jungle-remaster.svg",
- "world-4-palm-beach.webp",null,null
-];
-const worldBackdrops=worldBackdropFiles.map((src,index)=>{
- const img=new Image();
- if(src.startsWith("https://images.unsplash.com/")){
-   // Cross-origin anonymous loading keeps the canvas export-safe.
-   img.crossOrigin="anonymous";
-   img.addEventListener("error",()=>{
-     const fallback=worldBackdropFallbacks[index];
-     if(!fallback)return;
-     img.crossOrigin=null;
-     img.src=fallback;
-   },{once:true});
- }
- img.src=src;
- return img;
+const worldBackdrops=Array.from({length:6},(_,index)=>{
+ const image=new Image();
+ image.src='scene-'+index+'.webp';
+ return image;
 });
-document.querySelectorAll(".world-art img[data-fallback]").forEach((image)=>{
- image.addEventListener("error",()=>{
-   const fallback=image.dataset.fallback;
-   if(!fallback)return;
-   image.removeAttribute("data-fallback");
-   image.src=fallback;
- },{once:true});
-});
+const skyline=document.querySelector(".skyline");
+for(let i=0;i<24;i++){
+ const petal=document.createElement("i");
+ petal.style.cssText="left:"+(i*37%105)+"%;animation-delay:-"+(i*5.7)+"s;animation-duration:"+(6+i%7)+"s";
+ skyline.appendChild(petal);
+}
 const worlds=[
  {name:"Neon-Nacht",short:"NEON-NACHT",bg:["#09051f","#191044","#351045"],platform:["#eec1ff","#7036b5"],object:"pimmel",sky:"night"},
  {name:"Nyan-Galaxie",short:"NYAN-GALAXIE",bg:["#080b28","#18144d","#35135c"],platform:["#b8c5ff","#564bc6"],object:"star",sky:"galaxy"},
@@ -51,7 +31,7 @@ const worlds=[
 const TEXT={
 de:{
  worlds:["Neon-Nacht","Nyan-Galaxie","Schoko-Dschungel","Palmenstrand","Pierogi-Paradies","Bober-Land"],score:"Punkte",collections:"Sammlungen",best:"Bestwert",
- homeKicker:"NEON NIGHT ARCADE PRÄSENTIERT",homeSubtitle:"Sechs Welten. Eine Mission. Möglichst elegant abstürzen.",menuSubtitle:"Sechs Welten. Wo geht dein nächster Sprung hin?",mainStart:"SPIEL STARTEN",mainSettings:"EINSTELLUNGEN",mainHelp:"SPIELREGELN",mainMulti:"⚡ ONLINE MIT JEMANDEM SPIELEN",multiKicker:"ZWEI FIGUREN, EIN CHAOS",multiTitle:"Online-Multiplayer",multiLead:"Erstellt einen Raum oder tretet mit einem Code bei.",multiNameLabel:"Dein Spielername",multiAvatarLabel:"Deine Figur (nur im Online-Spiel)",avatarHero:"Biggy",avatarGuest:"Sandy",multiWorldLabel:"Spielwelt (Host entscheidet)",multiHost:"RAUM ERSTELLEN",multiJoin:"BEITRETEN",multiCodePlaceholder:"BEITRITTS-CODE",multiCodeLabel:"DEIN BEITRITTS-CODE",multiCopy:"KOPIEREN",multiStart:"SPIEL STARTEN",multiLeave:"RAUM VERLASSEN",multiFineprint:"2 Spieler · direkte Verbindung · keine Kamera oder Mikrofon nötig",multiStatusDefault:"Für Online-Spiel ist eine Internetverbindung nötig.",multiLoading:"Verbindung wird aufgebaut …",multiWaiting:"Raum erstellt. Warte auf deinen Mitspieler …",multiConnected:"Mitspieler verbunden. Ihr könnt starten!",multiGuestWaiting:"Verbunden! Der Host startet gleich …",multiHostConnected:"Du bist mit dem Host verbunden.",multiCopied:"Code kopiert!",multiNoPeer:"Online-Verbindung konnte nicht geladen werden. Internet prüfen.",multiBadCode:"Bitte den vollständigen Beitrittscode eingeben.",multiPeerMissing:"Raum nicht gefunden oder bereits geschlossen.",multiPeerError:"Verbindung fehlgeschlagen. Prüft eure Internetverbindung und den Code.",multiOnlyTwo:"Dieser Raum ist bereits voll.",multiLeft:"Du hast den Raum verlassen.",multiOpponent:"Mitspieler",multiHostOnly:"Nur der Host kann das Spiel starten.",multiNetworkLost:"Verbindung zum Mitspieler verloren.",multiCodeCollision:"Der Code ist bereits vergeben. Erstelle bitte einen neuen Raum.",multiHostHeading:"Raum erstellen",multiHostHint:"Du bist der Host und teilst deinen Code.",multiJoinHeading:"Mit Code beitreten",multiJoinHint:"Gib den Code ein, den du bekommen hast.",multiGuestCaption:"MIT DEM HOST VERBUNDEN",multiGuestLeave:"RAUM VERLASSEN",multiRoomValid:"Dein Raum ist jetzt 2 Minuten lang zum Beitreten offen.",multiRoomExpired:"Die 2 Minuten sind abgelaufen. Erstelle einen neuen Raum.",multiJoinExpired:"Der Beitrittsversuch ist nach 2 Minuten abgelaufen. Prüfe den Code und versuche es erneut.",multiWaitOther:"Du bist ausgeschieden. Warte, bis dein Mitspieler die Runde beendet.",multiBothDone:"Beide Spieler sind fertig. Der Host kann jetzt eine neue Runde starten.",multiOpponentFinished:"Dein Mitspieler ist ausgeschieden. Beende deine Runde, dann könnt ihr neu starten.",multiGuestReady:"Du bist in der Lobby. Warte auf die nächste Runde vom Host.",multiStartNeedBoth:"Eine neue Runde startet, sobald beide Spieler fertig sind.",multiRoundFinished:"Deine Runde ist beendet. Endstand: ",onlineFinishKicker:"RUNDE BEENDET",onlineFinishTitle:"Du bist ausgeschieden!",onlineFinishHint:"Du kommst jetzt zurück in eure gemeinsame Online-Lobby.",onlineFinishScoreLabel:"Deine Punkte:",multiWaitOther:"Du bist ausgeschieden. Warte auf deinen Mitspieler …",homeTagline:"„Springen ist Pflicht. Würde ist optional.“",worldBack:"ZURÜCK ZUM STARTBILDSCHIRM",menuKicker:"WELT AUSWÄHLEN",start:"WELT STARTEN",menuTip:"Links/rechts unten · Neigung optional · Ton oben ♪",tagline:"„Springen ist Pflicht. Würde ist optional.“",
+ homeKicker:"NEON NIGHT ARCADE PRÄSENTIERT",homeSubtitle:"Sechs Welten. Eine Mission. Möglichst elegant abstürzen.",menuSubtitle:"Sechs Welten. Wo geht dein nächster Sprung hin?",mainStart:"SPIEL STARTEN",mainSettings:"EINSTELLUNGEN",mainHelp:"SPIELREGELN",mainMulti:"ONLINE-DUELL",multiKicker:"ZWEI FIGUREN, EIN CHAOS",multiTitle:"Online-Multiplayer",multiLead:"Erstellt einen Raum oder tretet mit einem Code bei.",multiNameLabel:"Dein Spielername",multiAvatarLabel:"Deine Figur (nur im Online-Spiel)",avatarHero:"Biggy",avatarGuest:"Sandy",multiWorldLabel:"Spielwelt (Host entscheidet)",multiHost:"RAUM ERSTELLEN",multiJoin:"BEITRETEN",multiCodePlaceholder:"BEITRITTS-CODE",multiCodeLabel:"DEIN BEITRITTS-CODE",multiCopy:"KOPIEREN",multiStart:"SPIEL STARTEN",multiLeave:"RAUM VERLASSEN",multiFineprint:"2 Spieler · direkte Verbindung · keine Kamera oder Mikrofon nötig",multiStatusDefault:"Für Online-Spiel ist eine Internetverbindung nötig.",multiLoading:"Verbindung wird aufgebaut …",multiWaiting:"Raum erstellt. Warte auf deinen Mitspieler …",multiConnected:"Mitspieler verbunden. Ihr könnt starten!",multiGuestWaiting:"Verbunden! Der Host startet gleich …",multiHostConnected:"Du bist mit dem Host verbunden.",multiCopied:"Code kopiert!",multiNoPeer:"Online-Verbindung konnte nicht geladen werden. Internet prüfen.",multiBadCode:"Bitte den vollständigen Beitrittscode eingeben.",multiPeerMissing:"Raum nicht gefunden oder bereits geschlossen.",multiPeerError:"Verbindung fehlgeschlagen. Prüft eure Internetverbindung und den Code.",multiOnlyTwo:"Dieser Raum ist bereits voll.",multiLeft:"Du hast den Raum verlassen.",multiOpponent:"Mitspieler",multiHostOnly:"Nur der Host kann das Spiel starten.",multiNetworkLost:"Verbindung zum Mitspieler verloren.",multiCodeCollision:"Der Code ist bereits vergeben. Erstelle bitte einen neuen Raum.",multiHostHeading:"Raum erstellen",multiHostHint:"Du bist der Host und teilst deinen Code.",multiJoinHeading:"Mit Code beitreten",multiJoinHint:"Gib den Code ein, den du bekommen hast.",multiGuestCaption:"MIT DEM HOST VERBUNDEN",multiGuestLeave:"RAUM VERLASSEN",multiRoomValid:"Dein Raum ist jetzt 2 Minuten lang zum Beitreten offen.",multiRoomExpired:"Die 2 Minuten sind abgelaufen. Erstelle einen neuen Raum.",multiJoinExpired:"Der Beitrittsversuch ist nach 2 Minuten abgelaufen. Prüfe den Code und versuche es erneut.",multiWaitOther:"Du bist ausgeschieden. Warte, bis dein Mitspieler die Runde beendet.",multiBothDone:"Beide Spieler sind fertig. Der Host kann jetzt eine neue Runde starten.",multiOpponentFinished:"Dein Mitspieler ist ausgeschieden. Beende deine Runde, dann könnt ihr neu starten.",multiGuestReady:"Du bist in der Lobby. Warte auf die nächste Runde vom Host.",multiStartNeedBoth:"Eine neue Runde startet, sobald beide Spieler fertig sind.",multiRoundFinished:"Deine Runde ist beendet. Endstand: ",onlineFinishKicker:"RUNDE BEENDET",onlineFinishTitle:"Du bist ausgeschieden!",onlineFinishHint:"Du kommst jetzt zurück in eure gemeinsame Online-Lobby.",onlineFinishScoreLabel:"Deine Punkte:",multiWaitOther:"Du bist ausgeschieden. Warte auf deinen Mitspieler …",homeTagline:"„Springen ist Pflicht. Würde ist optional.“",worldBack:"ZURÜCK",menuKicker:"WELT AUSWÄHLEN",start:"WELT STARTEN",menuTip:"Links/rechts unten · Neigung optional · Ton oben ♪",tagline:"„Springen ist Pflicht. Würde ist optional.“",
  pauseKicker:"KURZE VERSCHNAUFPAUSE",paused:"Pausiert",resume:"WEITERHÜPFEN",worldMenu:"ZUR WELTAUSWAHL",
  overKicker:"DER ABSTIEG WAR UNGEPLANT",gameOver:"Game Over",points:"Punkte",collected:"Gesammelt",retry:"NOCHMAL SPIELEN",otherWorld:"ANDERE WELT WÄHLEN",
  settingsKicker:"FEINTUNING FÜR PROFIS",settings:"Einstellungen",close:"Schließen",language:"Sprache",languageHint:"Menü und Spieltexte",sound:"Spiel-Sound",soundHint:"Musik und Effekte getrennt einstellen",musicVolumeLabel:"Musiklautstärke",musicVolumeHint:"Lautstärke der Hintergrundmusik",effectsVolumeLabel:"Effektlautstärke",effectsVolumeHint:"Sprünge, Sammelobjekte und Spielgeräusche",tiltSetting:"Neigungssteuerung",tiltSettingHint:"Bewegungssteuerung ein- oder ausschalten",tiltCalibrateLabel:"Neigung kalibrieren",tiltCalibrateHint:"Handy gerade halten und die Mitte neu setzen",tiltCalibrate:"MITTE SETZEN",tiltCalibrated:"Neigung neu zentriert",tiltCalibratePrompt:"Mitte wird gesetzt · Handy kurz ruhig halten",tiltCalibrateNeed:"Neigung erst aktivieren",
@@ -69,7 +49,7 @@ de:{
 },
 en:{
  worlds:["Neon Night","Nyan Galaxy","Choco Jungle","Palm Beach","Pierogi Paradise","Bober-Land"],score:"Score",collections:"Collected",best:"Best",
- homeKicker:"NEON NIGHT ARCADE PRESENTS",homeSubtitle:"Six worlds. One mission. Make the most stylish crash possible.",menuSubtitle:"Six worlds. Where will your next jump take you?",mainStart:"START GAME",mainSettings:"SETTINGS",mainHelp:"HOW TO PLAY",mainMulti:"⚡ PLAY ONLINE WITH SOMEONE",multiKicker:"TWO CHARACTERS, ONE CHAOS",multiTitle:"Online Multiplayer",multiLead:"Create a room or join with a code.",multiNameLabel:"Your player name",multiAvatarLabel:"Your character (online only)",avatarHero:"Biggy",avatarGuest:"Sandy",multiWorldLabel:"Game world (host decides)",multiHost:"CREATE ROOM",multiJoin:"JOIN",multiCodePlaceholder:"JOIN CODE",multiCodeLabel:"YOUR JOIN CODE",multiCopy:"COPY",multiStart:"START GAME",multiLeave:"LEAVE ROOM",multiFineprint:"2 players · direct connection · no camera or microphone needed",multiStatusDefault:"An internet connection is required for online play.",multiLoading:"Connecting …",multiWaiting:"Room created. Waiting for your player …",multiConnected:"Player connected. Ready to start!",multiGuestWaiting:"Connected! Waiting for the host to start …",multiHostConnected:"Connected to the host.",multiCopied:"Code copied!",multiNoPeer:"Could not load online connection. Check your internet.",multiBadCode:"Please enter the complete join code.",multiPeerMissing:"Room not found or already closed.",multiPeerError:"Connection failed. Check your internet and the code.",multiOnlyTwo:"This room is already full.",multiLeft:"You left the room.",multiOpponent:"Opponent",multiHostOnly:"Only the host can start the game.",multiNetworkLost:"Connection to the other player was lost.",multiCodeCollision:"That code is already taken. Please create a new room.",multiHostHeading:"Create a room",multiHostHint:"You are the host. Share your code with the other player.",multiJoinHeading:"Join with a code",multiJoinHint:"Enter the code the host sent you.",multiGuestCaption:"CONNECTED TO HOST",multiGuestLeave:"LEAVE ROOM",multiRoomValid:"Your room is open for joining for 2 minutes.",multiRoomExpired:"The 2-minute window expired. Create a new room.",multiJoinExpired:"The join attempt timed out after 2 minutes. Check the code and try again.",multiWaitOther:"You are out. Wait for the other player to finish the round.",multiBothDone:"Both players are finished. The host can start a new round now.",multiOpponentFinished:"Your opponent is out. Finish your round and then you can play again.",multiGuestReady:"You are in the lobby. Wait for the host to start the next round.",multiStartNeedBoth:"A new round can start once both players have finished.",multiRoundFinished:"Your round is over. Final score: ",onlineFinishKicker:"ROUND FINISHED",onlineFinishTitle:"You are out!",onlineFinishHint:"Taking you back to your shared online lobby now.",onlineFinishScoreLabel:"Your score:",multiWaitOther:"You are out. Waiting for the other player …",homeTagline:"“Jumping is mandatory. Dignity is optional.”",worldBack:"BACK TO TITLE SCREEN",menuKicker:"PICK YOUR PLAYGROUND",start:"START WORLD",menuTip:"Left/right below · Tilt optional · Sound above ♪",tagline:"“Jumping is mandatory. Dignity is optional.”",
+ homeKicker:"NEON NIGHT ARCADE PRESENTS",homeSubtitle:"Six worlds. One mission. Make the most stylish crash possible.",menuSubtitle:"Six worlds. Where will your next jump take you?",mainStart:"START GAME",mainSettings:"SETTINGS",mainHelp:"HOW TO PLAY",mainMulti:"PLAY ONLINE",multiKicker:"TWO CHARACTERS, ONE CHAOS",multiTitle:"Online Multiplayer",multiLead:"Create a room or join with a code.",multiNameLabel:"Your player name",multiAvatarLabel:"Your character (online only)",avatarHero:"Biggy",avatarGuest:"Sandy",multiWorldLabel:"Game world (host decides)",multiHost:"CREATE ROOM",multiJoin:"JOIN",multiCodePlaceholder:"JOIN CODE",multiCodeLabel:"YOUR JOIN CODE",multiCopy:"COPY",multiStart:"START GAME",multiLeave:"LEAVE ROOM",multiFineprint:"2 players · direct connection · no camera or microphone needed",multiStatusDefault:"An internet connection is required for online play.",multiLoading:"Connecting …",multiWaiting:"Room created. Waiting for your player …",multiConnected:"Player connected. Ready to start!",multiGuestWaiting:"Connected! Waiting for the host to start …",multiHostConnected:"Connected to the host.",multiCopied:"Code copied!",multiNoPeer:"Could not load online connection. Check your internet.",multiBadCode:"Please enter the complete join code.",multiPeerMissing:"Room not found or already closed.",multiPeerError:"Connection failed. Check your internet and the code.",multiOnlyTwo:"This room is already full.",multiLeft:"You left the room.",multiOpponent:"Opponent",multiHostOnly:"Only the host can start the game.",multiNetworkLost:"Connection to the other player was lost.",multiCodeCollision:"That code is already taken. Please create a new room.",multiHostHeading:"Create a room",multiHostHint:"You are the host. Share your code with the other player.",multiJoinHeading:"Join with a code",multiJoinHint:"Enter the code the host sent you.",multiGuestCaption:"CONNECTED TO HOST",multiGuestLeave:"LEAVE ROOM",multiRoomValid:"Your room is open for joining for 2 minutes.",multiRoomExpired:"The 2-minute window expired. Create a new room.",multiJoinExpired:"The join attempt timed out after 2 minutes. Check the code and try again.",multiWaitOther:"You are out. Wait for the other player to finish the round.",multiBothDone:"Both players are finished. The host can start a new round now.",multiOpponentFinished:"Your opponent is out. Finish your round and then you can play again.",multiGuestReady:"You are in the lobby. Wait for the host to start the next round.",multiStartNeedBoth:"A new round can start once both players have finished.",multiRoundFinished:"Your round is over. Final score: ",onlineFinishKicker:"ROUND FINISHED",onlineFinishTitle:"You are out!",onlineFinishHint:"Taking you back to your shared online lobby now.",onlineFinishScoreLabel:"Your score:",multiWaitOther:"You are out. Waiting for the other player …",homeTagline:"“Jumping is mandatory. Dignity is optional.”",worldBack:"BACK",menuKicker:"SELECT WORLD",start:"START WORLD",menuTip:"Left/right below · Tilt optional · Sound above ♪",tagline:"“Jumping is mandatory. Dignity is optional.”",
  pauseKicker:"QUICK BREATHER",paused:"Paused",resume:"KEEP BOUNCING",worldMenu:"BACK TO WORLDS",
  overKicker:"THAT LANDING WAS... UNPLANNED",gameOver:"Game Over",points:"Score",collected:"Collected",retry:"PLAY AGAIN",otherWorld:"CHOOSE ANOTHER WORLD",
  settingsKicker:"PRO-LEVEL TWEAKS",settings:"Settings",close:"Close",language:"Language",languageHint:"Menus and in-game text",sound:"Game sound",soundHint:"Adjust music and effects separately",musicVolumeLabel:"Music volume",musicVolumeHint:"Background music level",effectsVolumeLabel:"Effects volume",effectsVolumeHint:"Jumps, collectibles and game sounds",tiltSetting:"Tilt control",tiltSettingHint:"Turn motion steering on or off",tiltCalibrateLabel:"Recalibrate tilt",tiltCalibrateHint:"Hold your phone straight and set the center again",tiltCalibrate:"SET CENTER",tiltCalibrated:"Tilt re-centered",tiltCalibratePrompt:"Setting center · Hold your phone still briefly",tiltCalibrateNeed:"Enable tilt first",
@@ -106,7 +86,7 @@ function applyLanguage(){
  const footerTech=$("footerTech");if(footerTech)footerTech.textContent="HTML5 · Canvas";
  const hud=document.querySelectorAll(".hud small");
  if(hud[0])hud[0].textContent=tr("score");if(hud[1])hud[1].textContent=tr("collections");if(hud[2])hud[2].textContent=tr("best");
- document.querySelectorAll(".world-card").forEach((card,i)=>{
+ document.querySelectorAll(".destination").forEach((card,i)=>{
    const strong=card.querySelector("[data-world-title]"),small=card.querySelector("[data-world-name]");
    if(strong)strong.textContent=`${language==="de"?"Welt":"World"} ${i+1}`;
    if(small)small.textContent=tr("worlds")[i];
@@ -156,7 +136,7 @@ function saveWorldBest(index,value){
  updateWorldBestCards();
 }
 function updateWorldBestCards(){
- document.querySelectorAll(".world-card").forEach(card=>{
+ document.querySelectorAll(".destination").forEach(card=>{
    const index=Number(card.dataset.world),value=Number(worldBests[index])||0;
    const bestLabel=card.querySelector("[data-best-label]");
    const bestValue=card.querySelector("[data-best-value]");
@@ -183,7 +163,7 @@ function screen(which){
 }
 function updateHud(){ui.score.textContent=score;ui.tokens.textContent=tokens;const worldBest=Number(worldBests[worldIndex])||0;ui.best.textContent=worldBest>0?worldBest.toLocaleString(language==="de"?"de-DE":"en-US"):"–";}
 function updateWorldLabel(){ui.worldLabel.textContent=`${language==="de"?"Welt":"World"} ${worldIndex+1} · ${tr("worlds")[worldIndex]}` }
-function selectWorld(index){worldIndex=clamp(index,0,worlds.length-1);document.querySelectorAll(".world-card").forEach(card=>{let chosen=+card.dataset.world===worldIndex;card.classList.toggle("selected",chosen);card.setAttribute("aria-pressed",String(chosen))});updateWorldLabel();updateWorldBestCards();render(0)}
+function selectWorld(index){worldIndex=clamp(index,0,worlds.length-1);document.querySelector(".app").style.setProperty("--accent",["#ff83da","#9eafff","#ffc86b","#41e9ff","#ff9987","#69ffce"][worldIndex]);document.querySelectorAll(".destination").forEach(card=>{let chosen=+card.dataset.world===worldIndex;card.classList.toggle("selected",chosen);card.setAttribute("aria-pressed",String(chosen))});updateWorldLabel();updateWorldBestCards();render(0)}
 function prepareAudioSession(){
  // iOS Safari treats Web Audio as ambient audio by default, which may be
  // silenced by the hardware ring/silent switch. Playback mode is the
@@ -317,9 +297,9 @@ function reset(){
  for(let i=0;i<9;i++){let p=makePlatform(y);platforms.push(p);addPickupSometimes(p);y-=mapRand(83,104)}
  updateHud();
 }
-function start(seed=null){cancelAnimationFrame(raf);mapRng=Number.isFinite(seed)?((seed>>>0)||1):0;multiplayer.remoteSnapshots=[];multiplayer.sequence=0;multiplayer.lastRemoteSequence=-1;if(multiplayer.remote)multiplayer.remote.finished=false;reset();multiplayer.inRoom=!!(multiplayer.connected&&multiplayer.conn?.open);state="playing";screen("playing");ui.pauseBtn.disabled=false;ui.pauseBtn.textContent="Ⅱ";last=0;createAudio();playMusic(true);soundEffect("start");raf=requestAnimationFrame(loop)}
+function start(seed=null){cancelAnimationFrame(raf);mapRng=Number.isFinite(seed)?((seed>>>0)||1):0;multiplayer.remoteSnapshots=[];multiplayer.sequence=0;multiplayer.lastRemoteSequence=-1;if(multiplayer.remote)multiplayer.remote.finished=false;reset();multiplayer.inRoom=!!(multiplayer.connected&&multiplayer.conn?.open);state="playing";screen("playing");ui.pauseBtn.disabled=false;ui.pauseBtn.textContent="❚❚";last=0;createAudio();playMusic(true);soundEffect("start");raf=requestAnimationFrame(loop)}
 function pause(){if(state!=="playing")return;state="paused";cancelAnimationFrame(raf);pauseMusic();releaseAllDirectionPointers();screen("paused");ui.pauseBtn.textContent="▶";ui.pauseBtn.setAttribute("aria-label",language==="de"?"Spiel fortsetzen":"Resume game")}
-function resume(){if(state!=="paused")return;state="playing";screen("playing");ui.pauseBtn.textContent="Ⅱ";ui.pauseBtn.setAttribute("aria-label",language==="de"?"Spiel pausieren":"Pause game");last=0;playMusic(false);raf=requestAnimationFrame(loop)}
+function resume(){if(state!=="paused")return;state="playing";screen("playing");ui.pauseBtn.textContent="❚❚";ui.pauseBtn.setAttribute("aria-label",language==="de"?"Spiel pausieren":"Pause game");last=0;playMusic(false);raf=requestAnimationFrame(loop)}
 function openMenu(){
  cancelAnimationFrame(raf);pauseMusic();releaseAllDirectionPointers();
  // Leaving a live online round through the pause menu counts as finishing that round,
@@ -436,13 +416,16 @@ function drawBoberFX(t){
 }
 function drawSky(t){
  const image=worldBackdrops[worldIndex];
- if(image&&image.complete&&image.naturalWidth){ctx.drawImage(image,0,0,W,H)}
+ if(image&&image.complete&&image.naturalWidth){// Slowly drift within the overscan, keeping collision geometry fixed.
+   const width=(H+26)*image.naturalWidth/image.naturalHeight;
+   ctx.drawImage(image,(W-width)/2+12*Math.sin(t*.00032),-13+11*Math.cos(t*.00045),width,H+26);
+ }
  else{
    const theme=worlds[worldIndex],g=ctx.createLinearGradient(0,0,0,H);
    g.addColorStop(0,theme.bg[0]);g.addColorStop(.52,theme.bg[1]);g.addColorStop(1,theme.bg[2]);
    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  }
- ctx.fillStyle="rgba(8,7,24,.10)";ctx.fillRect(0,0,W,H);
+ ctx.fillStyle="rgba(12,5,39,.32)";ctx.fillRect(0,0,W,H);
  if(worldIndex===0)drawNightSky(t);
  if(worldIndex===1)drawGalaxySky(t);
  if(worldIndex===2)drawChocolateJungleFX(t);
@@ -793,8 +776,11 @@ function drawPlatform(p){
    if(spring){top="#d6ffe0";bottom="#159c83";glow="#69ffd0"}
    else{top="#d0e6a3";bottom="#70472f";glow="#a2df8d"}
  }
- ctx.save();ctx.shadowColor=glow;ctx.shadowBlur=spring?22:worldIndex===1?20:12;
- const g=ctx.createLinearGradient(0,p.y,0,p.y+p.h);g.addColorStop(0,top);g.addColorStop(1,bottom);
+ if(spring){top="#eaffdc";bottom="#00cc85";glow="#46ffae"}
+ ctx.save();
+ ctx.fillStyle="#180e3e";round(p.x-2,p.y-2,p.w+4,p.h+7,8);ctx.fill();
+ ctx.shadowColor=glow;ctx.shadowBlur=spring?16:7;
+ const g=ctx.createLinearGradient(0,p.y,0,p.y+p.h);g.addColorStop(0,"#fff");g.addColorStop(.32,top);g.addColorStop(.38,glow);g.addColorStop(1,bottom);
  ctx.fillStyle=g;round(p.x,p.y,p.w,p.h,7);ctx.fill();
  ctx.shadowBlur=0;ctx.fillStyle="rgba(255,255,255,.62)";round(p.x+8,p.y+2,p.w-16,2,2);ctx.fill();
  if(worldIndex===1){ctx.fillStyle="rgba(255,255,255,.46)";for(let i=0;i<Math.floor(p.w/18);i++){ctx.beginPath();ctx.arc(p.x+10+i*18,p.y+6,1.3,0,6.28);ctx.fill()}}
@@ -1489,7 +1475,7 @@ window.addEventListener("keyup",e=>{
  if(d<0)keyboardLeft=false;else keyboardRight=false;
  syncDirectionState();
 });
-document.querySelectorAll(".world-card").forEach(card=>card.addEventListener("click",()=>selectWorld(+card.dataset.world)));
+document.querySelectorAll(".destination").forEach(card=>card.addEventListener("click",()=>selectWorld(+card.dataset.world)));
 $("mainStartBtn").addEventListener("click",showWorldPicker);
 $("homeMultiBtn").addEventListener("click",openMultiplayer);
 $("multiCloseBtn").addEventListener("click",()=>{leaveMulti(false);closeUtility()});

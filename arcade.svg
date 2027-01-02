@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 208">
+<defs>
+ <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".46" stop-color="#fff"/><stop offset=".48" stop-color="#bffbff"/><stop offset="1" stop-color="#43dfff"/></linearGradient>
+ <linearGradient id="fire" x2="0" y2="1"><stop stop-color="#fff79b"/><stop offset=".47" stop-color="#ffc924"/><stop offset=".49" stop-color="#ffab18"/><stop offset="1" stop-color="#ff6341"/></linearGradient>
+ <path id="iggy" d="M56 0H76V70H56Z M136 7L129 23C115 15 101 17 101 36Q101 56 119 53V44H110V30H137V65Q130 72 112 72Q80 72 80 36Q80 -2 113 -2Q129 -2 136 7Z M197 7L190 23C176 15 162 17 162 36Q162 56 180 53V44H171V30H198V65Q191 72 173 72Q141 72 141 36Q141 -2 174 -2Q190 -2 197 7Z M198 0H221L231 26L241 0H263L241 45V70H220V45Z"/>
+ <g id="b"><path fill-rule="evenodd" d="M0 0H27Q51 0 51 18Q51 29 42 33Q53 37 53 50Q53 70 29 70H0Z M19 15V27H25Q32 27 32 21Q32 15 25 15Z M19 42V55H26Q33 55 33 48Q33 42 26 42Z"/><use href="#iggy"/></g>
+ <g id="d"><path fill-rule="evenodd" d="M0 0H21Q53 0 53 35Q53 70 21 70H0Z M19 17V53Q33 53 33 35Q33 17 19 17Z"/><use href="#iggy"/></g>
+ <path id="spark" d="M0 -15Q2 -2 11 0Q2 2 0 15Q-2 2 -11 0Q-2 -2 0 -15" fill="#fff49c"/>
+</defs>
+<g transform="rotate(-6 171 104) translate(49 21) skewX(-9)" stroke-linejoin="round">
+<g stroke="#391047" stroke-width="17"><use href="#b" y="7"/><use href="#b"/></g>
+<use href="#b" y="6" fill="#5555ec" stroke="#291044" stroke-width="5"/><use href="#b" fill="url(#ice)" stroke="#fff" stroke-width="1.8"/>
+<g transform="translate(5 75)">
+<g stroke="#391047" stroke-width="17"><use href="#d" y="8"/><use href="#d"/></g>
+<use href="#d" y="7" fill="#e21169" stroke="#391047" stroke-width="5"/><use href="#d" fill="url(#fire)" stroke="#fff69c" stroke-width="1.8"/>
+</g></g>
+<use href="#spark" x="23" y="55"/><use href="#spark" x="308" y="116"/><use href="#spark" transform="translate(320 96) scale(.5)"/>
+</svg>

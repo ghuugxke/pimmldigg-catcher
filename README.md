@@ -2,6 +2,12 @@
 
 HTML5-Jump'n'Run für iPhone, Android und Desktop. Keine Installation, kein npm und kein Build-Schritt nötig.
 
+## Patch 2.3.0 – Neon Arcade
+- Animierter Titel mit eigener Wortmarke, Blüten und einer einzelnen Biggy-Figur.
+- Sechs illustrierte Welten mit bewegten Karten und Kamerafahrt im Spiel.
+- Kontrastreichere Plattformen, grüne Sprungfelder und farbige Anzeigen.
+- Lokale WebP-Grafiken im Offline-Cache `pimmldigg-runtime-v24`. Speicherformat unverändert.
+
 ## Patch 2.2.0 – Neue Weltbilder und überarbeitete Startseite
 - Welt 1–4 erhalten hochauflösende, thematisch passende Hochformat-Hintergründe statt der bisherigen flachen SVG-Szenen.
 - Welt 1: nächtliche Skyline mit Kirschblüten; Welt 2: NASA-Aufnahme der Bubble-Nebula; Welt 3: Kakaobaum und Kakaoschoten; Welt 4: tropischer Strand mit Palmen.
